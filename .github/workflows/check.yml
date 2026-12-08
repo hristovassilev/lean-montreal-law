@@ -13,7 +13,9 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           build: true
-      - name: Run catalogue importer tests
+      - name: Run importer, lookup, and repository tests
         run: python3 -m unittest discover -s tools -p 'test_*.py'
       - name: Reproduce catalogue proofs and reports from the snapshot
-        run: python3 tools/catalogue.py --check
+        run: |
+          python3 tools/catalogue.py --check
+          python3 tools/chronology.py --check

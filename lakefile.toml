@@ -1,0 +1,6 @@
+name = "lean-montreal-law"
+version = "0.1.0"
+defaultTargets = ["MontrealLaw"]
+
+[[lean_lib]]
+name = "MontrealLaw"

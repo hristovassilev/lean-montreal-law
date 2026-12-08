@@ -1,0 +1,362 @@
+{
+  "source": "https://donnees.montreal.ca/dataset/f8d1c621-f784-4380-994c-97c4369bb17f/resource/5802b643-487b-49c7-955e-7d61ad38f1c8/download/reglements-municipaux.csv",
+  "sha256": "52bc58ef8ff6d76429577d058f7453935892b0a2a50c38a40b22f4010da30f78",
+  "size_bytes": 12764579,
+  "records": 29962,
+  "types": {
+    "Ordonnance": 4773,
+    "Règlement": 24950,
+    "Résolution": 239
+  },
+  "edges": 35122,
+  "distinct_source_target_pairs": 35122,
+  "sources_with_links": 15909,
+  "distinct_targets": 5552,
+  "resolved_edges": 34992,
+  "unresolved_edges": 130,
+  "distinct_unresolved_targets": 28,
+  "self_links": 4,
+  "top_incoming": [
+    {
+      "id": "60d7608ffd6531478e577c59",
+      "count": 1003,
+      "title_fr": "Règlement sur la circulation et le stationnement (C-4.1)",
+      "source_types": {
+        "Ordonnance": 887,
+        "Règlement": 116
+      }
+    },
+    {
+      "id": "60d76bc0fd6531686357a52a",
+      "count": 270,
+      "title_fr": "Règlement révisant le plan d'urbanisme de la ville de Montréal (04-047)",
+      "source_types": {
+        "Règlement": 270
+      }
+    },
+    {
+      "id": "60d765b8fd6531d532578ea7",
+      "count": 260,
+      "title_fr": "Règlement exemptant certaines personnes de l'obligation de fournir et maintenir des unités de stationnement requises par le règlement exigeant des unités de stationnement (5984)",
+      "source_types": {
+        "Ordonnance": 183,
+        "Règlement": 77
+      }
+    },
+    {
+      "id": "60d7cb68fd6531e7b759ba9a",
+      "count": 238,
+      "title_fr": "Règlement de zonage de l'arrondissement de Villeray - Saint-Michel - Parc-Extension (01-283)",
+      "source_types": {
+        "Ordonnance": 109,
+        "Règlement": 129
+      }
+    },
+    {
+      "id": "60d7e90dfd6531feae5a417e",
+      "count": 216,
+      "title_fr": "1333 - Règlement relatif à la circulation dans les limites de l'arrondissement d'Anjou (1333)",
+      "source_types": {
+        "Ordonnance": 176,
+        "Règlement": 40
+      }
+    },
+    {
+      "id": "60d7607bfd653124d4577c25",
+      "count": 204,
+      "title_fr": "Règlement sur le bruit (B-3)",
+      "source_types": {
+        "Ordonnance": 168,
+        "Règlement": 36
+      }
+    },
+    {
+      "id": "60d76102fd653102b4577df2",
+      "count": 187,
+      "title_fr": "Règlement concernant la paix et l'ordre sur le domaine public (P-1)",
+      "source_types": {
+        "Ordonnance": 179,
+        "Règlement": 8
+      }
+    },
+    {
+      "id": "60d7c717fd65315c6b59a361",
+      "count": 185,
+      "title_fr": "Règlement de zonage de l'arrondissement de Rivière-des-Prairies-Pointe-aux-Trembles (RCA09-Z01)",
+      "source_types": {
+        "Ordonnance": 123,
+        "Règlement": 62
+      }
+    },
+    {
+      "id": "64ee1fb5cdfd45b991ab0ec3",
+      "count": 180,
+      "title_fr": "Règlement d'urbanisme de l'arrondissement de Ville-Marie (01-282) ",
+      "source_types": {
+        "Ordonnance": 35,
+        "Règlement": 145
+      }
+    },
+    {
+      "id": "60d777e5fd653120c657e2f0",
+      "count": 170,
+      "title_fr": "Règlement sur les projets particuliers de construction, de modification ou d'occupation d'un immeuble de l'arrondissement de Rivière-des-Prairies-Pointe-aux-Trembles-Montréal-Est (RCA03-11009)",
+      "source_types": {
+        "Règlement": 3,
+        "Résolution": 167
+      }
+    }
+  ],
+  "top_outgoing": [
+    {
+      "id": "630fab9f7a6a4300192dd6e9",
+      "count": 127,
+      "title_fr": "Résolution CM22 0984"
+    },
+    {
+      "id": "60d7c46afd6531bda55996fe",
+      "count": 125,
+      "title_fr": "Règlement amendant le règlement de zonage no. 127 (127-117)"
+    },
+    {
+      "id": "60d7c467fd6531b1205996ec",
+      "count": 121,
+      "title_fr": "Règlement ayant pour objet de modifier le règlement no. 127 quant aux usages du groupe commerce 3 (127-115)"
+    },
+    {
+      "id": "60d7c468fd653116cb5996f5",
+      "count": 121,
+      "title_fr": "Règlement amendant le règlement 127 en ce qui concerne la cédule 1B du groupe commerce 5A (127-116)"
+    },
+    {
+      "id": "60d7c464fd653153845996da",
+      "count": 120,
+      "title_fr": "Règlement modifiant le règlement 127 concernant les appareils de climatisation ou d'échange thermique et les appareils motorisés utilisé comme accessoire à une piscine (127-113)"
+    },
+    {
+      "id": "60d7c466fd6531cf9f5996e3",
+      "count": 118,
+      "title_fr": "Règlement modifiant le règlement 127 quant aux usages accessoires dans la zone  RA-1-84 (127-114)"
+    },
+    {
+      "id": "60d7c438fd65310a9b599645",
+      "count": 117,
+      "title_fr": "Règlement modifiant le règlement 127 pour amender la section 4.3 pour la zone CA-11 (127-111)"
+    },
+    {
+      "id": "60d7c43cfd6531860c599657",
+      "count": 117,
+      "title_fr": "Règlement modifiant le règlement 127 à la section 4.3 pour la zone CA-11  (127-112)"
+    },
+    {
+      "id": "60d7c437fd65314ea259963c",
+      "count": 116,
+      "title_fr": "Règlement amendant le règlement 127 en ce qui a trait à la hauteur des clôtures (127-110)"
+    },
+    {
+      "id": "60d7c435fd653117f1599633",
+      "count": 113,
+      "title_fr": "Règlement modifiant le règlement 127 pour amender la zone RB-15 qui sera changée pour la zone CA-15 (127-109)"
+    }
+  ],
+  "empty_title_en": 3,
+  "identical_title_fields": 7475,
+  "missing_target_groups": [
+    {
+      "target_id": "60d7ee30fd6531d8a35a5841",
+      "links": 43,
+      "source_territories": {
+        "L’Île-Bizard–Sainte-Geneviève": 43
+      }
+    },
+    {
+      "target_id": "60d7efeafd653145b35a5f1d",
+      "links": 17,
+      "source_territories": {
+        "Ville-Marie": 17
+      }
+    },
+    {
+      "target_id": "60d7ac75fd6531b54358ff1d",
+      "links": 13,
+      "source_territories": {
+        "Ville-Marie": 13
+      }
+    },
+    {
+      "target_id": "60d7ca9afd6531661c59b5e9",
+      "links": 6,
+      "source_territories": {
+        "Ville-Marie": 6
+      }
+    },
+    {
+      "target_id": "60d7ac21fd65311ccc58fcd6",
+      "links": 5,
+      "source_territories": {
+        "Ville-Marie": 5
+      }
+    },
+    {
+      "target_id": "60d7cc93fd6531a22359c0fc",
+      "links": 5,
+      "source_territories": {
+        "Ville-Marie": 5
+      }
+    },
+    {
+      "target_id": "60d7c0d0fd65315edf59826b",
+      "links": 4,
+      "source_territories": {
+        "L’Île-Bizard–Sainte-Geneviève": 4
+      }
+    },
+    {
+      "target_id": "60d7ed97fd6531980f5a55ae",
+      "links": 4,
+      "source_territories": {
+        "L’Île-Bizard–Sainte-Geneviève": 4
+      }
+    },
+    {
+      "target_id": "60d7f2bafd65316d745a6b8e",
+      "links": 4,
+      "source_territories": {
+        "LaSalle": 4
+      }
+    },
+    {
+      "target_id": "60d7b293fd6531f6ee59275d",
+      "links": 3,
+      "source_territories": {
+        "Lachine": 3
+      }
+    },
+    {
+      "target_id": "60d7becbfd65317608597634",
+      "links": 3,
+      "source_territories": {
+        "L’Île-Bizard–Sainte-Geneviève": 3
+      }
+    },
+    {
+      "target_id": "60d7cc97fd6531625659c10d",
+      "links": 3,
+      "source_territories": {
+        "Ville-Marie": 3
+      }
+    },
+    {
+      "target_id": "60d7efbdfd6531c3d35a5e69",
+      "links": 3,
+      "source_territories": {
+        "Ahuntsic-Cartierville": 3
+      }
+    },
+    {
+      "target_id": "60d7eff8fd6531f61b5a5f66",
+      "links": 2,
+      "source_territories": {
+        "Pierrefonds-Roxboro": 2
+      }
+    },
+    {
+      "target_id": "60d7f158fd65310aac5a651c",
+      "links": 2,
+      "source_territories": {
+        "L’Île-Bizard–Sainte-Geneviève": 2
+      }
+    },
+    {
+      "target_id": "60d7af80fd653133615912cd",
+      "links": 1,
+      "source_territories": {
+        "Côte-des-Neiges–Notre-Dame-de-Grâce": 1
+      }
+    },
+    {
+      "target_id": "60d7bfc8fd65317c87597c36",
+      "links": 1,
+      "source_territories": {
+        "L’Île-Bizard–Sainte-Geneviève": 1
+      }
+    },
+    {
+      "target_id": "60d7c9cefd65312f7959b11f",
+      "links": 1,
+      "source_territories": {
+        "Pierrefonds-Roxboro": 1
+      }
+    },
+    {
+      "target_id": "60d7caadfd6531dbbf59b65a",
+      "links": 1,
+      "source_territories": {
+        "Ville-Marie": 1
+      }
+    },
+    {
+      "target_id": "60d7cc95fd6531856859c105",
+      "links": 1,
+      "source_territories": {
+        "Ville-Marie": 1
+      }
+    },
+    {
+      "target_id": "60d7d3bbfd6531149a59e4c3",
+      "links": 1,
+      "source_territories": {
+        "Tous les arrondissements": 1
+      }
+    },
+    {
+      "target_id": "60d7d525fd653139c059eb6a",
+      "links": 1,
+      "source_territories": {
+        "Ville-Marie": 1
+      }
+    },
+    {
+      "target_id": "60d7e105fd653130665a1f12",
+      "links": 1,
+      "source_territories": {
+        "Rosemont–La Petite-Patrie": 1
+      }
+    },
+    {
+      "target_id": "60d7ec07fd6531d18a5a4e79",
+      "links": 1,
+      "source_territories": {
+        "Ville-Marie": 1
+      }
+    },
+    {
+      "target_id": "60d7ed81fd653181db5a5535",
+      "links": 1,
+      "source_territories": {
+        "L’Île-Bizard–Sainte-Geneviève": 1
+      }
+    },
+    {
+      "target_id": "60d7eec5fd653107385a5ab2",
+      "links": 1,
+      "source_territories": {
+        "Ahuntsic-Cartierville": 1
+      }
+    },
+    {
+      "target_id": "60d7f133fd6531f2c65a6478",
+      "links": 1,
+      "source_territories": {
+        "Saint-Laurent": 1
+      }
+    },
+    {
+      "target_id": "63c6a026fc7eaf0f21ddd386",
+      "links": 1,
+      "source_territories": {
+        "Saint-Laurent": 1
+      }
+    }
+  ]
+}

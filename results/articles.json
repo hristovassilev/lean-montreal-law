@@ -1,0 +1,30 @@
+{
+  "bylaw": "03-096",
+  "consolidation": "2026-09-01",
+  "pdf_sha256": "77534d18ceb6d4fa7cbc37b47872e475a72c88187b29948c6f88e7118cba30a2",
+  "pdf_pages": 33,
+  "article_headings": 149,
+  "repealed_headings": 8,
+  "emitted_internal_reference_occurrences": 74,
+  "distinct_internal_source_target_pairs": 72,
+  "relative_or_self_occurrences": 5,
+  "external_article_citation_groups_in_numbered_body": 5,
+  "unresolved_targets": [],
+  "references_to_repealed": [
+    [
+      "64.11",
+      20,
+      "64.45"
+    ],
+    [
+      "64.22",
+      22,
+      "64.45"
+    ],
+    [
+      "64.28",
+      23,
+      "64.45"
+    ]
+  ]
+}

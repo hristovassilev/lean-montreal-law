@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Inventory numbered headings in a text PDF; audit a reviewed, pinned edition.
+
+  python3 tools/bylaw_inventory.py new.pdf --candidate  # JSON on stdout, unreviewed
+  python3 tools/bylaw_inventory.py 13-023.pdf           # verify checked-in outputs
+  python3 tools/bylaw_inventory.py 13-023.pdf --write   # regenerate outputs
+Requires Python 3.9+ and PyMuPDF 1.26.5.
+"""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+import pymupdf
+from articles import HEADER, NUM, WORD, lean_list, quoted, table
+
+ROOT = Path(__file__).resolve().parents[1]
+SHA = "18935d62a2bd940856dd8182825b2ee5cc59dfda8278d27c9f29b66e337d06ae"
+# Manual identifications of the nine printed items in art. 30. The inventory
+# checks their presence independently against a short identifier in each item.
+REPEALS = [("C-1.1","Montréal","provisions"),("1031","Anjou","provisions"),
+           ("416","Île-Bizard","whole"),("2059","LaSalle","provisions"),
+           ("835","Pierrefonds","whole"),("175","Roxboro","provisions"),
+           ("944","Saint-Laurent","provisions"),("2084","Saint-Léonard","whole"),
+           ("1120","Verdun","provisions")]
+
+def scan(path):
+    heads, bodies = [], []
+    active = False
+    with pymupdf.open(path) as doc:
+        for p, page in enumerate(doc, 1):
+            for raw in page.get_text(sort=True).splitlines():
+                line = " ".join(raw.split())
+                if not line or "Dernière mise à jour" in line:
+                    continue
+                m = HEADER.fullmatch(line)
+                if m:
+                    number, line = m.groups()
+                    heads.append((number,p,line == "[Abrogé]."))
+                    bodies.append([])
+                    active = True
+                elif line.startswith("_____"):
+                    active = False
+                if active:
+                    bodies[-1].append((p,line))
+        pages = len(doc)
+    return pages,heads,bodies
+
+def lean_file(heads,edges,named):
+    h = lean_list([quoted(i) for i,_,_ in heads])
+    retired = lean_list([quoted(i) for i,_,r in heads if r])
+    e = lean_list(["("+quoted(a)+", "+quoted(b)+")" for a,_,b in edges])
+    rn = lean_list(["("+quoted(i)+", "+("true" if k=="whole" else "false")+")" for i,_,k in named])
+    return f"""import Std
+
+/-! Generated from the pinned 13-023 consolidation. See notes/bylaw-inventory.md. -/
+namespace MontrealLaw.BylawInventory
+
+def waterArticles : List String := {h}
+def waterRepealedHeadings : List String := {retired}
+def waterReferences : List (String × String) := {e}
+/-- Article 30's enumerated instruments. The flag is true for whole-instrument repeals. -/
+def waterRepeals : List (String × Bool) := {rn}
+
+theorem water_heading_count : waterArticles.length = 32 := by decide
+theorem water_unique_headings : waterArticles.Nodup := by decide
+theorem water_reference_count : waterReferences.length = 8 := by decide
+theorem water_missing_targets :
+    waterReferences.filter (fun e => !waterArticles.contains e.2) = [] := by decide
+theorem water_repealed_targets :
+    waterReferences.filter (fun e => waterRepealedHeadings.contains e.2) = [] := by decide
+theorem nine_named_instruments : waterRepeals.length = 9 := by decide
+theorem three_whole_repeals : (waterRepeals.filter (fun p => p.2)).map Prod.fst =
+    ["416","835","2084"] := by decide
+
+end MontrealLaw.BylawInventory
+"""
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("pdf",type=Path)
+    g=ap.add_mutually_exclusive_group()
+    g.add_argument("--candidate",action="store_true")
+    g.add_argument("--write",action="store_true")
+    args = ap.parse_args()
+    pages,heads,bodies = scan(args.pdf)
+    digest = hashlib.sha256(args.pdf.read_bytes()).hexdigest()
+    if args.candidate:
+        print(json.dumps({"reviewed":False,"sha256":digest,"pages":pages,
+                          "candidate_headings":[{"number":n,"page":p} for n,p,_ in heads]},indent=2))
+        return
+    if digest!=SHA or pymupdf.__version__!="1.26.5":
+        raise SystemExit("Audit requires the pinned 13-023 PDF and PyMuPDF 1.26.5.")
+    edges,external=[] ,[]
+    identified=[]
+    for (src,_,_),lines in zip(heads,bodies):
+        # The reference text never splits an article number between two PDF
+        # pages in this pinned edition. Group locally for accurate pagination.
+        for page in dict.fromkeys(p for p,_ in lines):
+            body = " ".join(s for p,s in lines if p==page)
+            hits = [m.start() for m in NUM.finditer(body)]
+            for m in NUM.finditer(body):
+                literal=m[1]
+                if src=="30" or (src, literal)==("28","2651"):
+                    external.append((src,page,literal))
+                else:
+                    assert re.fullmatch(r"\d+(?:\.\d+)*(?: et \d+)?", literal), (src,literal)
+                    edges.extend((src,page,x) for x in literal.split(" et "))
+            for m in re.finditer(r"cet (article)\b",body):
+                hits.append(m.start(1))
+                edges.append((src,page,src))
+            assert sorted(hits)==[m.start() for m in WORD.finditer(body)], (src,page)
+        if src=="30":
+            # Work from paragraph starts, not citations to numbered items mid-line.
+            items=[]
+            for _,s in lines:
+                m=re.match(r"^([1-9])°\s+(.*)",s)
+                if m:
+                    items.append([int(m[1]),m[2]])
+                elif items:
+                    items[-1][1]+=" "+s
+            for idx,(no,text) in enumerate(items):
+                code,place,kind=REPEALS[idx]
+                assert no==idx+1 and code in text
+                assert kind==("provisions" if WORD.search(text) else "whole")
+                identified.append((code,place,kind))
+    ids=[n for n,_,_ in heads]
+    assert len(identified)==9
+    result={"bylaw":"13-023","edition":"2017-10-03","sha256":digest,"pdf_pages":pages,
+            "article_headings":len(heads),"marked_repealed":sum(r for _,_,r in heads),
+            "internal_article_destinations":len(edges),"explicit_external_article_groups":len(external),
+            "missing_targets":[e for e in edges if e[2] not in ids],
+            "references_to_repealed":[e for e in edges if e[2] in {n for n,_,r in heads if r}],
+            "named_article_30_instruments":len(identified)}
+    outputs={"results/bylaw-inventory-water.json":json.dumps(result,indent=2)+"\n",
+        "results/bylaw-inventory-water-articles.csv":table(("article","page","status"),[(n,p,"repealed" if r else "text") for n,p,r in heads]),
+        "results/bylaw-inventory-water-references.csv":table(("source","page","target"),edges),
+        "results/bylaw-inventory-water-external.csv":table(("source","page","external_citation_as_printed"),external),
+        "results/bylaw-inventory-water-repeals.csv":table(("article_30_item","instrument","territory","scope"),[(i,*r) for i,r in enumerate(identified,1)]),
+        "MontrealLaw/BylawInventory.lean":lean_file(heads,edges,identified)}
+    for name,content in outputs.items():
+        path=ROOT/name
+        if args.write: path.write_bytes(content.encode("utf-8"))
+        elif path.read_bytes()!=content.encode("utf-8"): raise SystemExit("Mismatch: "+name)
+    print(json.dumps(result))
+if __name__=="__main__":
+    main()

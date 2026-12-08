@@ -53,6 +53,11 @@ def signaturesOn : Medium → Nat → Nat → Nat
 /-- Article 15. Applies to the full petition for a central matter. -/
 def centralTarget : Nat := 15000
 
+/-- Number of valid signatures on the single official medium used for the
+full central petition. Other filing and admissibility rules are separate. -/
+def MeetsCentralSignatureCount (eligibleSignatures : Nat) : Prop :=
+  centralTarget ≤ eligibleSignatures
+
 theorem splitting_central_petition_fails :
     (7500 + 7500 : Nat) = centralTarget ∧
     ∀ m : Medium, signaturesOn m 7500 7500 < centralTarget := by
@@ -61,18 +66,20 @@ theorem splitting_central_petition_fails :
   · intro m
     cases m <;> decide
 
-/-- Article 6(3) and article 15 use distinct counts, for the draft project and
-full central petition respectively. This does not address repeat signers. -/
-def initialTarget : Nat := 25
+/-- Article 6(3). Count eligible signers of the initial project, before the
+public notice opens signature collection for the full petition. -/
+def MeetsInitialSignatureCount (eligibleSigners : Nat) : Prop := 25 ≤ eligibleSigners
 
 theorem initial_25_do_not_meet_central_target :
-    24 < initialTarget ∧ initialTarget ≤ 25 ∧ 25 < centralTarget := by decide
+    ¬ MeetsInitialSignatureCount 24 ∧ MeetsInitialSignatureCount 25 ∧
+      ¬ MeetsCentralSignatureCount 25 := by
+  simp [MeetsInitialSignatureCount, MeetsCentralSignatureCount, centralTarget]
 
 /-- Selected necessary conditions only. The budget flag means the subject is
 essentially budgetary (art. 3(3)), not merely that a proposal costs money. -/
 def PassesSelectedCentralChecks (essentiallyBudgetary : Bool) (m : Medium)
     (paper electronic : Nat) : Prop :=
-  essentiallyBudgetary = false ∧ centralTarget ≤ signaturesOn m paper electronic
+  essentiallyBudgetary = false ∧ MeetsCentralSignatureCount (signaturesOn m paper electronic)
 
 theorem budget_exclusion_survives_any_signature_count (m : Medium) (paper electronic : Nat) :
     ¬ PassesSelectedCentralChecks true m paper electronic := by

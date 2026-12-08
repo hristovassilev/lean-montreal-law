@@ -8,7 +8,7 @@ def remaining (left right : List Citation) : List Citation :=
   right.foldl (fun rest cite => rest.erase cite) left
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 0
+set_option maxHeartbeats 4000000
 
 def fr : List Citation := [
   ("main", "4", "C-19"),

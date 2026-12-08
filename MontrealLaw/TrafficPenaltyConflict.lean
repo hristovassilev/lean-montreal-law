@@ -3,12 +3,14 @@ import Std
 /-!
 # Two penalties for the same cycle-path rule
 
-Mercier–Hochelaga-Maisonneuve, C-4.1, April 2023 consolidation, pp. 9, 22–23.
-Assume a nonpedestrian has contravened the first paragraph of article 24 and
-no exemption applies. Article 78(2°) names that conduct. Article 89, added by
-C-4.1-7, art. 5, refers to contraventions of article 24 or 24.1 by any person.
+Mercier–Hochelaga-Maisonneuve, C-4.1, April 2023 consolidation, pp. 9, 21–23.
+Assume that a person has contravened article 24, first paragraph. Walking on a
+multipurpose path is expressly permitted and falls outside that assumption.
+Article 76(2°) covers a pedestrian, article 78(2°) a nonpedestrian. Neither
+clause prints a separate repeat rate. Article 89, added by C-4.1-7, art. 5,
+addresses contraventions of article 24 or 24.1 by any person.
 
-The model compares the fine amounts printed in those two clauses, in cents.
+The model compares the fine amounts printed in those clauses, in cents.
 It does not decide liability, the criteria for a repeat offence, which clause
 a prosecutor or court would select, or any additional costs.
 -/
@@ -26,6 +28,9 @@ def FineRange.includes (r : FineRange) (cents : Nat) : Prop :=
   r.lowerCents ≤ cents ∧ cents ≤ r.upperCents
 
 def dollars (lo hi : Nat) : FineRange := ⟨100 * lo, 100 * hi⟩
+
+/-- Article 76(2°) gives a single range for the assumed pedestrian offence. -/
+def article76 : FineRange := dollars 15 30
 
 /-- Article 78(2°) gives a single range for the assumed nonpedestrian offence. -/
 def article78 : FineRange := dollars 100 200
@@ -51,5 +56,24 @@ theorem first_repeat_intersection (cents : Nat) :
 
 /-- On any additional repeat, the two published ranges are identical. -/
 theorem additional_repeat_ranges_equal : article78 = article89 .additionalRepeat := rfl
+
+/-- A pedestrian’s first-offence ranges meet at exactly $30. -/
+theorem pedestrian_first_intersection (cents : Nat) :
+    (article76.includes cents ∧ (article89 .firstOffence).includes cents) ↔
+      cents = 3000 := by
+  simp only [FineRange.includes, article76, article89, dollars]
+  omega
+
+/-- The pedestrian range and article 89 share no amount at either repeat stage. -/
+theorem pedestrian_repeat_disjoint (stage : OffenceStage) (repeatStage : stage ≠ .firstOffence)
+    (cents : Nat) : ¬ (article76.includes cents ∧ (article89 stage).includes cents) := by
+  cases stage with
+  | firstOffence => exact (repeatStage rfl).elim
+  | firstRepeat =>
+    simp only [FineRange.includes, article76, article89, dollars]
+    omega
+  | additionalRepeat =>
+    simp only [FineRange.includes, article76, article89, dollars]
+    omega
 
 end MontrealLaw.TrafficPenaltyConflict

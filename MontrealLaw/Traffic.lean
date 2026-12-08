@@ -1,9 +1,18 @@
 import Std
 
-/-! Generated from the 2001 base and April 2023 Mercier–Hochelaga-Maisonneuve editions.
-    See notes/traffic.md for source pins, scope and the two paragraph findings. -/
+/-! Generated from the February 2001 consolidation and the April 2023 Mercier–Hochelaga-Maisonneuve consolidation.
+    See notes/traffic.md for source pins, scope and the paragraph findings. -/
 namespace MontrealLaw.Traffic
 
+
+structure AlineaRef where
+  sourceArticle : String
+  sourceItem : Nat
+  targetArticle : String
+  targetAlinea : Nat
+  targetOpening : String
+  targetEnding : String
+  deriving DecidableEq
 
 def baseArticles : List (String × Bool) := [
   ("1", false), ("2", false), ("3", false), ("4", false), ("5", false),
@@ -57,6 +66,10 @@ def baseParagraphs : List (String × String × Nat × String) := [
   ("84", "30", 4, "text"), ("85", "30", 9, "text")
 ]
 
+def baseSkaterRefs : List AlineaRef := [
+  ⟨"76", 2, "24", 2, "Les personnes qui circulent en patins à roulettes", "à la circulation des bicyclettes."⟩
+]
+
 def mhmArticles : List (String × Bool) := [
   ("1", false), ("2", false), ("3", false), ("4", false), ("5", false),
   ("6", false), ("7", false), ("8", false), ("9", false), ("10", false),
@@ -108,6 +121,10 @@ def mhmParagraphs : List (String × String × Nat × String) := [
   ("85", "30", 9, "text")
 ]
 
+def mhmSkaterRefs : List AlineaRef := [
+  ⟨"76", 2, "24", 2, "Malgré l’alinéa précédent, il est permis de circuler", "pied sur un sentier polyvalent."⟩
+]
+
 def badArticleRefs (a : List (String × Bool)) (r : List (String × String)) :=
   r.filter (fun edge => !a.contains (edge.2, false))
 def badParagraphRefs (r : List (String × String × Nat × String)) :=
@@ -125,6 +142,14 @@ theorem broken_numbered_paragraph_links :
     badParagraphRefs mhmParagraphs = [("30", "3", 5, "repealed")] := by decide
 theorem same_towing_article_different_status :
     ("69", false) ∈ baseArticles ∧ ("69", true) ∈ mhmArticles := by decide
+/-- The same penalty cites the second alinéa in each edition. The source text at that
+    location has changed. Only the extracted words are compared here. -/
+theorem skating_reference_kept_while_destination_changed :
+    baseSkaterRefs = [⟨"76", 2, "24", 2, "Les personnes qui circulent en patins à roulettes",
+      "à la circulation des bicyclettes."⟩] ∧
+    mhmSkaterRefs = [⟨"76", 2, "24", 2, "Malgré l’alinéa précédent, il est permis de circuler",
+      "pied sur un sentier polyvalent."⟩] := by decide
+
 theorem new_penalty_points_to_new_skating_rule :
     ("76", "24") ∈ baseRefs ∧ ("76", "24") ∈ mhmRefs ∧
     ("89", "24.1") ∈ mhmRefs ∧ ("24.1", false) ∈ mhmArticles := by decide

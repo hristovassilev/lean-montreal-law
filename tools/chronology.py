@@ -10,6 +10,8 @@ from pathlib import Path
 from catalogue import parse
 
 ROOT = Path(__file__).resolve().parents[1]
+# A data-quality screen only. Keep the original export and raw comparisons intact.
+MIN_ADOPTION_YEAR = 1800
 
 def postorder(node, neighbours, seen):
     """DFS without using the Python recursion limit."""
@@ -51,7 +53,8 @@ def generate(blob):
     edges = {(s,t) for s,_,t in extracted if t in rows}
     dates = {s:datetime.date.fromisoformat(r['adoptionDate']) if r['adoptionDate'] else None
              for s,r in rows.items()}
-    classified = collections.Counter()
+    flagged = {s for s, date in dates.items() if date is not None and date.year < MIN_ADOPTION_YEAR}
+    classified, retained, excluded = (collections.Counter() for _ in range(3))
     later = []
     for s,t in sorted(edges):
         if dates[s] is None or dates[t] is None:
@@ -63,7 +66,9 @@ def generate(blob):
             status='same_date'
         else:
             status='target_earlier'
-        classified[status]+=1
+        classified[status] += 1
+        bucket = excluded if s in flagged or t in flagged else retained
+        bucket[status] += 1
     groups = multi_components(rows, edges)
     def describe(id_):
         r=rows[id_]
@@ -71,6 +76,19 @@ def generate(blob):
     return {'source_sha256':hashlib.sha256(blob).hexdigest(),
             'resolved_distinct_edges':len(edges),
             'adoption_date_comparison':dict(sorted(classified.items())),
+            'adoption_date_sensitivity': {
+                'minimum_adoption_year_inclusive': MIN_ADOPTION_YEAR,
+                'flagged_record_count': len(flagged),
+                'flagged_records': [dict(describe(s), coming_into_force_date=rows[s]['comingIntoForceDate'])
+                                    for s in sorted(flagged, key=lambda s: (dates[s], s))],
+                'excluded_resolved_distinct_edges': sum(excluded.values()),
+                'excluded_comparison': dict(sorted(excluded.items())),
+                'retained_resolved_distinct_edges': sum(retained.values()),
+                'retained_comparison': dict(sorted(retained.items())),
+                'retained_later_edges_target_title_contains_codification': sum(
+                    s not in flagged and t not in flagged and 'codification' in rows[t]['title_fr'].casefold()
+                    for s, t in later),
+            },
             'later_edges_target_title_contains_codification':sum(
                 'codification' in rows[t]['title_fr'].casefold() for s,t in later),
             'later_edges':[{'source_id':s,'target_id':t,'source_adoption':rows[s]['adoptionDate'],

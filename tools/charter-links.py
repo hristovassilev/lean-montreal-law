@@ -3,13 +3,13 @@
 import argparse
 import collections
 import csv
-import hashlib
 import io
 import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from charter import pinned_epub
 
 ROOT = Path(__file__).resolve().parents[1]
 X = '{http://www.w3.org/1999/xhtml}'
@@ -77,7 +77,12 @@ def ll(rows):
     return '[\n  '+',\n  '.join('('+', '.join(map(leanstr, parts))+')' for parts in rows)+'\n]'
 
 def generate(fr,en):
-    rs={l:extract(p,l) for l,p in [('fr',fr),('en',en)]}
+    sources = {lang: pinned_epub(path, lang) for lang, path in [('fr', fr), ('en', en)]}
+    rows = {lang: extract(data, lang) for lang, (data, _) in sources.items()}
+    return generate_from_rows(rows, {lang: digest for lang, (_, digest) in sources.items()})
+
+
+def generate_from_rows(rs, hashes):
     keys={l:[key(r) for r in arr] for l,arr in rs.items()}
     multisets={l:collections.Counter(k) for l,k in keys.items()}
     extra = {l:list((multisets[l]-multisets[other]).elements()) for l,other in [('fr','en'),('en','fr')]}
@@ -90,7 +95,7 @@ def generate(fr,en):
         assert collections.Counter(extra[l])==collections.Counter(rem)
         extra[l]=rem
     def extras(x): return [list(p) for p in x]
-    summary={'source_sha256':{l:hashlib.sha256(p.read_bytes()).hexdigest() for l,p in [('fr',fr),('en',en)]},
+    summary={'source_sha256':hashes,
              'href_counts':{l:len(rows) for l,rows in rs.items()},
              'scope_counts':{l:dict(collections.Counter(row[2] for row in arr)) for l,arr in rs.items()},
              'distinct_target_chapters':{l:len({r[5] for r in arr}) for l,arr in rs.items()},
@@ -105,7 +110,7 @@ def remaining (left right : List Citation) : List Citation :=
   right.foldl (fun rest cite => rest.erase cite) left
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 0
+set_option maxHeartbeats 4000000
 
 '''
     for l in ['fr','en']:

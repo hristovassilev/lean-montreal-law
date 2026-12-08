@@ -11,7 +11,6 @@ import hashlib
 import json
 import re
 from pathlib import Path
-import pymupdf
 from articles import HEADER, NUM, WORD, lean_list, quoted, table
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +23,21 @@ REPEALS = [("C-1.1","Montréal","provisions"),("1031","Anjou","provisions"),
            ("944","Saint-Laurent","provisions"),("2084","Saint-Léonard","whole"),
            ("1120","Verdun","provisions")]
 
+# The reviewed list names the target after « règlement no » or « chapitre ».
+# Read the entire identifier so a number embedded in a different instrument or
+# preceded by « article » cannot accidentally validate a manual identification.
+INSTRUMENT = re.compile(
+    r"\b(?:règlement\s+n[oº°]|chapitre)\s+([A-Z0-9]+(?:[-.][A-Z0-9]+)*)\b", re.I
+)
+
+
+def printed_instrument(text):
+    m = INSTRUMENT.search(text)
+    return m[1] if m else None
+
+
 def scan(path):
+    import pymupdf
     heads, bodies = [], []
     active = False
     with pymupdf.open(path) as doc:
@@ -67,8 +80,12 @@ theorem water_unique_headings : waterArticles.Nodup := by decide
 theorem water_reference_count : waterReferences.length = 8 := by decide
 theorem water_missing_targets :
     waterReferences.filter (fun e => !waterArticles.contains e.2) = [] := by decide
+/-- None of the 32 printed headings carries a repeal marker in this edition. -/
+theorem water_no_repealed_headings : waterRepealedHeadings = [] := by decide
+/-- This follows directly from the empty repeal-marker inventory above. -/
 theorem water_repealed_targets :
-    waterReferences.filter (fun e => waterRepealedHeadings.contains e.2) = [] := by decide
+    waterReferences.filter (fun e => waterRepealedHeadings.contains e.2) = [] := by
+  simp [water_no_repealed_headings]
 theorem nine_named_instruments : waterRepeals.length = 9 := by decide
 theorem three_whole_repeals : (waterRepeals.filter (fun p => p.2)).map Prod.fst =
     ["416","835","2084"] := by decide
@@ -89,6 +106,7 @@ def main():
         print(json.dumps({"reviewed":False,"sha256":digest,"pages":pages,
                           "candidate_headings":[{"number":n,"page":p} for n,p,_ in heads]},indent=2))
         return
+    import pymupdf
     if digest!=SHA or pymupdf.__version__!="1.26.5":
         raise SystemExit("Audit requires the pinned 13-023 PDF and PyMuPDF 1.26.5.")
     edges,external=[] ,[]
@@ -121,7 +139,7 @@ def main():
                     items[-1][1]+=" "+s
             for idx,(no,text) in enumerate(items):
                 code,place,kind=REPEALS[idx]
-                assert no==idx+1 and code in text
+                assert no==idx+1 and printed_instrument(text) == code
                 assert kind==("provisions" if WORD.search(text) else "whole")
                 identified.append((code,place,kind))
     ids=[n for n,_,_ in heads]

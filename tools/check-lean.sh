@@ -18,6 +18,4 @@ compile MontrealLaw/Catalogue/Basic
 for s in MontrealLaw/Catalogue/Shard*.lean; do compile "$s"; done
 for s in MontrealLaw/*.lean; do compile "$s"; done
 compile MontrealLaw
-# The aggregate theorem is a closed computation over the frozen catalogue.
-printf '%s\n' 'import MontrealLaw' '#print axioms MontrealLaw.Catalogue.summary_checked' > "$OUT/Axioms.lean"
-"$LEAN" "$OUT/Axioms.lean"
+"$LEAN" -DwarningAsError=true tools/CheckAxioms.lean

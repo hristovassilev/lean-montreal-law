@@ -14,7 +14,6 @@ import json
 import re
 from pathlib import Path
 
-import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 DIGEST = "77534d18ceb6d4fa7cbc37b47872e475a72c88187b29948c6f88e7118cba30a2"
@@ -27,7 +26,33 @@ NUM = re.compile(r"\barticles?\s+(" + ID + r"(?:(?:\s*,\s*|\s+(?:à|et|ou)\s+)" 
 WORD = re.compile(r"\barticles?\b", re.I)
 REL = re.compile(r"article (précédent|suivant)|présent article", re.I)
 
+def article_range_targets(ids, first, last):
+    """Include printed headings in order and preserve either missing endpoint.
+
+    The caller has checked that headings are in numeric component order.
+    Never invent intervening numbers, including decimal article insertions.
+    """
+    def order(number):
+        return tuple(map(int, number.split(".")))
+    lo, hi = order(first), order(last)
+    if lo > hi:
+        raise ValueError(f"Reversed article range: {first} à {last}")
+    targets = [number for number in ids if lo <= order(number) <= hi]
+    if first not in targets:
+        targets.insert(0, first)
+    if last not in targets:
+        targets.append(last)
+    return targets
+
+
+def relative_target(ids, source, kind):
+    """An empty target records an unresolved relative citation in the audit."""
+    i = ids.index(source) + {"précédent": -1, "suivant": 1, "présent": 0}[kind]
+    return ids[i] if 0 <= i < len(ids) else ""
+
+
 def inventory(pdf):
+    import pymupdf
     if hashlib.sha256(pdf.read_bytes()).hexdigest() != DIGEST:
         raise SystemExit("Unexpected SHA-256. Review any new edition before changing the pin.")
     doc = pymupdf.open(pdf)
@@ -83,9 +108,7 @@ def inventory(pdf):
             for term in span.finditer(clause):
                 a, b = term.groups()
                 if b:
-                    i, j = ids.index(a), ids.index(b)
-                    assert i <= j
-                    targets = ids[i:j+1]
+                    targets = article_range_targets(ids, a, b)
                 else:
                     targets = [a]  # A missing target must survive to the audit.
                 for t in targets:
@@ -93,9 +116,8 @@ def inventory(pdf):
         for m in REL.finditer(body):
             pos = m.start() + m[0].lower().index("article")
             recognised.add(pos)
-            kind = m[1] or "présent"
-            offset = {"précédent":-1,"suivant":1,"présent":0}[kind]
-            t = ids[ids.index(source) + offset]
+            kind = (m[1] or "présent").lower()
+            t = relative_target(ids, source, kind)
             edges.append((source,page_at(pos),t,kind,""))
         assert recognised == {m.start() for m in WORD.finditer(body)}, ("unclassified article mention", source)
     return heads, edges, excluded
@@ -148,6 +170,7 @@ def main():
     cli.add_argument("pdf",type=Path)
     cli.add_argument("--write",action="store_true")
     args = cli.parse_args()
+    import pymupdf
     if pymupdf.__version__ != "1.26.5":
         raise SystemExit("Use PyMuPDF 1.26.5 for the recorded text layout.")
     heads,edges,external = inventory(args.pdf)

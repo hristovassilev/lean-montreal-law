@@ -12,7 +12,7 @@ Québec's [Charter of Ville de Montréal, metropolis of Québec](https://www.leg
 
 **A short extension can require the larger majority.** Section 85.5 looks at the resulting duration of the same declaration. If a declaration already covers two years, adding a month crosses the boundary. The rule concerns a power the law assigns to **all** borough councils. The city council must consider the move in the general interest of the city and act for all boroughs.
 
-**Where this comes up.** On October 19, 2026, council used s. 85.5 to extend its jurisdiction for two years over certain workplace respect rules and complaint-handling mechanisms. [Resolution CM26 1111, minutes p. 55](https://ville.montreal.qc.ca/documents/Adi_Public/CM/CM_ODJ_LPP_ORDI_2026-11-16_13h00_FR.pdf#page=95) records unanimous adoption. The counts above are hypothetical. They do not reconstruct that vote.
+**Where this comes up.** On October 19, 2026, council used s. 85.5 to extend its jurisdiction for two years over certain workplace respect rules and complaint-handling mechanisms. [Resolution CM26 1111, October minutes p. 55, reproduced on PDF p. 95 of the November 16 council packet](https://ville.montreal.qc.ca/documents/Adi_Public/CM/CM_ODJ_LPP_ORDI_2026-11-16_13h00_FR.pdf#page=95) records unanimous adoption. The counts above are hypothetical. They do not reconstruct that vote.
 
 ## What Lean checks
 

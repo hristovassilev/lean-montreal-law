@@ -12,11 +12,21 @@ Consider a first-time offender riding an ordinary gasoline motorcycle on a bicyc
 | First repeat | $100–$200 | $50–$100 | Exactly $100 |
 | Subsequent repeat | $100–$200 | $100–$200 | $100–$200 |
 
+### A pedestrian on a bicycle-only path
+
+Consider a pedestrian walking along the same borough’s bicycle-only track, with no applicable exception. [Article 24, second paragraph, p. 9](https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/644034aa1bdef875eb624b55#page=9) expressly permits walking on a multipurpose path. Walking there is outside this example. For a pedestrian who does breach the first paragraph, [article 76(2°), p. 21](https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/644034aa1bdef875eb624b55#page=21) gives a single range of $15–$30. It prints no separate rate for a repeat offence. Article 89 covers anyone who breaches article 24.
+
+| Offence history | Article 76(2°) | Article 89 | Amount allowed by both |
+| --- | --- | --- | --- |
+| First offence | $15–$30 | $30–$50 | Exactly $30 |
+| First repeat | $15–$30 | $50–$100 | None |
+| Subsequent repeat | $15–$30 | $100–$200 | None |
+
 **How it happened.** In 2013, [borough bylaw C-4.1-7, arts. 3–5](https://montreal.ca/reglements-municipaux/recherche/60d7d63ffd6531c24959f02b) replaced article 24, inserted article 24.1 and added the new penalty in 89. The April 2023 consolidation also retains the older 78(2°). Readers looking under traffic offences can easily miss article 89, which appears under a heading about towing offences.
 
 **What council could simplify.** If council wants the same graduated fine for everyone under articles 24 and 24.1, it could keep article 89, move it under traffic offences and remove the competing references in 76(2°) and 78(2°). If it wants different rates by road user, it could retain the pedestrian and nonpedestrian rates for article 24, first paragraph, limit article 89 to article 24.1 and remove the obsolete skating reference in 76(2°). Both approaches preserve the permission to walk on multipurpose paths. Council must choose the rate. A website editor cannot resolve that policy question.
 
-The [Lean proof](../MontrealLaw/TrafficPenaltyConflict.lean) checks the three rows in cents. Source interpretation and enforcement remain outside the proof. The borough describes the consolidation as a reading aid. The [earlier traffic audit](traffic.md) also traces the enacted amendments and the separate skating reference. This result is specific to this borough and edition.
+The [Lean proof](../MontrealLaw/TrafficPenaltyConflict.lean) checks the intersections in both tables in cents. Source interpretation and enforcement remain outside the proof. The borough describes the consolidation as a reading aid. The [earlier traffic audit](traffic.md) also traces the enacted amendments and the separate skating reference. This result is specific to this borough and edition.
 
 ## What the City can simplify in its public guidance
 

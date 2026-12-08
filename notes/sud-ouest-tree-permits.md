@@ -2,6 +2,8 @@
 
 Checked December 8, 2026. The [borough’s private-tree permit guide](https://montreal.ca/demarches/demander-un-permis-dabattage-darbre-sur-un-terrain-prive?arrondissement=SO), updated October 2, 2026, covers trees other than ash. These findings concern private land in Le Sud-Ouest. They compare the guide with the borough's bylaws. No incompatibility between the two bylaws was found in these provisions.
 
+[Dated screenshot of the City guide](sud-ouest-permit-guide-2026-12-08.jpg). On December 8, 2026 the page displayed **Le Sud-Ouest** directly above the diameter, fill, branch and root thresholds. The cropped excerpt is provided for source verification. Source credit belongs to Ville de Montréal.
+
 ## Where the thresholds differ
 
 | If a resident plans to… | What the guide says | What the bylaw says |
@@ -14,7 +16,6 @@ Checked December 8, 2026. The [borough’s private-tree permit guide](https://mo
 **Suggested French wording**
 
 > Avant d’abattre un arbre, obtenez un certificat si son tronc mesure au moins 8 cm de diamètre à 1,3 m du sol, ou au moins 10 cm de diamètre à hauteur de souche (au plus 15 cm du sol). Recouvrir le système racinaire d’au moins 20 cm de remblai compte aussi comme un abattage.
-
 
 In the pruning bullets, use « plus de la moitié de la ramure vivante » and « plus de 40 % du système racinaire ». Retain the other grounds. Severing anchoring roots in a way that impairs stability and other actions that eliminate the tree remain independent grounds under art. 397(2) and (5).
 

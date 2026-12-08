@@ -1,0 +1,2322 @@
+{
+  "source_sha256": "52bc58ef8ff6d76429577d058f7453935892b0a2a50c38a40b22f4010da30f78",
+  "resolved_distinct_edges": 34992,
+  "adoption_date_comparison": {
+    "missing_date": 2329,
+    "same_date": 205,
+    "target_earlier": 32143,
+    "target_later": 315
+  },
+  "later_edges_target_title_contains_codification": 131,
+  "later_edges": [
+    {
+      "source_id": "60d76092fd65316f60577c62",
+      "target_id": "60d77979fd65315cfb57eb01",
+      "source_adoption": "1997-07-09",
+      "target_adoption": "1999-05-17"
+    },
+    {
+      "source_id": "60d76092fd65316f60577c62",
+      "target_id": "60d77bd1fd6531563557f624",
+      "source_adoption": "1997-07-09",
+      "target_adoption": "1998-09-14"
+    },
+    {
+      "source_id": "60d76129fd6531410f577e7e",
+      "target_id": "60d7a17cfd653145bc58b473",
+      "source_adoption": "1994-05-16",
+      "target_adoption": "1997-01-31"
+    },
+    {
+      "source_id": "60d76155fd653107ca577f25",
+      "target_id": "60d79155fd6531f8fb585cbc",
+      "source_adoption": "1985-06-19",
+      "target_adoption": "2000-10-23"
+    },
+    {
+      "source_id": "60d762dafd65317ba557845d",
+      "target_id": "60d762d4fd6531fc01578449",
+      "source_adoption": "2002-11-25",
+      "target_adoption": "2005-03-25"
+    },
+    {
+      "source_id": "60d76534fd65310881578cdf",
+      "target_id": "60d78e0cfd65311d7a584f5f",
+      "source_adoption": "1994-12-12",
+      "target_adoption": "1994-12-19"
+    },
+    {
+      "source_id": "60d766a7fd65311f2e579231",
+      "target_id": "60d7669afd653178a957920b",
+      "source_adoption": "2003-10-27",
+      "target_adoption": "2003-11-24"
+    },
+    {
+      "source_id": "60d76dc5fd6531eb6957acde",
+      "target_id": "60d762d4fd6531fc01578449",
+      "source_adoption": "2003-01-27",
+      "target_adoption": "2005-03-25"
+    },
+    {
+      "source_id": "60d76ec9fd65316c2b57b06d",
+      "target_id": "60d76ec5fd65315a8957b062",
+      "source_adoption": "2005-02-27",
+      "target_adoption": "2006-01-26"
+    },
+    {
+      "source_id": "60d76f5afd6531458957b267",
+      "target_id": "60d797effd6531441f587941",
+      "source_adoption": "1996-05-13",
+      "target_adoption": "1996-05-20"
+    },
+    {
+      "source_id": "60d770e0fd65316a3157b7e3",
+      "target_id": "60d77d2dfd653171d357fac1",
+      "source_adoption": "1996-11-18",
+      "target_adoption": "1996-11-24"
+    },
+    {
+      "source_id": "60d777e9fd6531048e57e301",
+      "target_id": "60d777b7fd65319e0557e1ec",
+      "source_adoption": "2003-03-04",
+      "target_adoption": "2003-03-05"
+    },
+    {
+      "source_id": "60d77832fd6531ca4157e443",
+      "target_id": "60d77831fd65317ce957e43a",
+      "source_adoption": "1998-03-23",
+      "target_adoption": "1998-08-01"
+    },
+    {
+      "source_id": "60d77832fd6531ca4157e443",
+      "target_id": "60d77b94fd6531267957f564",
+      "source_adoption": "1998-03-23",
+      "target_adoption": "1998-07-31"
+    },
+    {
+      "source_id": "60d77832fd6531ca4157e443",
+      "target_id": "60d77d81fd653181aa57fbf7",
+      "source_adoption": "1998-03-23",
+      "target_adoption": "1998-07-30"
+    },
+    {
+      "source_id": "60d77832fd6531ca4157e443",
+      "target_id": "60d78027fd6531be7c580580",
+      "source_adoption": "1998-03-23",
+      "target_adoption": "1998-07-31"
+    },
+    {
+      "source_id": "60d77872fd65313cd757e549",
+      "target_id": "60d7786ffd6531a5cb57e538",
+      "source_adoption": "1994-12-12",
+      "target_adoption": "1994-12-19"
+    },
+    {
+      "source_id": "60d77d12fd65319fcf57fa63",
+      "target_id": "60d77d10fd6531429057fa59",
+      "source_adoption": "1998-12-14",
+      "target_adoption": "1998-12-18"
+    },
+    {
+      "source_id": "60d77dadfd6531793b57fc88",
+      "target_id": "60d7978afd653135d2587764",
+      "source_adoption": "2000-01-24",
+      "target_adoption": "2000-01-27"
+    },
+    {
+      "source_id": "60d78b74fd65312b935843bf",
+      "target_id": "60d78b70fd65317a925843ae",
+      "source_adoption": "0201-10-24",
+      "target_adoption": "2000-10-18"
+    },
+    {
+      "source_id": "60d78cadfd653167da58496c",
+      "target_id": "60d79862fd6531812c587bd1",
+      "source_adoption": "1999-05-17",
+      "target_adoption": "1999-05-24"
+    },
+    {
+      "source_id": "60d78d74fd653185d2584c84",
+      "target_id": "60d764dbfd65316a30578b94",
+      "source_adoption": "1001-12-23",
+      "target_adoption": "1994-11-28"
+    },
+    {
+      "source_id": "60d79097fd6531180a5859c8",
+      "target_id": "60d7a243fd6531b1be58b9bb",
+      "source_adoption": "2000-06-19",
+      "target_adoption": "2000-06-23"
+    },
+    {
+      "source_id": "60d79460fd653166445868a2",
+      "target_id": "60d799a1fd6531b5bd58839e",
+      "source_adoption": "1998-12-14",
+      "target_adoption": "1998-12-18"
+    },
+    {
+      "source_id": "60d79fa1fd65318ef558a8dc",
+      "target_id": "60d7b768fd6531097c5946b1",
+      "source_adoption": "0990-08-19",
+      "target_adoption": "1979-10-17"
+    },
+    {
+      "source_id": "60d7aba1fd653136f458f9b6",
+      "target_id": "60d765b8fd6531d532578ea7",
+      "source_adoption": "1922-10-19",
+      "target_adoption": "1982-08-20"
+    },
+    {
+      "source_id": "60d7afd1fd6531af3c5914ef",
+      "target_id": "60d77f73fd65312ebe5802f0",
+      "source_adoption": "2007-02-25",
+      "target_adoption": "2007-02-26"
+    },
+    {
+      "source_id": "60d7b355fd6531045b592c23",
+      "target_id": "60d7b353fd65313d3d592c1a",
+      "source_adoption": "2002-06-07",
+      "target_adoption": "2004-12-23"
+    },
+    {
+      "source_id": "60d7be54fd65314fde597323",
+      "target_id": "60d7be58fd6531370259733d",
+      "source_adoption": "2003-08-04",
+      "target_adoption": "2003-11-03"
+    },
+    {
+      "source_id": "60d7bedbfd653113b559769f",
+      "target_id": "60d7bec4fd65319f1b597607",
+      "source_adoption": "2001-09-04",
+      "target_adoption": "2001-10-02"
+    },
+    {
+      "source_id": "60d7bedbfd653113b559769f",
+      "target_id": "60d7beccfd653156d259763d",
+      "source_adoption": "2001-09-04",
+      "target_adoption": "2001-10-02"
+    },
+    {
+      "source_id": "60d7bedbfd653113b559769f",
+      "target_id": "60d7bed1fd65314799597660",
+      "source_adoption": "2001-09-04",
+      "target_adoption": "2001-10-02"
+    },
+    {
+      "source_id": "60d7bedbfd653113b559769f",
+      "target_id": "60d7bed8fd6531fe1f59768d",
+      "source_adoption": "2001-09-04",
+      "target_adoption": "2001-10-02"
+    },
+    {
+      "source_id": "60d7bf08fd653161c05977d7",
+      "target_id": "60d7bf0cfd65317be05977f2",
+      "source_adoption": "2003-08-04",
+      "target_adoption": "2003-09-02"
+    },
+    {
+      "source_id": "60d7bf08fd653161c05977d7",
+      "target_id": "60d7bf15fd6531a1e659780f",
+      "source_adoption": "2003-08-04",
+      "target_adoption": "2003-11-03"
+    },
+    {
+      "source_id": "60d7bf08fd653161c05977d7",
+      "target_id": "60d7bf2bfd653149bd597868",
+      "source_adoption": "2003-08-04",
+      "target_adoption": "2004-02-02"
+    },
+    {
+      "source_id": "60d7bf08fd653161c05977d7",
+      "target_id": "60d7bf2efd65313faf59787a",
+      "source_adoption": "2003-08-04",
+      "target_adoption": "2004-01-05"
+    },
+    {
+      "source_id": "60d7bf08fd653161c05977d7",
+      "target_id": "60d7bf2ffd65318140597883",
+      "source_adoption": "2003-08-04",
+      "target_adoption": "2004-03-01"
+    },
+    {
+      "source_id": "60d7bf08fd653161c05977d7",
+      "target_id": "60d7bf31fd653110c659788c",
+      "source_adoption": "2003-08-04",
+      "target_adoption": "2004-05-03"
+    },
+    {
+      "source_id": "60d7bf33fd65311e2659789e",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2004-06-23",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf35fd6531edea5978a7",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2004-09-07",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf36fd6531fac15978b0",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2004-09-07",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf37fd65311e5f5978b9",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2004-12-06",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf39fd6531d79b5978c2",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2005-04-14",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf3afd653132af5978cb",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2005-03-07",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf3afd653132af5978cb",
+      "target_id": "60d7bf39fd6531d79b5978c2",
+      "source_adoption": "2005-03-07",
+      "target_adoption": "2005-04-14"
+    },
+    {
+      "source_id": "60d7bf3bfd653174715978d4",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2005-05-02",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf3efd653130f05978e5",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2005-04-21",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf3efd653130f05978e5",
+      "target_id": "60d7bf3bfd653174715978d4",
+      "source_adoption": "2005-04-21",
+      "target_adoption": "2005-05-02"
+    },
+    {
+      "source_id": "60d7bf40fd65314e225978ee",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2005-09-06",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf41fd653161fe5978f7",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2006-04-03",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf42fd65314494597900",
+      "target_id": "60d7bf32fd65317f09597895",
+      "source_adoption": "2006-08-07",
+      "target_adoption": "2007-06-07"
+    },
+    {
+      "source_id": "60d7bf69fd6531ffb7597a03",
+      "target_id": "60d7bf66fd65315cbc5979f2",
+      "source_adoption": "2004-04-05",
+      "target_adoption": "2004-05-03"
+    },
+    {
+      "source_id": "60d7bf6ffd6531ea6e597a30",
+      "target_id": "60d7bf6efd6531d7b3597a27",
+      "source_adoption": "2004-11-01",
+      "target_adoption": "2004-11-10"
+    },
+    {
+      "source_id": "60d7bfbbfd6531873c597be8",
+      "target_id": "60d7c410fd65315bb559954a",
+      "source_adoption": "2008-09-02",
+      "target_adoption": "2008-12-01"
+    },
+    {
+      "source_id": "60d7c0c9fd65317ab759823e",
+      "target_id": "60d7c0c0fd65318db95981ff",
+      "source_adoption": "1987-10-13",
+      "target_adoption": "1987-11-01"
+    },
+    {
+      "source_id": "60d7c1bafd65310b4d598721",
+      "target_id": "60d7c1b9fd65317983598719",
+      "source_adoption": "0199-07-05",
+      "target_adoption": "1992-04-06"
+    },
+    {
+      "source_id": "60d7c387fd65315a5e5991f4",
+      "target_id": "60d7c385fd653129d05991e2",
+      "source_adoption": "1977-12-05",
+      "target_adoption": "1978-07-03"
+    },
+    {
+      "source_id": "60d7c387fd65315a5e5991f4",
+      "target_id": "60d7c386fd653185875991eb",
+      "source_adoption": "1977-12-05",
+      "target_adoption": "1978-03-06"
+    },
+    {
+      "source_id": "60d7c464fd653153845996da",
+      "target_id": "60d7c3f7fd6531405859949f",
+      "source_adoption": "1989-06-05",
+      "target_adoption": "1989-06-22"
+    },
+    {
+      "source_id": "60d7c7a2fd65310f9a59a605",
+      "target_id": "676460fe7ff8934a34af4df6",
+      "source_adoption": "2009-10-01",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "60d7cdf1fd65314e6659c891",
+      "target_id": "6684051d201c35efa5579cc1",
+      "source_adoption": "2006-06-06",
+      "target_adoption": "2024-07-02"
+    },
+    {
+      "source_id": "60d7d003fd65319f5859d230",
+      "target_id": "60d7cd57fd6531099b59c4e9",
+      "source_adoption": "2001-12-19",
+      "target_adoption": "2003-07-07"
+    },
+    {
+      "source_id": "60d7d004fd6531724159d238",
+      "target_id": "60d7cd84fd65310bca59c603",
+      "source_adoption": "2001-12-19",
+      "target_adoption": "2004-05-03"
+    },
+    {
+      "source_id": "60d7d235fd653151e959dcdb",
+      "target_id": "60d7d233fd65312e2959dccb",
+      "source_adoption": "2008-06-02",
+      "target_adoption": "2008-07-02"
+    },
+    {
+      "source_id": "60d7d2ecfd65316d3c59e081",
+      "target_id": "60d7d2ebfd6531311059e079",
+      "source_adoption": "2008-07-02",
+      "target_adoption": "2011-11-27"
+    },
+    {
+      "source_id": "60d7d2eefd653153d359e089",
+      "target_id": "60d7d2ebfd6531311059e079",
+      "source_adoption": "2010-06-01",
+      "target_adoption": "2011-11-27"
+    },
+    {
+      "source_id": "60d7d3c8fd65314ed459e50e",
+      "target_id": "666c7287201c35efa5569948",
+      "source_adoption": "2023-04-04",
+      "target_adoption": "2024-07-02"
+    },
+    {
+      "source_id": "60d7d3c8fd65314ed459e50e",
+      "target_id": "67db10b77af99e27bfd28924",
+      "source_adoption": "2023-04-04",
+      "target_adoption": "2025-04-01"
+    },
+    {
+      "source_id": "60d7d4b4fd6531a18659e98c",
+      "target_id": "676460fe7ff8934a34af4df6",
+      "source_adoption": "2013-02-04",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "60d7d730fd65317cc059f4a3",
+      "target_id": "614ccc5c550d060011fa627b",
+      "source_adoption": "2014-02-03",
+      "target_adoption": "2021-07-06"
+    },
+    {
+      "source_id": "60d7d8c2fd65317e1959fb95",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2014-05-05",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "60d7e600fd65310be25a33f4",
+      "target_id": "60d7e5e5fd653116045a3373",
+      "source_adoption": "2017-04-03",
+      "target_adoption": "2017-06-05"
+    },
+    {
+      "source_id": "60d7e600fd65310be25a33f4",
+      "target_id": "60d7e5e7fd6531197c5a337b",
+      "source_adoption": "2017-04-03",
+      "target_adoption": "2017-06-05"
+    },
+    {
+      "source_id": "60d7e8fbfd653188355a410e",
+      "target_id": "60d7e8f9fd653100ca5a4106",
+      "source_adoption": "2018-01-18",
+      "target_adoption": "2018-02-05"
+    },
+    {
+      "source_id": "60d7e9f3fd653116fe5a4550",
+      "target_id": "60d7e3f2fd653110805a2b99",
+      "source_adoption": "2018-12-04",
+      "target_adoption": "2023-07-04"
+    },
+    {
+      "source_id": "60d7ea18fd653196595a4608",
+      "target_id": "60d7ce37fd6531fc2f59ca13",
+      "source_adoption": "2007-10-02",
+      "target_adoption": "2010-10-05"
+    },
+    {
+      "source_id": "60d7eaf0fd6531a8425a49b1",
+      "target_id": "630e173b7a6a4300192dd6bd",
+      "source_adoption": "2019-01-01",
+      "target_adoption": "2020-12-07"
+    },
+    {
+      "source_id": "60d7f04dfd65312b275a6093",
+      "target_id": "676460fe7ff8934a34af4df6",
+      "source_adoption": "2020-10-06",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7cbc6fd653120a059bcb9",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2010-11-01"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7ce85fd653179b059cba6",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2011-05-02"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7cf73fd6531511f59cfbc",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2011-09-06"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7d122fd6531381759d730",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2012-04-02"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7d8a3fd6531b3b559faf8",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2014-05-05"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7d8a4fd653184f159fb00",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2014-06-02"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7d926fd6531120b59fd56",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2014-09-02"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7d927fd6531bb4259fd5e",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2014-09-02"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7dc77fd6531029e5a0b85",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2013-09-03"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7de79fd65311d295a13d4",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2015-10-05"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e0f7fd6531079b5a1eba",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2016-08-03"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e5e5fd653116045a3373",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2017-06-05"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e5e7fd6531197c5a337b",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2017-06-05"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e600fd65310be25a33f4",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2017-04-03"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e602fd653166d85a33fc",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2017-08-07"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e603fd6531864a5a3404",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2017-08-07"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e604fd653147bd5a340c",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2017-10-02"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e8f9fd653100ca5a4106",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2018-02-05"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e8fbfd653188355a410e",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2018-01-18"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e8fcfd65312f985a4116",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2018-06-04"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7e96bfd653180895a42e5",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2018-07-03"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7ed85fd653148725a554d",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2018-12-03"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7ed87fd653150a15a5555",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2019-03-05"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7ed88fd6531a3905a555d",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2019-03-05"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7ed8afd653144755a5565",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2019-06-04"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7ed8cfd6531a65e5a556d",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2019-09-03"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7f15afd6531220b5a652c",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2020-09-01"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7f26bfd653134fa5a69ff",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2019-07-02"
+    },
+    {
+      "source_id": "60d7f15cfd65315c035a6534",
+      "target_id": "60d7f26efd65311ebf5a6a0f",
+      "source_adoption": "0202-09-01",
+      "target_adoption": "2019-11-05"
+    },
+    {
+      "source_id": "60d7f291fd65312eb15a6ac9",
+      "target_id": "676460fe7ff8934a34af4df6",
+      "source_adoption": "2021-05-04",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "60d7f2a5fd65314fa85a6b2b",
+      "target_id": "60d7f2d1fd6531dd705a6bf3",
+      "source_adoption": "2021-04-06",
+      "target_adoption": "2021-05-04"
+    },
+    {
+      "source_id": "6153391ce7b21e0011152cfc",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2021-09-07",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "615ee821ee486000110b2a51",
+      "target_id": "676460fe7ff8934a34af4df6",
+      "source_adoption": "2021-10-05",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "6177f7faee486000110b31a3",
+      "target_id": "60d7f239fd65314e365a690f",
+      "source_adoption": "1990-05-22",
+      "target_adoption": "2021-02-01"
+    },
+    {
+      "source_id": "618bc7aef36eb100117625bf",
+      "target_id": "60d7f1e9fd653114ed5a67a5",
+      "source_adoption": "2020-12-10",
+      "target_adoption": "2021-03-08"
+    },
+    {
+      "source_id": "618bc7aef36eb100117625bf",
+      "target_id": "6149cb86550d060011fa6087",
+      "source_adoption": "2020-12-10",
+      "target_adoption": "2021-09-07"
+    },
+    {
+      "source_id": "61a4e9337a6a4300192d9aa1",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2021-10-04",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "61d86dc17a6a4300192da65b",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2021-11-23",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "621fbe03ac29ab001a4d8373",
+      "target_id": "60d7cf65fd6531691f59cf69",
+      "source_adoption": "2022-03-08",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "621fc0637a6a4300192db107",
+      "target_id": "60d7cf65fd6531691f59cf69",
+      "source_adoption": "2022-03-08",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "626809da7a6a4300192dbaab",
+      "target_id": "651d73a0b478255de8c78294",
+      "source_adoption": "2007-10-01",
+      "target_adoption": "2023-10-02"
+    },
+    {
+      "source_id": "626fd313ac29ab001a4d8e66",
+      "target_id": "651d73a0b478255de8c78294",
+      "source_adoption": "2013-01-14",
+      "target_adoption": "2023-10-02"
+    },
+    {
+      "source_id": "626fd4a67a6a4300192dbbf8",
+      "target_id": "651d73a0b478255de8c78294",
+      "source_adoption": "2014-06-02",
+      "target_adoption": "2023-10-02"
+    },
+    {
+      "source_id": "627136fc7a6a4300192dbd5c",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2022-05-02",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "6287ae8aac29ab001a4d956d",
+      "target_id": "630d3e8cac29ab001a4da8f9",
+      "source_adoption": "2022-05-16",
+      "target_adoption": "2022-09-16"
+    },
+    {
+      "source_id": "62a351c17a6a4300192dc6c1",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-06-06",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "62a73e13ac29ab001a4d9939",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-06-06",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "62a73e877a6a4300192dc6ec",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-06-06",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "62a73efdac29ab001a4d9944",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-06-06",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "62a74004ac29ab001a4d9959",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2022-06-06",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "62a74077ac29ab001a4d9968",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2022-06-06",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "62bdb3f57a6a4300192dcb41",
+      "target_id": "676460fe7ff8934a34af4df6",
+      "source_adoption": "2022-04-27",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "62c350e2ac29ab001a4d9df6",
+      "target_id": "60d7cf65fd6531691f59cf69",
+      "source_adoption": "2022-07-05",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "62c4513eac29ab001a4d9e33",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2022-07-04",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "62c451b87a6a4300192dcbdc",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2022-07-04",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "62f253a7ac29ab001a4da592",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2021-08-10",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "62fd0da6ac29ab001a4da7a6",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2022-07-04",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "62fd0f96ac29ab001a4da7b0",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2022-07-04",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "630655a5ac29ab001a4da814",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2022-05-02",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "630e19047a6a4300192dd6c6",
+      "target_id": "67a23fd77af99e27bfce49ba",
+      "source_adoption": "2021-04-06",
+      "target_adoption": "2026-07-06"
+    },
+    {
+      "source_id": "630e19cfac29ab001a4da917",
+      "target_id": "60d7f22cfd65312f095a68db",
+      "source_adoption": "2019-04-01",
+      "target_adoption": "2020-08-31"
+    },
+    {
+      "source_id": "632328f8ac29ab001a4daa96",
+      "target_id": "676460fe7ff8934a34af4df6",
+      "source_adoption": "2022-09-06",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "6335b3eb95ee84ce1b27b58a",
+      "target_id": "60d7cf65fd6531691f59cf69",
+      "source_adoption": "2022-10-04",
+      "target_adoption": "2023-04-04"
+    },
+    {
+      "source_id": "6345d12ef417eb1157fdb7b8",
+      "target_id": "6178a56aee486000110b321b",
+      "source_adoption": "2022-10-04",
+      "target_adoption": "2025-05-05"
+    },
+    {
+      "source_id": "636aa4a524c38f1aefde99c0",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-11-07",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "636aa716fc7eaf00bed632ce",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-11-07",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "636aa79524c38f65d1dea210",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-11-07",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "6375490324c38f7e77df6c1b",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2022-10-04",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "6375490324c38f7e77df6c1b",
+      "target_id": "614e182c550d060011fa62b0",
+      "source_adoption": "2022-10-04",
+      "target_adoption": "2025-03-10"
+    },
+    {
+      "source_id": "6391fdbe24c38ffa6ae1efc7",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-12-05",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "639b90defc7eaf2fdadaa1d7",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2022-12-05",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "639b91a424c38f0e28e312ac",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2022-12-13",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "63c9976224c38f1b16e6e82a",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2022-12-05",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "63c9976224c38f1b16e6e82a",
+      "target_id": "6178a56aee486000110b321b",
+      "source_adoption": "2022-12-05",
+      "target_adoption": "2025-05-05"
+    },
+    {
+      "source_id": "6410c976fc7eaf1a87e48126",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-03-14",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "6410cc0fb8573d6e4add561d",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-03-13",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "6412075353a13fb78f928f3f",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-03-13",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "6412077353a13fc027928f95",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-03-13",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "6412078a1bdef82feb5c6679",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-03-13",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "641207ad1bdef86c135c6702",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-03-13",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "642d7a961bdef821aa602649",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-04-03",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "642d7ab553a13f2176964e6c",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-04-03",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "645ba1541bdef8f0d563e0b7",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2023-05-01",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "645ba1ca53a13f55f99a0901",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-05-01",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "645ba34453a13fa8ae9a0c9a",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-05-01",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "645ba3b41bdef842ed63e71c",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-05-01",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "645ba81e1bdef8f35663f26a",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2023-05-01",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "645ba8961bdef8069c63f3a0",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2023-05-01",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "646d072453a13f7d419b3a85",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-05-18",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "64809396b478250bbbbdf7b5",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2023-06-05",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "6481e573b478251f4cbe1e48",
+      "target_id": "6176b2bd2f8ac90011ca61a9",
+      "source_adoption": "2023-05-01",
+      "target_adoption": "2023-06-05"
+    },
+    {
+      "source_id": "6488ae6ccdfd45a945a53dfe",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2023-06-05",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "64a5b492b478254f31c0167d",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2023-07-04",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "64ff1366b47825b570c5a7e3",
+      "target_id": "6178a56aee486000110b321b",
+      "source_adoption": "2023-09-05",
+      "target_adoption": "2025-05-05"
+    },
+    {
+      "source_id": "64ff18c1cdfd45f451ac52c9",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2023-09-05",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "64ff1aa0b4782556b0c5ae19",
+      "target_id": "6141122de7b21e00111527de",
+      "source_adoption": "2023-09-05",
+      "target_adoption": "2024-04-16"
+    },
+    {
+      "source_id": "6526dc67cdfd45f42aae90b1",
+      "target_id": "66f2fb8b023aafb9a8e97793",
+      "source_adoption": "2023-09-05",
+      "target_adoption": "2025-03-10"
+    },
+    {
+      "source_id": "652eaa62cdfd453c3faef6ce",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2022-10-11",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "6531512eb478258585c8a57e",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2022-12-05",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "653161d1b47825b0dbc8a7d8",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2023-07-04",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "6531657ab47825d682c8ab52",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2020-02-03",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "65316a66cdfd4521d7af54b6",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2020-02-03",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "653171bcb478256386c8aee6",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2020-03-02",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "6567947c8d9640263aa26f0c",
+      "target_id": "681139870f6bf74a9b562150",
+      "source_adoption": "2022-12-05",
+      "target_adoption": "2025-07-07"
+    },
+    {
+      "source_id": "656797eb9342a31b04b90cd8",
+      "target_id": "681139870f6bf74a9b562150",
+      "source_adoption": "2023-06-05",
+      "target_adoption": "2025-07-07"
+    },
+    {
+      "source_id": "659b5433f1c2f151e36bfe39",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2023-12-04",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "65c12608f1c2f151e36da753",
+      "target_id": "65d7a2ecc5b07513fe0774a4",
+      "source_adoption": "2024-02-05",
+      "target_adoption": "2024-07-02"
+    },
+    {
+      "source_id": "6601d99d0fb69824c4572c4e",
+      "target_id": "60d7a27afd6531efc658bb2a",
+      "source_adoption": "2024-02-05",
+      "target_adoption": "2025-05-05"
+    },
+    {
+      "source_id": "6601d99d0fb69824c4572c4e",
+      "target_id": "6633f8dd201c35efa553606d",
+      "source_adoption": "2024-02-05",
+      "target_adoption": "2026-04-07"
+    },
+    {
+      "source_id": "662908b50fb69824c459158b",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2024-04-08",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "6632a1f00fb69824c45a18ed",
+      "target_id": "67a23fd77af99e27bfce49ba",
+      "source_adoption": "2024-04-08",
+      "target_adoption": "2026-07-06"
+    },
+    {
+      "source_id": "663bcbac0fb69824c45aa30c",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2024-03-04",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "663ce228201c35efa553ec83",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-05-06",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "663ce6460fb69824c45abc7f",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-05-06",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "663ce79f201c35efa553f08e",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-05-06",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "663ceecb201c35efa553f8e5",
+      "target_id": "65d7a2ecc5b07513fe0774a4",
+      "source_adoption": "2024-05-06",
+      "target_adoption": "2024-07-02"
+    },
+    {
+      "source_id": "663d09b9201c35efa5540287",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-04-02",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "663d181d0fb69824c45ad433",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-03-11",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "663d1918201c35efa55408ad",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-03-11",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "6660c83f201c35efa555c7e9",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2024-05-06",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "66953457a3b5934573fff45e",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-07-02",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "66967eaea3b593457300079d",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-07-02",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "6696898ba3b59345730010ad",
+      "target_id": "6538208db47825711ac90066",
+      "source_adoption": "2023-12-05",
+      "target_adoption": "2024-01-01"
+    },
+    {
+      "source_id": "6696898ba3b59345730010ad",
+      "target_id": "66310fe10fb69824c459e6a7",
+      "source_adoption": "2023-12-05",
+      "target_adoption": "2024-05-07"
+    },
+    {
+      "source_id": "6696898ba3b59345730010ad",
+      "target_id": "66a2641aa3b593457301a41a",
+      "source_adoption": "2023-12-05",
+      "target_adoption": "2024-09-03"
+    },
+    {
+      "source_id": "66968a6fa3b5934573001213",
+      "target_id": "637e38b924c38f4168e018ac",
+      "source_adoption": "2010-12-07",
+      "target_adoption": "2022-12-21"
+    },
+    {
+      "source_id": "66968b739666b0a1e7162fc2",
+      "target_id": "60d7f1d4fd653153375a673a",
+      "source_adoption": "2019-12-20",
+      "target_adoption": "2021-03-09"
+    },
+    {
+      "source_id": "66c7579d023aafb9a8e76d11",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2024-08-12",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "66c78724023aafb9a8e7746a",
+      "target_id": "681139870f6bf74a9b562150",
+      "source_adoption": "2024-08-12",
+      "target_adoption": "2025-07-07"
+    },
+    {
+      "source_id": "66e0a177023aafb9a8e8789c",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-09-03",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "67082e48023aafb9a8ea8b45",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-10-07",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "67322db0023aafb9a8eca03f",
+      "target_id": "67d46dc27af99e27bfd24633",
+      "source_adoption": "2024-11-04",
+      "target_adoption": "2025-03-03"
+    },
+    {
+      "source_id": "677eda417ff8934a34b06c89",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2024-12-02",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "67b4d8d67af99e27bfcf6e2a",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2015-07-06",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67b4dfa77ff8934a34b36139",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2015-03-02",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67b4e1797ff8934a34b36293",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2014-04-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67b4e5407af99e27bfcf74fe",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2013-07-02",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67b4e73d7af99e27bfcf76f8",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2013-07-02",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67b5e5507ff8934a34b373bc",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2012-08-13",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67b5e93d7af99e27bfcf8636",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2012-06-04",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67c0b3c27af99e27bfd03222",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2012-05-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67c0b5e87ff8934a34b423c8",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2012-05-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67c0b8ef7af99e27bfd03682",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2012-03-05",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67c0ba867af99e27bfd037c1",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2011-06-06",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67c0bc6b7ff8934a34b428ff",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2010-11-01",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67c0beb27af99e27bfd03a7c",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2009-12-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67c0c0687ff8934a34b42cf8",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2009-04-06",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "67d08e797ff8934a34b5faca",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2025-03-10",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "67d451a57af99e27bfd23d58",
+      "target_id": "67d44a717ff8934a34b6289e",
+      "source_adoption": "2024-12-03",
+      "target_adoption": "2025-03-11"
+    },
+    {
+      "source_id": "67f58541c1e5aeef2e1c3353",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2025-04-07",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "680a8bff0f6bf74a9b55d96c",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2025-04-24",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "68113ca8c1e5aeef2e1d5fbf",
+      "target_id": "681139870f6bf74a9b562150",
+      "source_adoption": "2025-03-03",
+      "target_adoption": "2025-07-07"
+    },
+    {
+      "source_id": "681a51a20f6bf74a9b56b054",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2025-05-05",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "681b71b4c1e5aeef2e1e156d",
+      "target_id": "681b755c0f6bf74a9b56dd1f",
+      "source_adoption": "2025-04-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "683f304dc1e5aeef2e206501",
+      "target_id": "6176b7ce2f8ac90011ca61b3",
+      "source_adoption": "2025-06-02",
+      "target_adoption": "2026-02-02"
+    },
+    {
+      "source_id": "688bdd7e09d24a7f15e612a1",
+      "target_id": "60d7d0eafd6531baa659d617",
+      "source_adoption": "2025-03-03",
+      "target_adoption": "2026-03-03"
+    },
+    {
+      "source_id": "6891180f4933f55f0c5f86e9",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2025-04-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "68ac623109d24a7f15e7a227",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2025-04-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "68ac72494933f55f0c60e94d",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2025-04-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "68ac86f44933f55f0c60ebb1",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2025-07-07",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "68adcfd44933f55f0c610513",
+      "target_id": "60d7d0eafd6531baa659d617",
+      "source_adoption": "2025-07-07",
+      "target_adoption": "2026-03-03"
+    },
+    {
+      "source_id": "68adfa1109d24a7f15e7d6aa",
+      "target_id": "681b755c0f6bf74a9b56dd1f",
+      "source_adoption": "2025-08-04",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "68c80ef309d24a7f15e994a8",
+      "target_id": "67a23fd77af99e27bfce49ba",
+      "source_adoption": "2025-09-08",
+      "target_adoption": "2026-07-06"
+    },
+    {
+      "source_id": "691ce05e976cc284b106eb53",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2025-09-08",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "69c2ec7bc9c96c7cbb2b5e0b",
+      "target_id": "60d7d0eafd6531baa659d617",
+      "source_adoption": "2026-03-02",
+      "target_adoption": "2026-03-03"
+    },
+    {
+      "source_id": "69c2ec7bc9c96c7cbb2b5e0b",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2026-03-02",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "69c2ec7bc9c96c7cbb2b5e0b",
+      "target_id": "67a23fd77af99e27bfce49ba",
+      "source_adoption": "2026-03-02",
+      "target_adoption": "2026-07-06"
+    },
+    {
+      "source_id": "69efbf18c9c96c7cbb2d5031",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2021-08-18",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0b787c9c96c7cbb2d5b1c",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2023-07-05",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0b7d6c9c96c7cbb2d5b45",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0b856c9c96c7cbb2d5ba7",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2021-12-08",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0b8e8c9c96c7cbb2d5d2a",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2022-06-29",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0b9aa60b48cbd0162c65e",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2022-06-29",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0b9fdc9c96c7cbb2d5df8",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2022-08-31",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0ba4cc9c96c7cbb2d5e5c",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2022-08-31",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0ba9dc9c96c7cbb2d5f30",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2022-11-02",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0baecc9c96c7cbb2d5f95",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2022-11-02",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0bb5860b48cbd0162c8d1",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2022-11-02",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0bba6c9c96c7cbb2d60ae",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2023-07-05",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0bbe3c9c96c7cbb2d6128",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2023-07-05",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0bc32c9c96c7cbb2d6199",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2023-07-05",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0bcebc9c96c7cbb2d62f5",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2023-07-05",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c1c560b48cbd0162cbc5",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2023-07-05",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c24860b48cbd0162cc9a",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2023-11-01",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c28060b48cbd0162cd22",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2026-03-18",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c2e7c9c96c7cbb2d6557",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c35a60b48cbd0162ce69",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c38d60b48cbd0162cf04",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-11-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c441c9c96c7cbb2d66f6",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c48060b48cbd0162d011",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c50fc9c96c7cbb2d6865",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-11-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c54dc9c96c7cbb2d68d2",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c585c9c96c7cbb2d6966",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c5bc60b48cbd0162d23f",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-03-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c66060b48cbd0162d2b5",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c69c60b48cbd0162d31d",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c6e1c9c96c7cbb2d6b0e",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c76060b48cbd0162d42d",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c7abc9c96c7cbb2d6bf5",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c80dc9c96c7cbb2d6c92",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c84a60b48cbd0162d5a8",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c882c9c96c7cbb2d6e1c",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c92460b48cbd0162d7f9",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c976c9c96c7cbb2d7097",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-09-10",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0c9c060b48cbd0162d9d3",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-06-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0ca1160b48cbd0162daa1",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2026-03-18",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0ca6a60b48cbd0162db18",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-10-16",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0caa060b48cbd0162db8f",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-10-16",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cc1d60b48cbd0162dd1e",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-10-16",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cc58c9c96c7cbb2d7515",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-11-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0ccb660b48cbd0162dede",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-11-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0ccfd60b48cbd0162df9b",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-11-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cda8c9c96c7cbb2d77ca",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-11-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cdf3c9c96c7cbb2d7848",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2024-11-27",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0ce2660b48cbd0162e0dc",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-02-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cef460b48cbd0162e163",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-02-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cf59c9c96c7cbb2d79a2",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-02-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cf93c9c96c7cbb2d7a2b",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-02-26",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0cfdcc9c96c7cbb2d7aba",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-05-28",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d01560b48cbd0162e35a",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2026-03-18",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d308c9c96c7cbb2d7c21",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-05-28",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d360c9c96c7cbb2d7cae",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-05-28",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d39460b48cbd0162e4f9",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-08-06",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d3d260b48cbd0162e551",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-08-06",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d405c9c96c7cbb2d7de6",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-08-06",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d43760b48cbd0162e62e",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-08-06",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d474c9c96c7cbb2d7eba",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-09-10",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d4afc9c96c7cbb2d7f1c",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-09-10",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d4f2c9c96c7cbb2d800b",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2026-03-18",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d528c9c96c7cbb2d8066",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-09-10",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d55960b48cbd0162e888",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-10-15",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d585c9c96c7cbb2d8198",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2025-10-15",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d5b860b48cbd0162e99b",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2026-03-18",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "69f0d5f1c9c96c7cbb2d8272",
+      "target_id": "69eb85ed60b48cbd01629518",
+      "source_adoption": "2026-03-18",
+      "target_adoption": "2026-04-23"
+    },
+    {
+      "source_id": "6a5697ef60b48cbd0168ce2b",
+      "target_id": "681b755c0f6bf74a9b56dd1f",
+      "source_adoption": "2026-07-06",
+      "target_adoption": "2026-08-03"
+    },
+    {
+      "source_id": "6a8f4e2360b48cbd016bb15a",
+      "target_id": "66c7850a023aafb9a8e77393",
+      "source_adoption": "2026-04-13",
+      "target_adoption": "2026-08-03"
+    }
+  ],
+  "reciprocal_distinct_pairs": 15,
+  "multirecord_components": [
+    {
+      "size": 9,
+      "members": [
+        {
+          "id": "60d7c7a2fd65310f9a59a605",
+          "title_fr": "Règlement modifiant le Règlement sur la circulation et le stationnement.  (CA28 0018-1)",
+          "adoption_date": "2009-10-01"
+        },
+        {
+          "id": "60d7d4b4fd6531a18659e98c",
+          "title_fr": "Règlement modifiant le règlement no. CA28 0018 sur la circulation et le stationnement  (CA28 0018-2)",
+          "adoption_date": "2013-02-04"
+        },
+        {
+          "id": "60d7f04dfd65312b275a6093",
+          "title_fr": "Règlement modifiant le Règlement sur la circulation et le stationnement CA28 0018 à l'effet d'abroger des articles couverts par d'autres règlements municipaux et d'améliorer la gestion du stationnement en terrain privé (CA28 0018-3) ",
+          "adoption_date": "2020-10-06"
+        },
+        {
+          "id": "60d7f291fd65312eb15a6ac9",
+          "title_fr": "Règlement modifiant le Règlement sur la circulation et le stationnement CA28 0018 afin de permettre la modification des limites de vitesse sur les rues de l'arrondissement par ordonnance du conseil (CA28 0018-4)",
+          "adoption_date": "2021-05-04"
+        },
+        {
+          "id": "615ee821ee486000110b2a51",
+          "title_fr": "Règlement modifiant le règlement CA28 0018 sur la circulation et le stationnement afin de modifier les dispositions pénales (CA28 0018-5)",
+          "adoption_date": "2021-10-05"
+        },
+        {
+          "id": "62bdb3f57a6a4300192dcb41",
+          "title_fr": "Règlement modifiant le règlement CA28 0018 sur la circulation et le stationnement (CA28 0018-6)",
+          "adoption_date": "2022-04-27"
+        },
+        {
+          "id": "632328f8ac29ab001a4daa96",
+          "title_fr": "Règlement modifiant le règlement CA28 0018 sur la circulation et le stationnement (CA28 0018-7)",
+          "adoption_date": "2022-09-06"
+        },
+        {
+          "id": "644fab5b1bdef8daf062f64b",
+          "title_fr": "Règlement modifiant le règlement sur la circulation et le stationnement no. CA28 0018 afin d'ajouter des dispositions concernant les demi-tours (CA28 0018-8)",
+          "adoption_date": "2023-04-04"
+        },
+        {
+          "id": "676460fe7ff8934a34af4df6",
+          "title_fr": "Codification - Règlement sur la circulation et le stationnement (CA28 0018)",
+          "adoption_date": "2023-04-04"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "60d7c7a2fd65310f9a59a605",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "60d7d4b4fd6531a18659e98c",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "60d7d4b4fd6531a18659e98c",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "60d7f04dfd65312b275a6093",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "60d7f04dfd65312b275a6093",
+          "60d7d4b4fd6531a18659e98c"
+        ],
+        [
+          "60d7f04dfd65312b275a6093",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "60d7f291fd65312eb15a6ac9",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "60d7f291fd65312eb15a6ac9",
+          "60d7d4b4fd6531a18659e98c"
+        ],
+        [
+          "60d7f291fd65312eb15a6ac9",
+          "60d7f04dfd65312b275a6093"
+        ],
+        [
+          "60d7f291fd65312eb15a6ac9",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "615ee821ee486000110b2a51",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "615ee821ee486000110b2a51",
+          "60d7d4b4fd6531a18659e98c"
+        ],
+        [
+          "615ee821ee486000110b2a51",
+          "60d7f04dfd65312b275a6093"
+        ],
+        [
+          "615ee821ee486000110b2a51",
+          "60d7f291fd65312eb15a6ac9"
+        ],
+        [
+          "615ee821ee486000110b2a51",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "62bdb3f57a6a4300192dcb41",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "62bdb3f57a6a4300192dcb41",
+          "60d7d4b4fd6531a18659e98c"
+        ],
+        [
+          "62bdb3f57a6a4300192dcb41",
+          "60d7f04dfd65312b275a6093"
+        ],
+        [
+          "62bdb3f57a6a4300192dcb41",
+          "60d7f291fd65312eb15a6ac9"
+        ],
+        [
+          "62bdb3f57a6a4300192dcb41",
+          "615ee821ee486000110b2a51"
+        ],
+        [
+          "62bdb3f57a6a4300192dcb41",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "632328f8ac29ab001a4daa96",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "632328f8ac29ab001a4daa96",
+          "60d7d4b4fd6531a18659e98c"
+        ],
+        [
+          "632328f8ac29ab001a4daa96",
+          "60d7f04dfd65312b275a6093"
+        ],
+        [
+          "632328f8ac29ab001a4daa96",
+          "60d7f291fd65312eb15a6ac9"
+        ],
+        [
+          "632328f8ac29ab001a4daa96",
+          "615ee821ee486000110b2a51"
+        ],
+        [
+          "632328f8ac29ab001a4daa96",
+          "62bdb3f57a6a4300192dcb41"
+        ],
+        [
+          "632328f8ac29ab001a4daa96",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "60d7d4b4fd6531a18659e98c"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "60d7f04dfd65312b275a6093"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "60d7f291fd65312eb15a6ac9"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "615ee821ee486000110b2a51"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "62bdb3f57a6a4300192dcb41"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "632328f8ac29ab001a4daa96"
+        ],
+        [
+          "644fab5b1bdef8daf062f64b",
+          "676460fe7ff8934a34af4df6"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "60d7c7a2fd65310f9a59a605"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "60d7d4b4fd6531a18659e98c"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "60d7f04dfd65312b275a6093"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "60d7f291fd65312eb15a6ac9"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "615ee821ee486000110b2a51"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "62bdb3f57a6a4300192dcb41"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "632328f8ac29ab001a4daa96"
+        ],
+        [
+          "676460fe7ff8934a34af4df6",
+          "644fab5b1bdef8daf062f64b"
+        ]
+      ]
+    },
+    {
+      "size": 3,
+      "members": [
+        {
+          "id": "60d7d730fd65317cc059f4a3",
+          "title_fr": "Règlement sur les commissions du conseil d'arrondissement de l'Île-Bizard Sainte-Geneviève (CA28 0040)",
+          "adoption_date": "2014-02-03"
+        },
+        {
+          "id": "60d7f04efd653191835a609b",
+          "title_fr": "Règlement modifiant le règlement sur les commissions du conseil d'arrondissement de L'Île-Bizard - Sainte-Geneviève (CA28 0040-1)",
+          "adoption_date": "2020-01-14"
+        },
+        {
+          "id": "614ccc5c550d060011fa627b",
+          "title_fr": "Règlement sur les commissions et comités du conseil d'arrondissement de L'Île-Bizard - Sainte-Geneviève (CA28 0068)",
+          "adoption_date": "2021-07-06"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "60d7d730fd65317cc059f4a3",
+          "614ccc5c550d060011fa627b"
+        ],
+        [
+          "60d7f04efd653191835a609b",
+          "60d7d730fd65317cc059f4a3"
+        ],
+        [
+          "614ccc5c550d060011fa627b",
+          "60d7d730fd65317cc059f4a3"
+        ],
+        [
+          "614ccc5c550d060011fa627b",
+          "60d7f04efd653191835a609b"
+        ]
+      ]
+    },
+    {
+      "size": 2,
+      "members": [
+        {
+          "id": "60d7cdf1fd65314e6659c891",
+          "title_fr": "RCA 22 - Règlement sur l'occupation du domaine public (RCA 22)",
+          "adoption_date": "2006-06-06"
+        },
+        {
+          "id": "6684051d201c35efa5579cc1",
+          "title_fr": "RCA 179 - RÈGLEMENT MODIFIANT LE RÈGLEMENT SUR L'OCCUPATION DU DOMAINE PUBLIC (RCA 22) ET LE RÈGLEMENT SUR LES TARIFS DE L’ARRONDISSEMENT D’ANJOU - EXERCICE FINANCIER 2024 (RCA 174)",
+          "adoption_date": "2024-07-02"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "60d7cdf1fd65314e6659c891",
+          "6684051d201c35efa5579cc1"
+        ],
+        [
+          "6684051d201c35efa5579cc1",
+          "60d7cdf1fd65314e6659c891"
+        ]
+      ]
+    },
+    {
+      "size": 2,
+      "members": [
+        {
+          "id": "60d7e9f3fd653116fe5a4550",
+          "title_fr": "Règlement modifiant le Règlement sur les parcs, (R.R.V.M., c. P-3) à l'égard du territoire de l'arrondissement de Rivière-des-Prairies-Pointe-aux-Trembles (RCA18-30087)",
+          "adoption_date": "2018-12-04"
+        },
+        {
+          "id": "60d7e3f2fd653110805a2b99",
+          "title_fr": "Règlement sur les parcs, à l'égard de l'arrondissement de Rivière-des-Prairies--Pointe-aux-Trembles (P-3) - Codification administrative",
+          "adoption_date": "2023-07-04"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "60d7e3f2fd653110805a2b99",
+          "60d7e9f3fd653116fe5a4550"
+        ],
+        [
+          "60d7e9f3fd653116fe5a4550",
+          "60d7e3f2fd653110805a2b99"
+        ]
+      ]
+    },
+    {
+      "size": 2,
+      "members": [
+        {
+          "id": "60d7eaf0fd6531a8425a49b1",
+          "title_fr": "RÈGLEMENT LAS-0121 ÉTABLISSANT LES TARIFS ET ABROGEANT LE RÈGLEMENT LAS-0007",
+          "adoption_date": "2019-01-01"
+        },
+        {
+          "id": "630e173b7a6a4300192dd6bd",
+          "title_fr": "Règlement LAS-0141 établissant les tarifs et abrogeant le règlement LAS-0121",
+          "adoption_date": "2020-12-07"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "60d7eaf0fd6531a8425a49b1",
+          "630e173b7a6a4300192dd6bd"
+        ],
+        [
+          "630e173b7a6a4300192dd6bd",
+          "60d7eaf0fd6531a8425a49b1"
+        ]
+      ]
+    },
+    {
+      "size": 2,
+      "members": [
+        {
+          "id": "626809da7a6a4300192dbaab",
+          "title_fr": "Règlement modifiant le règlement sur le bruit (R.R.V.M., c. B-3) à l'égard de l'arrondissement de Rosemont-La Petite-Patrie (RCA-47)",
+          "adoption_date": "2007-10-01"
+        },
+        {
+          "id": "651d73a0b478255de8c78294",
+          "title_fr": "Règlement sur le bruit de l'arrondissement de Rosemont-La Petite- Patrie (RCA-180)",
+          "adoption_date": "2023-10-02"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "626809da7a6a4300192dbaab",
+          "651d73a0b478255de8c78294"
+        ],
+        [
+          "651d73a0b478255de8c78294",
+          "626809da7a6a4300192dbaab"
+        ]
+      ]
+    },
+    {
+      "size": 2,
+      "members": [
+        {
+          "id": "67322db0023aafb9a8eca03f",
+          "title_fr": "Règlement sur les tarifs – exercice financier 2025 (RCA24-27001)",
+          "adoption_date": "2024-11-04"
+        },
+        {
+          "id": "67d46dc27af99e27bfd24633",
+          "title_fr": "Règlement modifiant le Règlement sur l'occupation du domaine public (R.R.V.M., C. O-0.1) et le Règlement sur les tarifs - Exercice financier 2025 (RCA24-27001) (RCA25-27001)",
+          "adoption_date": "2025-03-03"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "67322db0023aafb9a8eca03f",
+          "67d46dc27af99e27bfd24633"
+        ],
+        [
+          "67d46dc27af99e27bfd24633",
+          "67322db0023aafb9a8eca03f"
+        ]
+      ]
+    },
+    {
+      "size": 2,
+      "members": [
+        {
+          "id": "67d44a717ff8934a34b6289e",
+          "title_fr": "Codification - Règlement sur les tarifs (exercice financier 2025) - AO-681",
+          "adoption_date": "2025-03-11"
+        },
+        {
+          "id": "67d459e07af99e27bfd2412a",
+          "title_fr": "Règlement sur les tarifs (exercice financier 2025) - AO-681",
+          "adoption_date": "2025-03-11"
+        }
+      ],
+      "within_component_edges": [
+        [
+          "67d44a717ff8934a34b6289e",
+          "67d459e07af99e27bfd2412a"
+        ],
+        [
+          "67d459e07af99e27bfd2412a",
+          "67d44a717ff8934a34b6289e"
+        ]
+      ]
+    }
+  ]
+}

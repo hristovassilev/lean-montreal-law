@@ -1,4 +1,10 @@
-import MontrealLaw.Catalogue
 import MontrealLaw.Articles
+import MontrealLaw.BylawInventory
+import MontrealLaw.Catalogue
+import MontrealLaw.Charter
+import MontrealLaw.CharterLinks
 import MontrealLaw.Governance
+import MontrealLaw.Housing
 import MontrealLaw.Initiative
+import MontrealLaw.Traffic
+import MontrealLaw.Water

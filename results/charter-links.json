@@ -1,0 +1,72 @@
+{
+  "source_sha256": {
+    "fr": "d57391e4430dddd27c513eeed969612bec08adc24be660535de6287992200fb1",
+    "en": "a675ea657ad9eaa83b01b9fcb73984ee6b81dce3f295006566935e5d18edc0fd"
+  },
+  "href_counts": {
+    "fr": 219,
+    "en": 223
+  },
+  "scope_counts": {
+    "fr": {
+      "main": 105,
+      "schedule C": 112,
+      "repeal notices": 2
+    },
+    "en": {
+      "main": 105,
+      "schedule C": 117,
+      "repeal notices": 1
+    }
+  },
+  "distinct_target_chapters": {
+    "fr": 53,
+    "en": 52
+  },
+  "exclusive_tag_occurrences_after_matching": {
+    "fr": [
+      [
+        "schedule C",
+        "267",
+        "C-24.1"
+      ],
+      [
+        "repeal notices",
+        "",
+        "R-3"
+      ]
+    ],
+    "en": [
+      [
+        "schedule C",
+        "55",
+        "P-29"
+      ],
+      [
+        "schedule C",
+        "114",
+        "C-19"
+      ],
+      [
+        "schedule C",
+        "164",
+        "A-19.1"
+      ],
+      [
+        "schedule C",
+        "167",
+        "A-19.1"
+      ],
+      [
+        "schedule C",
+        "222",
+        "C-47.1"
+      ],
+      [
+        "schedule C",
+        "267",
+        "C-24.2"
+      ]
+    ]
+  }
+}

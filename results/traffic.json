@@ -1,0 +1,80 @@
+{
+  "source_pins": {
+    "base_2001": {
+      "pdf_sha256": "28558f8239bac512a824ba118afacb9d9c0cd1d66d502267578ac93b305ff7ff",
+      "pdf_pages": 25
+    },
+    "mhm_2023": {
+      "pdf_sha256": "db520449a714a687f9ee50a7f98ed58b2357ce61b39feba4ebae45ab4b651f37",
+      "pdf_pages": 26
+    }
+  },
+  "counts": {
+    "base_2001": {
+      "articles": 89,
+      "numbered_insertions": [
+        "45.1"
+      ],
+      "repealed_articles": [
+        "44",
+        "45"
+      ],
+      "internal_mentions_expanded": 95,
+      "distinct_internal_pairs": 92,
+      "named_external_citations": 13,
+      "missing_article_targets": [],
+      "repealed_article_targets": [],
+      "explicit_paragraph_targets": 27,
+      "missing_or_repealed_paragraph_targets": []
+    },
+    "mhm_2023": {
+      "articles": 96,
+      "numbered_insertions": [
+        "24.1",
+        "40.1",
+        "40.2",
+        "40.3",
+        "40.4",
+        "45.1",
+        "85.1"
+      ],
+      "repealed_articles": [
+        "44",
+        "45",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "88"
+      ],
+      "internal_mentions_expanded": 81,
+      "distinct_internal_pairs": 78,
+      "named_external_citations": 14,
+      "missing_article_targets": [],
+      "repealed_article_targets": [],
+      "explicit_paragraph_targets": 21,
+      "missing_or_repealed_paragraph_targets": [
+        [
+          "mhm_2023",
+          "30",
+          11,
+          "3",
+          5,
+          4,
+          "repealed"
+        ]
+      ]
+    }
+  }
+}

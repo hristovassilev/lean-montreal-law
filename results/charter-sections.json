@@ -1,0 +1,188 @@
+{
+  "edition_date": "2026-10-15",
+  "editions": {
+    "fr": {
+      "sha256": "d57391e4430dddd27c513eeed969612bec08adc24be660535de6287992200fb1",
+      "parts": [
+        {
+          "part": "preamble",
+          "printed_labels": 0,
+          "member": "page0.xhtml"
+        },
+        {
+          "part": "Chapter I",
+          "printed_labels": 15,
+          "member": "page1.xhtml"
+        },
+        {
+          "part": "Chapter II",
+          "printed_labels": 143,
+          "member": "page2.xhtml"
+        },
+        {
+          "part": "Chapter III",
+          "printed_labels": 80,
+          "member": "page3.xhtml"
+        },
+        {
+          "part": "Chapter IV",
+          "printed_labels": 53,
+          "member": "page4.xhtml"
+        },
+        {
+          "part": "Chapter V",
+          "printed_labels": 1,
+          "member": "page5.xhtml"
+        },
+        {
+          "part": "Chapter VI",
+          "printed_labels": 41,
+          "member": "page6.xhtml"
+        },
+        {
+          "part": "Chapter VII",
+          "printed_labels": 16,
+          "member": "page7.xhtml"
+        },
+        {
+          "part": "Schedule A",
+          "printed_labels": 0,
+          "member": "page8.xhtml"
+        },
+        {
+          "part": "Schedule B",
+          "printed_labels": 0,
+          "member": "page9.xhtml"
+        },
+        {
+          "part": "Schedule C",
+          "printed_labels": 346,
+          "member": "page10.xhtml"
+        },
+        {
+          "part": "Schedule D",
+          "printed_labels": 0,
+          "member": "page11.xhtml"
+        },
+        {
+          "part": "Schedule E",
+          "printed_labels": 0,
+          "member": "page12.xhtml"
+        },
+        {
+          "part": "repeal notices",
+          "printed_labels": 0,
+          "member": "page13.xhtml"
+        }
+      ],
+      "counts": {
+        "unmarked": 581,
+        "repealed": 106,
+        "replaced": 8
+      }
+    },
+    "en": {
+      "sha256": "a675ea657ad9eaa83b01b9fcb73984ee6b81dce3f295006566935e5d18edc0fd",
+      "parts": [
+        {
+          "part": "preamble",
+          "printed_labels": 0,
+          "member": "page0.xhtml"
+        },
+        {
+          "part": "Chapter I",
+          "printed_labels": 15,
+          "member": "page1.xhtml"
+        },
+        {
+          "part": "Chapter II",
+          "printed_labels": 143,
+          "member": "page2.xhtml"
+        },
+        {
+          "part": "Chapter III",
+          "printed_labels": 80,
+          "member": "page3.xhtml"
+        },
+        {
+          "part": "Chapter IV",
+          "printed_labels": 53,
+          "member": "page4.xhtml"
+        },
+        {
+          "part": "Chapter V",
+          "printed_labels": 1,
+          "member": "page5.xhtml"
+        },
+        {
+          "part": "Chapter VI",
+          "printed_labels": 41,
+          "member": "page6.xhtml"
+        },
+        {
+          "part": "Chapter VII",
+          "printed_labels": 16,
+          "member": "page7.xhtml"
+        },
+        {
+          "part": "Schedule A",
+          "printed_labels": 0,
+          "member": "page8.xhtml"
+        },
+        {
+          "part": "Schedule B",
+          "printed_labels": 0,
+          "member": "page9.xhtml"
+        },
+        {
+          "part": "Schedule C",
+          "printed_labels": 346,
+          "member": "page10.xhtml"
+        },
+        {
+          "part": "Schedule D",
+          "printed_labels": 0,
+          "member": "page11.xhtml"
+        },
+        {
+          "part": "Schedule E",
+          "printed_labels": 0,
+          "member": "page12.xhtml"
+        },
+        {
+          "part": "repeal notices",
+          "printed_labels": 0,
+          "member": "page13.xhtml"
+        }
+      ],
+      "counts": {
+        "unmarked": 581,
+        "repealed": 109,
+        "replaced": 5
+      }
+    }
+  },
+  "scope_and_designation_sequence_equal": true,
+  "section_count_per_edition": 695,
+  "bare_numbers_reused_across_scopes": 215,
+  "marker_differences": [
+    {
+      "scope": "Schedule C",
+      "designation": "220.2",
+      "fr": "replaced",
+      "en": "repealed"
+    },
+    {
+      "scope": "Schedule C",
+      "designation": "220.3",
+      "fr": "replaced",
+      "en": "repealed"
+    },
+    {
+      "scope": "Schedule C",
+      "designation": "220.4",
+      "fr": "replaced",
+      "en": "repealed"
+    }
+  ]
+}

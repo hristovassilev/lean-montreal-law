@@ -3,7 +3,7 @@
 import MontrealLaw.Catalogue.Basic
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 0
+set_option maxHeartbeats 4000000
 
 namespace MontrealLaw.Catalogue.Shard07
 

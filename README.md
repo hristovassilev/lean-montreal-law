@@ -8,6 +8,14 @@ Three fire-safety provisions in Montréal's housing bylaw still cite a rule repe
 
 This project audits **every record in Montréal’s published bylaw catalogue** and examines selected legal texts article by article. It adapts the method of [Lean Canadian Law](https://github.com/richardsondx/lean-canadian-law) to the sources Montréal actually publishes. The catalogue records amendments and related instruments. For citations inside bylaws, we go back to the texts.
 
+## One ride, two fines. Which rules should Montréal simplify?
+
+In Mercier–Hochelaga-Maisonneuve’s April 2023 traffic bylaw, a first-time offender riding an ordinary gasoline motorcycle on a cycle path falls under two penalty clauses. [Article 78(2°)](https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/644034aa1bdef875eb624b55#page=22) says **$100–$200**. [Article 89](https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/644034aa1bdef875eb624b55#page=23) says **$30–$50**. The ranges share no amount. On a first repeat they share exactly **$100**. A [Lean proof](MontrealLaw/TrafficPenaltyConflict.lean) checks the arithmetic. The text leaves the choice of tariff unresolved.
+
+Several public guides can be corrected without changing a bylaw. Montréal’s idling page gives a gasoline car **three minutes** and omits Outremont’s **ten-second** rule. A tenant guide puts an unused room in the wrong heating category. Le Sud-Ouest’s tree-permit page excludes the exact diameter at which its certificate requirement begins. The petition page gives borough by-elections a much longer filing blackout than the bylaw.
+
+**[Read the cases, sources and proposed fixes](notes/conflicts-and-simplifications.md)**, including French wording for the resident guides and two possible amendments for the competing fines.
+
 ## What we found
 
 ### 1. Three housing provisions point to the same repealed article

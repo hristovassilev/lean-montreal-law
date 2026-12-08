@@ -4,6 +4,14 @@
 
 Que se passe-t-il lorsqu’un règlement renvoie à un article abrogé dont le numéro figure encore dans le texte? C’est le cas de trois dispositions du règlement montréalais sur la salubrité des logements. Ce projet permet de retrouver chaque renvoi, de vérifier sa cible et de reproduire le résultat avec Lean 4.
 
+## Deux fourchettes d’amendes pour la même infraction
+
+Dans la codification d’avril 2023 de Mercier–Hochelaga-Maisonneuve, une première infraction pour avoir circulé à moto sur une piste cyclable est passible, selon les [articles 78 et 89](https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/644034aa1bdef875eb624b55#page=22), d’une amende de **100 à 200 $** ou de **30 à 50 $**. Aucun montant ne respecte les deux fourchettes. À la première récidive, seul **100 $** appartient aux deux. Le [calcul vérifié en Lean](MontrealLaw/TrafficPenaltyConflict.lean) laisse ouverte la question du tarif qu’appliquerait un tribunal.
+
+D’autres corrections relèvent des guides publics. À Outremont, la règle générale pour une voiture à essence immobilisée est de **10 secondes par heure**, alors que le guide de la Ville indique **3 minutes** et omet cette particularité. En matière de chauffage, une chambre d’amis inutilisée dans un logement occupé demeure une pièce habitable. Dans Le Sud-Ouest, le seuil du certificat d’abattage inclut un tronc d’exactement **8 cm** de diamètre à 1,3 m du sol.
+
+**[Consulter les exemples, les articles et les corrections proposées](notes/conflicts-and-simplifications.md)**. Le dossier présente aussi des reformulations en français pour les consultations publiques, les permis pour animaux et l’usage de l’eau.
+
 ## Six constats
 
 | Constat | Ce que montrent les sources |

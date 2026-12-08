@@ -7,4 +7,5 @@ import MontrealLaw.Governance
 import MontrealLaw.Housing
 import MontrealLaw.Initiative
 import MontrealLaw.Traffic
+import MontrealLaw.TrafficPenaltyConflict
 import MontrealLaw.Water

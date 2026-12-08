@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Verify two dated C-4.1 editions against their printed article/paragraph citations.
+
+Usage: python3 tools/traffic.py BASE_PDF MHM_PDF [--write]
+Requires Python 3.9+ and PyMuPDF 1.26.5. No network calls.
+"""
+import argparse
+import bisect
+import csv
+import hashlib
+import io
+import json
+import re
+from pathlib import Path
+import pymupdf
+
+ROOT = Path(__file__).resolve().parents[1]
+PINS = {
+    "base_2001": ("28558f8239bac512a824ba118afacb9d9c0cd1d66d502267578ac93b305ff7ff", 25),
+    "mhm_2023": ("db520449a714a687f9ee50a7f98ed58b2357ce61b39feba4ebae45ab4b651f37", 26),
+}
+ID = r"\d+(?:\.\d+)*"
+SEP = r"(?:\s*,\s*|\s+(?:à|et|ou)\s+)"
+GROUP = ID + r"(?:" + SEP + ID + r")*"
+CITE = re.compile(r"\barticles?\s+(" + GROUP + r")", re.I)
+ALL = re.compile(r"\barticles?\b", re.I)
+QUAL = re.compile(r"\bparagraphes? (\d+(?:" + SEP + r"\d+)*) de l[’']article (" + ID + r")\b", re.I)
+H = re.compile(r"^(" + ID + r")\.\s*(.*)$")
+P = re.compile(r"^(\d+)[º°]\s+(.+)$")
+TERM = re.compile(r"(" + ID + r")(?:\s+à\s+(" + ID + r"))?")
+REPEAL = re.compile(r"^\(?abrogé\)?[.;]?$",re.I)
+
+def get_articles(path, ed):
+    digest, pages = PINS[ed]
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Wrong edition for {ed}"
+    parts, heads, active = {}, {}, None
+    appendix = []
+    with pymupdf.open(path) as doc:
+        assert len(doc) == pages
+        for page, p in enumerate(doc, 1):
+            for raw in p.get_text(sort=True).splitlines():
+                line = " ".join(raw.split()).replace("\uf0b0", "°")
+                if not line or line.startswith(("RÈGLEMENTS REFONDUS DE LA VILLE", "2 février 2001", "C-4.1 /", "maj 04-2023")):
+                    continue
+                if ed == "base_2001" and page < 4:
+                    continue  # contents
+                if line == "(a. 8)":
+                    appendix.append(page)
+                if ed == "mhm_2023" and page > 23:
+                    continue  # annex and amendment history follow the last numbered article
+                m = H.fullmatch(line)
+                if m:
+                    active, line = m.groups()
+                    assert active not in heads
+                    heads[active] = (page, "repealed" if REPEAL.fullmatch(line) else "text")
+                    parts[active] = []
+                elif line.startswith(("___","(C-4.1-")) or re.match(r"^\(?\d\d-\d{3},",line):
+                    active = None  # legislative history is separately typeset
+                    continue
+                if active:
+                    parts[active].append((page,line))
+    assert len(appendix) == 1
+    ids = list(heads)
+    assert ids == sorted(ids,key=lambda a:tuple(map(int,a.split("."))))
+    return heads, parts, appendix[0]
+
+def classify_external(suffix, src, id_):
+    if suffix.startswith(" du Code"):
+        return "Québec Highway Safety Code"
+    if suffix.startswith(" du Règlement"):
+        assert (src,id_) in {("2","2"),("86","46")}
+        return {"2":"Québec vehicle registration regulation","86":"Montréal O-0.1"}[src]
+    return None
+
+def extract(path, ed):
+    heads,parts,annex_page = get_articles(path,ed)
+    ids = list(heads)
+    edges,ext,quals = [],[],[]
+    for src, ls in parts.items():
+        body = " ".join(l for _,l in ls)
+        starts, offset = [], 0
+        for _,line in ls:
+            starts.append(offset)
+            offset += len(line)+1
+        def page(ix): return ls[bisect.bisect_right(starts,ix)-1][0]
+
+        seen = set()
+        for m in CITE.finditer(body):
+            seen.add(m.start())
+            group, pg = m[1], page(m.start())
+            external = classify_external(body[m.end():],src,group)
+            if external:
+                ext.append((ed,src,pg,group,external))
+                continue
+            for term in TERM.finditer(group):
+                a,b = term.groups()
+                targets = [a]
+                if b:
+                    i,j=ids.index(a),ids.index(b)
+                    assert i <= j
+                    targets = ids[i:j+1]   # include any numbered insertions between endpoints
+                edges.extend((ed,src,pg,t,"range" if b else "number") for t in targets)
+
+        # A demonstrative points to the previously named article 24, not the enclosing
+        # article 76. These are the only two non-numeric article mentions in each text.
+        for m in re.finditer(r"(présent|cet) (article)\b",body,re.I):
+            seen.add(m.start(2))
+            if m[1].lower()=="présent":
+                assert src=="58"
+                t=src
+            else:
+                assert src=="76"
+                prev=list(CITE.finditer(body[:m.start()]))[-1]
+                assert prev[1]=="24" and "deuxième alinéa" in body[prev.end():m.start()]
+                t=prev[1]
+            edges.append((ed,src,page(m.start(2)),t,m[1].lower()))
+        assert seen=={m.start() for m in ALL.finditer(body)}, ("Unclassified article mention",ed,src)
+
+        # Find explicit numbered paragraph lists immediately followed by an article ID.
+        # The second page map accounts for removing ordinal glyphs before matching.
+        plain = re.sub(r"(?<=\d)[º°]","",body)
+        for m in QUAL.finditer(plain):
+            group,target = m.groups()
+            if classify_external(plain[m.end():],src,target):
+                continue
+            assert target in {"3","4","22","30","72"}  # no repeated paragraph numbering in these articles
+            markers={}
+            for pg,line in parts[target]:
+                pp=P.fullmatch(line)
+                if pp:
+                    num, words=pp.groups()
+                    assert num not in markers, (target,num)
+                    markers[num]=(pg,"repealed" if REPEAL.fullmatch(words) else "text")
+            # Align this match back to the original article for page evidence.
+            pos = sum(len(re.sub(r"(?<=\d)[º°]",""," ".join(l for _,l in ls[:i+1]))) < m.start()+1 for i in range(len(ls)))
+            for term in TERM.finditer(group):
+                a,b=term.groups()
+                numbers=range(int(a),int(b or a)+1)
+                for n in numbers:
+                    pg,status=markers.get(str(n),("", "missing"))
+                    quals.append((ed,src,ls[pos][0],target,n,pg,status))
+    edges.append((ed,"Annex A",annex_page,"8","annex shorthand"))
+    return heads,edges,ext,quals
+
+def counts(h,e,x,q):
+    dead={n for n,(_,s) in h.items() if s=="repealed"}
+    return dict(articles=len(h),numbered_insertions=[n for n in h if "." in n],repealed_articles=sorted(dead,key=lambda n:int(n)),
+                internal_mentions_expanded=len(e),distinct_internal_pairs=len({(s,t) for _,s,_,t,_ in e}),
+                named_external_citations=len(x),missing_article_targets=[r for r in e if r[3] not in h],
+                repealed_article_targets=[r for r in e if r[3] in dead],
+                explicit_paragraph_targets=len(q),missing_or_repealed_paragraph_targets=[r for r in q if r[-1]!="text"])
+
+def table(fields,rows):
+    f=io.StringIO()
+    w=csv.writer(f,lineterminator="\n");w.writerow(fields);w.writerows(rows)
+    return f.getvalue()
+
+def string(s): return json.dumps(str(s),ensure_ascii=False)
+def literal(items):
+    return "[\n"+",\n".join("  "+", ".join(items[i:i+5]) for i in range(0,len(items),5))+"\n]"
+def make_lean(data):
+    buf=["import Std\n\n/-! Generated from the 2001 base and April 2023 Mercier–Hochelaga-Maisonneuve editions.\n    See notes/traffic.md for source pins, scope and the two paragraph findings. -/\nnamespace MontrealLaw.Traffic\n"]
+    for ed,p in zip(PINS,["base","mhm"]):
+        heads,edges,_,quals=data[ed]
+        buf.append(f"def {p}Articles : List (String × Bool) := "+literal(["("+string(n)+", "+str(s=="repealed").lower()+")" for n,(_,s) in heads.items()]))
+        buf.append(f"def {p}Refs : List (String × String) := "+literal(["("+string(s)+", "+string(t)+")" for _,s,_,t,_ in edges]))
+        # Retain statuses and source/target for all checked paragraph citations.
+        buf.append(f"def {p}Paragraphs : List (String × String × Nat × String) := "+literal(
+            ["("+string(s)+", "+string(t)+", "+str(n)+", "+string(result)+")" for _,s,_,t,n,_,result in quals]))
+    buf.append("""def badArticleRefs (a : List (String × Bool)) (r : List (String × String)) :=
+  r.filter (fun edge => !a.contains (edge.2, false))
+def badParagraphRefs (r : List (String × String × Nat × String)) :=
+  r.filter (fun x => x.2.2.2 != "text")
+set_option maxRecDepth 12000
+set_option maxHeartbeats 5000000
+
+theorem distinct_article_ids :
+    (baseArticles.map Prod.fst).Nodup ∧ (mhmArticles.map Prod.fst).Nodup := by decide
+theorem heading_counts : baseArticles.length = 89 ∧ mhmArticles.length = 96 := by decide
+theorem no_broken_article_links :
+    badArticleRefs baseArticles baseRefs = [] ∧ badArticleRefs mhmArticles mhmRefs = [] := by decide
+theorem broken_numbered_paragraph_links :
+    badParagraphRefs baseParagraphs = [] ∧
+    badParagraphRefs mhmParagraphs = [("30", "3", 5, "repealed")] := by decide
+theorem same_towing_article_different_status :
+    ("69", false) ∈ baseArticles ∧ ("69", true) ∈ mhmArticles := by decide
+theorem new_penalty_points_to_new_skating_rule :
+    ("76", "24") ∈ baseRefs ∧ ("76", "24") ∈ mhmRefs ∧
+    ("89", "24.1") ∈ mhmRefs ∧ ("24.1", false) ∈ mhmArticles := by decide
+
+end MontrealLaw.Traffic""")
+    return "\n\n".join(buf)+"\n"
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("base",type=Path);ap.add_argument("borough",type=Path);ap.add_argument("--write",action="store_true")
+    args=ap.parse_args()
+    if pymupdf.__version__!="1.26.5":raise SystemExit("Use PyMuPDF 1.26.5 to reproduce the text layout.")
+    data={ed:extract(path,ed) for ed,path in zip(PINS,[args.base,args.borough])}
+    stats={"source_pins":{ed:{"pdf_sha256":d,"pdf_pages":n} for ed,(d,n) in PINS.items()},
+           "counts":{ed:counts(*v) for ed,v in data.items()}}
+    tables={
+        "traffic-articles":(("edition","article","pdf_page","status"),[(ed,n,pg,s) for ed,(h,*_) in data.items() for n,(pg,s) in h.items()]),
+        "traffic-references":(("edition","source","pdf_page","target","kind"),[r for _,e,_,_ in data.values() for r in e]),
+        "traffic-external":(("edition","source","pdf_page","target","external_instrument"),[r for _,_,x,_ in data.values() for r in x]),
+        "traffic-paragraphs":(("edition","source","source_pdf_page","target_article","target_numbered_paragraph","target_pdf_page","target_status"),
+           [r for _,_,_,q in data.values() for r in q])}
+    outputs={f"results/{name}.csv":table(*v) for name,v in tables.items()}
+    outputs.update({"results/traffic.json":json.dumps(stats,ensure_ascii=False,indent=2)+"\n","MontrealLaw/Traffic.lean":make_lean(data)})
+    for name,value in outputs.items():
+        dest=ROOT/name
+        if args.write:dest.write_bytes(value.encode())
+        elif dest.read_bytes()!=value.encode():raise SystemExit("Generated output differs: "+name)
+    print(json.dumps(stats,ensure_ascii=False))
+if __name__=="__main__":main()

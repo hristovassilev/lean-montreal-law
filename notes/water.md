@@ -14,12 +14,18 @@ Montréal’s drinking-water bylaw compares the building number with the **day o
 | Source in bylaw 13-023 | How it enters the model |
 | --- | --- |
 | Art. 3, p. 2 | Residential lawn using municipal drinking water in the City of Montréal. Commercial or institutional horticultural production and fire protection are outside this example. |
-| Art. 8, p. 3 | For a portable sprinkler or soaker hose, the regular rule requires dry weather, 20:00–23:00, and matching address and date parity. All examples fix the time at 21:00 on a dry evening. |
+| Art. 8, p. 3 | For a portable sprinkler or soaker hose, the regular rule requires dry weather, 20:00–23:00, and matching address and date parity. The model assumes dry weather and takes as input whether the time lies within the window. The month-end examples fix the time at 21:00. |
 | Art. 10, p. 4 | Runoff into the street or onto a neighbouring property defeats the test on any date. |
 | Art. 11, p. 4 | A qualifying new lawn can be watered daily during the 15-day period following the start of the work. The same paragraph also covers specified new planting and landscaping, outside this model. A Boolean records whether the new-lawn provision applies. |
 | Art. 17, p. 5 | A public notice may prohibit a particular use in a specified sector for a set period. The input is true only if the actual notice covers **this** use, place and time. |
 
-The [Lean file](../MontrealLaw/Water.lean) checks both addresses, the new-lawn exception on a wrong-parity date, and the effect of runoff or a notice for every input. A pass covers only these provisions in the stated scenario. The model does not classify hand watering, automatic irrigation, other municipal requirements, or cases outside the fixed time and weather. It does not calculate a planting date or track active notices.
+The month-end examples use consecutive civil dates supplied by the reader. Lean checks the address and day parity, the new-lawn exception, and the effect of runoff and notices. A pass covers these provisions under the stated assumptions. Hand watering, automatic irrigation, rainfall, eligibility dates and the contents of notices are outside the model. [Lean file](../MontrealLaw/Water.lean)
+
+## When does the reading of article 11 change the answer?
+
+Article 11 allows daily watering of qualifying new lawns and opens with *Malgré les articles 8 et 9*. Does that also lift the regular hours? Both readings agree at 21:00, even on a wrong-parity date. At noon on a dry day, keeping the hours makes watering a qualifying new lawn fail. Waiving them makes it pass if there is no runoff or applicable notice.
+
+The theorem `hours_readings_differ_iff` proves exactly when the two readings produce different outcomes across the model. The readings differ exactly when the time is outside the window, the new lawn qualifies, and neither runoff nor an applicable notice independently blocks watering. The result identifies the question on which a legal interpretation matters. It supplies no authority for choosing a reading. [Lean file](../MontrealLaw/Water.lean) · [City guidance comparison](water-guidance.md)
 
 ## Sources
 

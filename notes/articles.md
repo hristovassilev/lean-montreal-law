@@ -9,9 +9,17 @@ Open [the city’s record for bylaw 03-096](https://montreal.ca/reglements-munic
 | Art. 64.28(1°), p. 23 | An exception for certain dead-end corridors in noncombustible buildings expressly requires an alarm system and cites art. 64.45 in a “despite” clause. |
 | Art. 64.45, p. 28 | The heading remains, marked repealed. It no longer supplies the rule invoked by those references. |
 
-**Why this matters.** A test that only checks whether each destination number exists gives this bylaw a clean result. A second test that asks whether the destination still contains substantive text flags all three references. Each warrants review in context. For example, art. 64.28 states an alarm condition in its own words, and arts. 64.29–64.31 incorporate its three conditions. Nothing in this audit establishes that any current alarm obligation has lapsed. Chapter X.1 has a restricted scope under art. 6.1. Other fire and building rules are outside the model.
+All 74 extracted references resolve to printed headings. Looking up the repeal marker on each target flags these three occurrences. The enacted repeal supplies the historical basis for calling the references stale. Reading each clause establishes what the reference does there.
 
 The [enacted 2009 amendment 03-096-3, art. 14](https://montreal.ca/reglements-municipaux/recherche/60d7c5acfd65311a2d599d13) supplies the original wording. In the register choose **Texte réglementaire**. PDF pp. 7 and 9 contain the three references and p. 14 introduces the detection and alarm system requirements in art. 64.45. The later [June 22, 2012 consolidation in the City’s Supreme Court filing](https://www.scc-csc.ca/pdf/case-documents/35971/FM030_Intervenante_Ville-de-Montr%C3%A9al.pdf#page=45) retains the references (filing PDF pp. 36, 39–40) and marks 64.45 repealed (p. 45). The filing reproduces the municipal document. It does not establish that a court ruled on these provisions.
+
+## What follows for the exceptions
+
+In arts. 64.11(3°) and 64.22(1°), an existing alarm system is an independent reason the specified smoke detectors must be connected when relying on the exception. The model leaves open any requirement attributed to art. 64.45. Lean proves that, if a system already exists, the detector connection condition applies for either value of that disputed input. Article 64.11 specifies the corridor leading to the stair. Article 64.22 specifies the stair enclosure.
+
+For a dead-end corridor that serves as the only access to the two required exits, art. 64.28(1°) expressly requires the alarm system. Arts. 64.29–64.31 incorporate that condition along with the detector and door conditions. For example, in noncombustible construction with a corridor longer than 15 m, a direct exterior balcony from every dwelling opening onto the dead-end portion can satisfy the alternative to sprinklers under art. 64.29. Lean proves that even someone relying on this balcony option must satisfy all three conditions, including the alarm requirement. A worked case with a 15.001 m corridor satisfies the model.
+
+These proofs concern specified exceptions in a building already subject to chapter X.1. Arts. 3–6.1 determine scope, including the exemption from chapter VIII of Québec’s Safety Code. The model uses whole millimetres and leaves other routes to compliance, independent fire rules and enforcement outside its conclusions. The [fire-safety predicates and proofs](../MontrealLaw/HousingFire.lean) are a hand transcription of pp. 20, 22–24. The [generated article inventory](../MontrealLaw/Articles.lean) separately verifies the three reference pairs.
 
 ## What was counted
 

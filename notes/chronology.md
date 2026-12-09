@@ -2,7 +2,7 @@
 
 In L’Île-Bizard–Sainte-Geneviève, one traffic and parking [consolidation](https://montreal.ca/reglements-municipaux/recherche/676460fe7ff8934a34af4df6) and each of eight amendments to CA28 0018 link to one another in both directions. The numbered amendments run from [CA28 0018-1, adopted in 2009](https://montreal.ca/reglements-municipaux/recherche/60d7c7a2fd65310f9a59a605), to [CA28 0018-8, adopted in 2023](https://montreal.ca/reglements-municipaux/recherche/644fab5b1bdef8daf062f64b). The nine records make up the largest group in which every record can reach every other by following the published links.
 
-Across the snapshot there are eight such groups with two or more records. Their sizes are nine, three and six pairs. There are also 15 pairs linked directly in both directions. Counting mutually linked pairs answers a different question from counting groups of any size connected by paths.
+Across the snapshot there are eight such groups with two or more records. Their sizes are nine, three and six pairs. There are also 15 pairs linked directly in both directions. A reciprocal catalogue link can connect an amendment and its consolidation without imposing any duty on a resident. Counting mutually linked pairs answers a different question from counting groups of any size connected by paths.
 
 ## Why the adoption date matters
 

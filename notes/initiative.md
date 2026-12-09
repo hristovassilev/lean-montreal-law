@@ -10,9 +10,12 @@ The decree is a cross-check. Article 15 calls for the city's borough socioeconom
 
 ## What the model checks
 
+**Can both minimums be met?** Yes. Given at least 5,000 eligible residents, 5,000 signatures satisfy both the guide’s minimum and the article 15 benchmark. The disputed question is whether 5,000 are *necessary*. Under the model's whole-signature convention, 5,000 is the smallest count that works exactly when the eligible population exceeds 99,980. At 99,980, precisely 4,999 signatures suffice. Compare the general proofs `guide_and_borough_benchmark_can_both_be_met` and `five_thousand_is_minimum_iff` with the conditional Anjou calculation above.
+
 | Provision of Annex B | Rule and consequence |
 | --- | --- |
 | Art. 1 | A natural person aged 15 or older living in the relevant territory may sign. A 15-year-old borough resident meets those conditions. A 14-year-old resident and a 15-year-old nonresident each fail one. |
+| Art. 3(9°) | For one completed earlier project on the same subject, the guide's two-year screen excludes a case the bylaw would leave unaffected exactly when the project was received in the two-year window and its launch notice was never published. Other grounds may still exclude the new project. [Compare the guide and the consolidated text](petition-guidance.md#3-receipt-alone-does-not-trigger-the-two-year-exclusion). |
 | Arts. 3(3), 6(3), 15 | A subject that is essentially budgetary, such as taxation, is excluded. More signatures cannot cure that exclusion. A project with a financial cost is not automatically essentially budgetary. |
 | Arts. 6(3), 10, 15 | 24 eligible signers fall short of the initial count and 25 meet it. Even 25 valid signatures on the chosen medium fall short of the 15,000 required for a full central petition. Its 90-day signing period starts on publication of the notice. |
 | Arts. 11, 13, 15 | Only one official medium can be used for a petition. With 7,500 signatures on paper and 7,500 electronically, neither medium supplies the 15,000 needed for a central matter. |

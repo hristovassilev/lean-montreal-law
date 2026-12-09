@@ -1,6 +1,6 @@
 # Heating an ordinary Montréal dwelling
 
-The [City's register for bylaw 03-096](https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96) identifies the September 1, 2026 administrative consolidation and its latest amendment, 03-096-10. Select **03-096 - Codifié 1er septembre 2026.pdf** under **Codifications administratives**. The regulation applies across the City's boroughs. The scope and exclusions appear in sections 3–6. This model assumes an ordinary dwelling covered by the regulation. It does not classify institutional, tourist or health-care facilities.
+The [City's register for bylaw 03-096](https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96) identifies the September 1, 2026 administrative consolidation and its latest amendment, 03-096-10. Select **03-096 - Codifié 1er septembre 2026.pdf** under **Codifications administratives**. The regulation applies across the City's boroughs. The scope and exclusions appear in sections 3–6, including the narrower list of provisions for an artist's live-in studio in § 5.1. This model assumes an ordinary apartment covered by the heating rules.
 
 | Provision | What the legal text says | What the model checks |
 | --- | --- | --- |
@@ -12,4 +12,15 @@ The [City's register for bylaw 03-096](https://montreal.ca/reglements-municipaux
 
 [The Lean proofs](../MontrealLaw/Housing.lean) cover the exact cutoff, equipment failure at every outdoor temperature, and the failure of whole-dwelling averaging. Section 37’s capacity test uses the outdoor-temperature threshold directly. A separate section 38 test accepts 15.0°C and rejects 14.9°C in either covered area using the temperature maintained by the permanent installation. The examples use temperatures exact to tenths of a degree and do not prescribe rounding or model instrument error. They do not determine health risks, responsibility for heating bills, lease remedies or compliance with other laws.
 
-The consulted PDF has SHA-256 `77534d18ceb6d4fa7cbc37b47872e475a72c88187b29948c6f88e7118cba30a2`. The consolidation attributes the current wording of §§ 37–38 to amendment 03-096-10, s. 6.
+## Can the 10°C and 15°C duties both be met?
+
+Take a wholly vacant apartment building designed for heating. Assume an ordinary vacant dwelling covered by § 38, a common indoor temperature throughout the building, and the measurement location specified by the building rule. Section 14 requires permanent equipment in good condition capable of maintaining at least 10°C, and the actual temperature must stay at or above 10°C at all times. Section 38 requires permanent equipment that maintains at least 15°C in the vacant dwelling. Section 37 describes heating capacity for an occupant. The occupied-room model above does not determine whether a separate capacity duty continues during vacancy. [Building bylaw 23-016, § 14, January 2026 consolidation, p. 4](https://montreal.ca/reglements-municipaux/recherche/65367ccbb478251f58c8e622) · [Housing bylaw 03-096, §§ 37–38, September 2026 consolidation, p. 12](https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96)
+
+| Constant temperature, permanent working system capable of 21°C | Building § 14 | Dwelling § 38 |
+| --- | --- | --- |
+| 12°C | Pass | Fail |
+| 15°C | Pass | Pass |
+
+The theorem `overlapping_floors_iff` covers every spatially uniform temperature history the heating system can sustain. Given that premise, the two selected duties hold together exactly when the equipment is permanent and working and the maintained temperature stays at or above 15°C. The 15°C example is a witness that the two minima are compatible. For a building with different temperatures in different rooms or units, a measurement in one apartment cannot stand in for the others. [Lean definitions and proofs](../MontrealLaw/Housing.lean)
+
+The [source manifest](../data/source-manifest.json) records both PDF digests. The housing consolidation attributes the current wording of §§ 37–38 to amendment 03-096-10, s. 6.

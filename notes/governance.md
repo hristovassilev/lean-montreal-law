@@ -18,4 +18,6 @@ Québec's [Charter of Ville de Montréal, metropolis of Québec](https://www.leg
 
 [Governance.lean](../MontrealLaw/Governance.lean) partitions members among yes votes, no votes and members who did not vote. It proves the three threshold values in the table, the effect of combining the original and extension periods, and the unanimous counterexample. It also proves that meeting the longer declaration's voting threshold always meets the municipal rights-charter voting threshold for the same tally.
 
+For every tally, `different_two_thirds_outcomes_iff` gives the exact circumstances in which the two tests differ. At least one ballot must be cast. There must be at least two yes votes per no vote, but fewer than two yes votes per member who voted no or did not vote. If everyone votes, the two tests always agree. The two sections govern different motions.
+
 The duration arithmetic covers whole calendar months with matching endpoints. The predicates assume a properly constituted meeting and a legally eligible motion. They do not determine quorum, eligibility to vote, validity of absences, disputes over dates, vacancies or whether a step is a new declaration or an extension. The rights charter in s. 86.1 is a municipal instrument. Québec enacted the provincial statute that prescribes how it may be amended.

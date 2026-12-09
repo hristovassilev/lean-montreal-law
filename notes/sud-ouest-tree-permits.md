@@ -1,6 +1,6 @@
 # When does a tree permit apply in Le Sud-Ouest?
 
-Checked December 8, 2026. The [borough’s private-tree permit guide](https://montreal.ca/demarches/demander-un-permis-dabattage-darbre-sur-un-terrain-prive?arrondissement=SO), updated October 2, 2026, covers trees other than ash. These findings concern private land in Le Sud-Ouest. They compare the guide with the borough's bylaws. No incompatibility between the two bylaws was found in these provisions.
+Checked December 8, 2026. The [borough’s private-tree permit guide](https://montreal.ca/demarches/demander-un-permis-dabattage-darbre-sur-un-terrain-prive?arrondissement=SO), updated October 2, 2026, covers trees other than ash. These findings concern private land in Le Sud-Ouest. The page opens with general advice to obtain a permit. The discrepancy occurs in its list of size thresholds for this borough.
 
 [Dated screenshot of the City guide](sud-ouest-permit-guide-2026-12-08.jpg). On December 8, 2026 the page displayed **Le Sud-Ouest** directly above the diameter, fill, branch and root thresholds. The cropped excerpt is provided for source verification. Source credit belongs to Ville de Montréal.
 
@@ -8,10 +8,12 @@ Checked December 8, 2026. The [borough’s private-tree permit guide](https://mo
 
 | If a resident plans to… | What the guide says | What the bylaw says |
 | --- | --- | --- |
-| Fell a non-ash tree measuring exactly **8 cm** at chest height and **9 cm** at stump height | The listed sizes are **more than** 8 cm or **more than** 10 cm. Neither test catches this tree. | [Certificate bylaw RCA11 22007](https://montreal.ca/reglements-municipaux/recherche/60d7ce77fd6531996059cb4c), arts. 1 and 34.18, pp. 2 and 14. The exemption requires **both** measurements to fall below their respective thresholds. This tree requires a certificate. The same issue arises at exactly 10 cm at stump height. |
+| Fell a non-ash tree measuring exactly **8 cm** at chest height and **9 cm** at 15 cm above ground | The listed sizes are **more than** 8 cm or **more than** 10 cm. Neither test catches this tree. | [Certificate bylaw RCA11 22007](https://montreal.ca/reglements-municipaux/recherche/60d7ce77fd6531996059cb4c), arts. 1 and 34.18, pp. 2 and 14. The exemption requires **both** measurements to fall below their respective thresholds. This tree requires a certificate. The same issue arises at exactly 10 cm at stump height. |
 | Cover the root system of a large non-ash tree with **exactly 20 cm of fill**, including the ground beneath its crown | The guide lists raising the ground beneath the crown by **more than** 20 cm. | [Zoning bylaw 01-280, art. 397(4), p. 147](https://www1.ville.montreal.qc.ca/CartesInteractives/sud-ouest/doc/REGLEMENT_URBANISME_SO.PDF#page=147) classifies covering the root system with **20 cm or more** of fill as felling. Article 397.1 restricts when a tree of the specified size may be felled. |
 | Remove exactly **half of the living crown**, also amounting to half of all branches | The branch-count test starts at **50%**, including equality. | [Art. 397(1)](https://www1.ville.montreal.qc.ca/CartesInteractives/sud-ouest/doc/REGLEMENT_URBANISME_SO.PDF#page=147) specifies **more than 50% of the living crown**. Counting branches can also give a different result from measuring the share of the living crown removed. |
 | Sever exactly **40% of the root system**, without compromising anchoring roots or eliminating the tree | The guide includes **40%** in its root-cutting test. | [Art. 397(3)](https://www1.ville.montreal.qc.ca/CartesInteractives/sud-ouest/doc/REGLEMENT_URBANISME_SO.PDF#page=147) specifies **more than 40% of the root system**. Equality alone does not trigger this paragraph. |
+
+The [Lean proof](../MontrealLaw/TreePermit.lean) checks every pair of exact rational diameters measured at 1.3 m and 15 cm. The certificate exemption and the zoning size condition agree. The guide’s size bullet misses a covered tree exactly when at least one diameter equals its cutoff and neither exceeds it. A tree measuring 8 cm and 11 cm, for example, still appears in the guide because its stump diameter exceeds 10 cm. The other findings on this page come from reading the cited provisions.
 
 **Suggested French wording**
 

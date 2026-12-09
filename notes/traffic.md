@@ -60,3 +60,19 @@ lake env lean MontrealLaw/Traffic.lean
 The command verifies both file hashes and compares its outputs byte for byte. [The JSON summary](../results/traffic.json) records the complete hashes and counts. [The article inventory](../results/traffic-articles.csv), [article references](../results/traffic-references.csv), [numbered-paragraph references](../results/traffic-paragraphs.csv) and [external citations](../results/traffic-external.csv) give PDF page numbers. These count the cover and contents pages. The original amending texts were also reviewed on December 8, 2026.
 
 **Where the five fine ranges come from.** The extractor reads the two dollar amounts from the opening lines of articles 76 and 78 and from the three numbered offence-history clauses in article 89. It records the clause, PDF page, lower and upper endpoint in [traffic-tariffs.csv](../results/traffic-tariffs.csv) and generates the five dollar pairs consumed by the fine model. A changed or unrecognized clause label fails extraction. The conversion to cents, who can violate article 24, which schedule mentions that violation and whether to test both schedules together are visible in [the rule model](../MontrealLaw/TrafficPenaltyConflict.lean).
+
+**Executable comparison.** `compareFines` takes a trip and an offence stage. It returns no applicable clause, disjoint applicable ranges, or the full inclusive range they share. `compareFines_correct` proves for every trip, history and whole-cent amount that the computation admits that amount exactly when at least one clause applies and every applicable clause admits it. `noClause_iff` proves that zero applicable clauses is a separate outcome from disjoint ranges. This answers the common-fine question under the stated reading. It does not choose a governing clause.
+
+Run a concrete case from the repository root after `lake build`:
+
+```sh
+lake env lean --stdin <<'LEAN'
+import MontrealLaw.TrafficPenaltyConflict
+open MontrealLaw.TrafficPenaltyConflict
+#eval compareFines motorcycleOnTrack .firstOffence
+#eval compareFines motorcycleOnTrack .firstRepeat
+#eval compareFines ⟨.multipurposePath, .onFoot, false⟩ .firstOffence
+LEAN
+```
+
+These return disjoint schedules, a shared interval of 10,000–10,000 cents, and no applicable clause, respectively.

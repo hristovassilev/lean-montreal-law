@@ -1,6 +1,6 @@
 # Heating an ordinary Montréal dwelling
 
-The [City's register for bylaw 03-096](https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96) identifies the September 1, 2026 administrative consolidation and its latest amendment, 03-096-10. Select **03-096 - Codifié 1er septembre 2026.pdf** under **Codifications administratives**. The regulation applies across the City's boroughs. The scope and exclusions appear in sections 3–6, including the narrower list of provisions for an artist's live-in studio in § 5.1. This model assumes an ordinary apartment covered by the heating rules.
+The [City's register for bylaw 03-096](https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96) identifies the September 1, 2026 administrative consolidation and its latest amendment, 03-096-10. Select **03-096 - Codifié 1er septembre 2026.pdf** under **Codifications administratives**. The regulation applies across the City's boroughs. The scope and exclusions appear in sections 3–6, including the narrower list of provisions for an artist's live-in studio in § 5.1. This model assumes an ordinary apartment covered by the heating rules. It also assumes the director has imposed no alternative measure under § 18.1 (p. 5), which gives the director discretion when the prescribed conditions cannot reasonably be applied.
 
 | Provision | What the legal text says | What the model checks |
 | --- | --- | --- |

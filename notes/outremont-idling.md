@@ -12,6 +12,12 @@ The [borough’s own notice](https://montreal.ca/articles/outremont-apres-10-sec
 
 These examples assume a conventional gasoline car with no other applicable exception. A vehicle held at a traffic light or in congestion is excluded under art. 33(4). If frost or freezing rain makes driving unsafe, art. 33(5) allows the time necessary to make driving safe. Electric and hybrid vehicles are excluded under art. 33(7). Article 33 lists additional exclusions for particular vehicle uses.
 
+## Executable rule
+
+[Idling.lean](../MontrealLaw/Idling.lean) computes one of three results under articles 32–34: outside the rule, ten seconds, or 180 seconds. It accepts a total in exact fractional seconds for a specified 60-minute period, the month, the hourly airport temperature, vehicle facts and reasons for running the engine. It represents all eleven article 33 paragraphs. The theorem `exceeds_iff_nuisance` proves that the result agrees with a separate clause-by-clause proposition for every modelled input. The ordinary gasoline examples compare it with the city guide’s nominal three-minute figure. Other city-guide vehicle categories and exceptions are outside that comparison.
+
+The circumstances must hold for the time assessed. For example, the frost provision lasts only as long as necessary for safe driving. A single call cannot allocate time across a wait during which the vehicle changes use or the need to clear frost ends. The model takes a chosen hour and its observed total as inputs; it does not establish the facts from engine logs or decide how an enforcement authority selects the period.
+
 ## Suggested wording for the citywide guide
 
 > **Outremont.** Pour une voiture à essence non hybride à l’arrêt, la limite est de 10 secondes par période de 60 minutes. S’il fait moins de 0 °C ou plus de 25 °C, le moteur peut tourner jusqu’à 3 minutes par période de 60 minutes pour chauffer ou climatiser l’habitacle lorsqu’une personne s’y trouve. Si la voiture est vide, cette exception ne s’applique pas. Consultez l’article 33 pour les autres exceptions, notamment en cas d’embouteillage, de feu de circulation, de givre ou de verglas.

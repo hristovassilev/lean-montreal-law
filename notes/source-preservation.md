@@ -23,4 +23,7 @@ python3 tools/charter.py "$S/charter-fr.epub" "$S/charter-en.epub" --check
 python3 tools/charter-links.py "$S/charter-fr.epub" "$S/charter-en.epub" --check
 ```
 
-A successful run compares the generated outputs with the committed files. A matching hash identifies the edition. It does not establish that an enactment is still in force.
+A successful run compares the generated outputs with the committed files. The offline checks rebuild the catalogue from the committed municipal CSV, check the Lean modules, and test the committed subject inventories and reports. A separate CI job retrieves the four edition-specific City PDF attachments identified by `download_url` in the manifest and replays their extraction. The Charter EPUB URLs may be updated in place; use bytes matching the recorded hashes to replay those two extractions. A matching hash identifies the edition. Current legal effect requires a separate check of enactment, amendments and scope.
+
+
+The 19-file pack predates the standalone [initiative consolidation](initiative.md#sources-and-limits). It also excludes the live HTML resident guides, the population decree and other documents linked for context. The Sud-Ouest comparison includes a dated screenshot. For the other guides, the notes give the observed wording and review date; subsequent web edits may affect independent verification of what the page said that day.

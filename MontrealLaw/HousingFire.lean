@@ -3,7 +3,8 @@ import Std
 /-! Selected conditions in housing bylaw 03-096, September 1, 2026 edition,
 pp. 20, 22–24. These are ways to use specific exceptions for stairs or corridors.
 Assume the building is already within chapter X.1's territorial, residential
-and exemption rules (arts. 3–6.1). The source and scope are in notes/articles.md. -/
+and exemption rules (arts. 3–6.1), with no different measures applied by the
+director under art. 18.1. The source and scope are in notes/articles.md. -/
 namespace MontrealLaw.HousingFire
 
 /-- For art. 64.11(3°) use the detectors in the corridor leading to the exit stair.

@@ -1,4 +1,5 @@
 import Std
+import Std.Time
 
 /-!
 # Montréal petitions for a public consultation
@@ -133,5 +134,108 @@ theorem prior_project_screen_disagrees_iff (receivedInWindow : Bool) (outcome : 
         receivedInWindow = true ∧ outcome = .noLaunchNotice := by
   cases receivedInWindow <;> cases outcome <;>
     simp [guidePriorProjectExcludes, priorProjectExcludes]
+
+namespace Election
+open Std.Time
+
+/-- A by-election confirmed relevant to the petition. The call and opening
+of the electoral period are separately sourced events; neither can follow the poll. -/
+structure ByElection where
+  called : PlainDate
+  electoralStart : PlainDate
+  poll : PlainDate
+  callBeforePoll : called.toEpochDay.val ≤ poll.toEpochDay.val
+  startBeforePoll : electoralStart.toEpochDay.val ≤ poll.toEpochDay.val
+
+/-- Article 5(1), January 1 through November 15 of a general election year. -/
+def annualWindow (day : PlainDate) : Prop :=
+  day.month.val < 11 ∨ (day.month.val = 11 ∧ day.day.val ≤ 15)
+
+/-- Civil dates during the electoral period, evaluated before close of polling
+on polling day. Dates come from the authority's timetable. -/
+def ByElection.electoralPeriod (e : ByElection) (day : PlainDate) : Prop :=
+  e.electoralStart.toEpochDay.val ≤ day.toEpochDay.val ∧ day.toEpochDay.val ≤ e.poll.toEpochDay.val
+
+/-- Article 5(2). Model both readings of the endpoint on the day after the
+poll. They agree on every other day. Signature solicitation is expressly barred
+for the duration of the suspension. -/
+def ByElection.suspends (e : ByElection) (includeDayAfter : Bool) (day : PlainDate) : Prop :=
+  e.called.toEpochDay.val ≤ day.toEpochDay.val ∧
+    day.toEpochDay.val ≤ e.poll.toEpochDay.val + (if includeDayAfter then 1 else 0)
+
+def solicitationSuspended (elections : List ByElection) (includeDayAfter : Bool)
+    (day : PlainDate) : Prop :=
+  ∃ e ∈ elections, e.suspends includeDayAfter day
+
+/-- The day after polling is the only date on which the two endpoint readings
+change the result for this election, regardless of when it was called. -/
+theorem suspension_readings_differ_iff (e : ByElection) (day : PlainDate) :
+    (e.suspends true day ∧ ¬ e.suspends false day) ↔
+      day.toEpochDay.val = e.poll.toEpochDay.val + 1 := by
+  have order := e.callBeforePoll
+  simp only [ByElection.suspends, if_true, Bool.false_eq_true, if_false, Int.add_zero]
+  omega
+
+/-- Filing an initial project is barred during either express filing restriction
+or when a by-election suspends the procedure as a whole. The elections supplied
+are the ones applicable to this process. -/
+def article5HoldsFiling (generalYear : Bool) (elections : List ByElection)
+    (includeDayAfter : Bool) (day : PlainDate) : Prop :=
+  (generalYear = true ∧ annualWindow day) ∨
+    (∃ e ∈ elections, e.electoralPeriod day) ∨ solicitationSuspended elections includeDayAfter day
+
+/-- The August 2026 guide applies the annual window to a by-election year
+as well. For this comparison a by-election's year is the year of its poll. -/
+def guideHoldsFiling (generalYear : Bool) (elections : List ByElection) (day : PlainDate) : Prop :=
+  (generalYear = true ∨ ∃ e ∈ elections, e.poll.year = day.year) ∧ annualWindow day
+
+/-- Exactly when the guide would delay a filing the article 5 screen allows.
+This covers multiple applicable elections and either suspension endpoint. -/
+theorem guide_only_hold_iff (generalYear : Bool) (elections : List ByElection)
+    (includeDayAfter : Bool) (day : PlainDate) :
+    (guideHoldsFiling generalYear elections day ∧
+      ¬ article5HoldsFiling generalYear elections includeDayAfter day) ↔
+    generalYear = false ∧ annualWindow day ∧ (∃ e ∈ elections, e.poll.year = day.year) ∧
+      (∀ e ∈ elections, ¬ e.electoralPeriod day ∧ ¬ e.suspends includeDayAfter day) := by
+  cases generalYear <;> simp [guideHoldsFiling, article5HoldsFiling, solicitationSuspended] <;> grind
+
+/-- Exactly when the bylaw puts a filing on hold after the guide's November
+cutoff, the converse discrepancy. -/
+theorem after_annual_window (generalYear : Bool) (elections : List ByElection)
+    (includeDayAfter : Bool) (day : PlainDate) (outside : ¬ annualWindow day) :
+    (article5HoldsFiling generalYear elections includeDayAfter day ∧
+      ¬ guideHoldsFiling generalYear elections day) ↔
+      (∃ e ∈ elections, e.electoralPeriod day ∨ e.suspends includeDayAfter day) := by
+  simp [guideHoldsFiling, article5HoldsFiling, solicitationSuspended, outside]
+  grind
+
+/-- Official 2023 L'Île-Bizard–Sainte-Geneviève electoral timetable. Vary
+the call rather than identifying it with a resignation, notice, or period start. -/
+def island2023 (called : PlainDate) (h : called.toEpochDay.val ≤ date("2023-12-17").toEpochDay.val) :
+    ByElection :=
+  ⟨called, date("2023-11-03"), date("2023-12-17"), h, by decide⟩
+
+/-- Replay the current guide and source edition on this historical calendar,
+for a borough filing with this one applicable by-election. March 1 is before
+the vacancy, December 1 is inside the electoral period, and January 10 of the
+next year is after the suspension. None of the outcomes depend on the disputed
+endpoint or the exact call date between vacancy and polling day. -/
+theorem island_calendar_witnesses (called : PlainDate) (includeDayAfter : Bool)
+    (vacancy : date("2023-08-24").toEpochDay.val ≤ called.toEpochDay.val)
+    (byPoll : called.toEpochDay.val ≤ date("2023-12-17").toEpochDay.val) :
+    let es := [island2023 called byPoll]
+    (guideHoldsFiling false es date("2023-03-01") ∧
+      ¬ article5HoldsFiling false es includeDayAfter date("2023-03-01")) ∧
+    (¬ guideHoldsFiling false es date("2023-12-01") ∧
+      article5HoldsFiling false es includeDayAfter date("2023-12-01")) ∧
+    (¬ guideHoldsFiling false es date("2024-01-10") ∧
+      ¬ article5HoldsFiling false es includeDayAfter date("2024-01-10")) := by
+  have marchBefore : date("2023-03-01").toEpochDay.val < date("2023-08-24").toEpochDay.val := by decide
+  cases includeDayAfter <;>
+    simp +decide [guideHoldsFiling, article5HoldsFiling, solicitationSuspended, annualWindow,
+      ByElection.electoralPeriod, ByElection.suspends, island2023] <;>
+    exact Int.lt_of_lt_of_le marchBefore vacancy
+
+end Election
 
 end MontrealLaw.Initiative

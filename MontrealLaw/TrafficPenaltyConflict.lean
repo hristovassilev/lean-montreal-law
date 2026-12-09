@@ -24,7 +24,7 @@ inductive OffenceStage
 structure FineRange where
   lowerCents : Nat
   upperCents : Nat
-  deriving DecidableEq
+  deriving DecidableEq, Repr
 
 def FineRange.includes (r : FineRange) (cents : Nat) : Prop :=
   r.lowerCents ≤ cents ∧ cents ≤ r.upperCents
@@ -191,5 +191,84 @@ theorem motorcycle_joint_first_repeat (cents : Nat) :
   change ((true = true ∧ article78.includes cents) ∧
           (true = true ∧ (article89 .firstRepeat).includes cents)) ↔ cents = 10000
   simpa only [true_and, eq_self] using first_repeat_intersection cents
+
+/-- Possible answers to the joint-schedule question. No clause applies to an
+ordinary walk on a multipurpose path; disjoint schedules mean clauses do apply. -/
+inductive FineComparison where
+  | noClause
+  | disjoint
+  | shared (amounts : FineRange)
+  deriving DecidableEq, Repr
+
+def FineComparison.allows : FineComparison → Nat → Prop
+  | .shared amounts, cents => amounts.includes cents
+  | _, _ => False
+
+/-- Intersect as closed intervals of whole cents. Meeting at a single endpoint
+counts. This works for any input endpoints, including an empty range. -/
+def FineRange.intersect (a b : FineRange) : FineComparison :=
+  let lower := max a.lowerCents b.lowerCents
+  let upper := min a.upperCents b.upperCents
+  if lower ≤ upper then .shared ⟨lower, upper⟩ else .disjoint
+
+theorem intersection_correct (a b : FineRange) (cents : Nat) :
+    (a.intersect b).allows cents ↔ a.includes cents ∧ b.includes cents := by
+  simp only [FineRange.intersect]
+  split <;> simp [FineComparison.allows, FineRange.includes] <;> omega
+
+private theorem intersect_ne_noClause (a b : FineRange) : a.intersect b ≠ .noClause := by
+  simp only [FineRange.intersect]
+  split <;> simp
+
+/-- Compute the shared schedule for the selected clauses for one trip.
+For art. 24 the first paragraph distinguishes pedestrians from all other users.
+Only art. 89 covers a breach of 24.1 alone. -/
+def compareFines (trip : Trip) (stage : OffenceStage) : FineComparison :=
+  if trip.breaches24 then
+    let userRange := if trip.mode == .onFoot then article76 else article78
+    userRange.intersect (article89 stage)
+  else if trip.breaches24_1 then .shared (article89 stage)
+  else .noClause
+
+/-- Independent specification: at least one clause is triggered and every
+triggered clause admits this amount. The existence test rules out vacuous fines. -/
+def satisfiesAllApplicable (trip : Trip) (stage : OffenceStage) (cents : Nat) : Prop :=
+  (∃ clause : Clause, clause.applies trip = true) ∧
+    ∀ clause : Clause, clause.applies trip = true → (clause.range stage).includes cents
+
+private theorem exists_clause (p : Clause → Prop) :
+    (∃ c, p c) ↔ p .pedestrian76 ∨ p .nonpedestrian78 ∨ p .anyone89 := by
+  constructor
+  · rintro ⟨c, h⟩
+    cases c <;> simp [h]
+  · rintro (h | h | h)
+    · exact ⟨_, h⟩
+    · exact ⟨_, h⟩
+    · exact ⟨_, h⟩
+
+private theorem forall_clause (p : Clause → Prop) :
+    (∀ c, p c) ↔ p .pedestrian76 ∧ p .nonpedestrian78 ∧ p .anyone89 :=
+  ⟨fun h => ⟨h _, h _, h _⟩, fun h c => by cases c <;> simp_all⟩
+
+/-- Soundness and completeness for every modelled trip, history and amount.
+The comparison computes exactly the amounts satisfying the clause specification. -/
+theorem compareFines_correct (trip : Trip) (stage : OffenceStage) (cents : Nat) :
+    (compareFines trip stage).allows cents ↔ satisfiesAllApplicable trip stage cents := by
+  cases h : trip.breaches24 <;> cases k : trip.breaches24_1 <;> cases m : trip.mode <;>
+    simp [compareFines, satisfiesAllApplicable, h, k, m, exists_clause, forall_clause,
+      Clause.applies, Clause.range, intersection_correct] <;> simp [FineComparison.allows]
+
+/-- The result reports no clause exactly when all three triggers are false. -/
+theorem noClause_iff (trip : Trip) (stage : OffenceStage) :
+    compareFines trip stage = .noClause ↔ ∀ clause : Clause, clause.applies trip = false := by
+  cases h : trip.breaches24 <;> cases k : trip.breaches24_1 <;>
+    simp [compareFines, Clause.applies, forall_clause, h, k, intersect_ne_noClause]
+
+-- Regression cases for four distinct public-facing outcomes, including an
+-- article 24.1 offence for which a single schedule applies.
+#guard compareFines ⟨.multipurposePath, .onFoot, false⟩ .firstOffence == .noClause
+#guard compareFines motorcycleOnTrack .firstOffence == .disjoint
+#guard compareFines motorcycleOnTrack .firstRepeat == .shared (dollars 100 100)
+#guard compareFines ⟨.cycleLane, .inlineSkates, true⟩ .firstOffence == .shared (dollars 30 50)
 
 end MontrealLaw.TrafficPenaltyConflict

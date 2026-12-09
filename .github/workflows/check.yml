@@ -13,7 +13,7 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           build: true
-      - name: Verify that the catalogue proof has no axioms
+      - name: Verify axiom dependencies of the catalogue and selected rule proofs
         run: lake env lean -DwarningAsError=true tools/CheckAxioms.lean
       - name: Run importer, CSV regeneration, lookup, and repository tests
         run: python3 -m unittest discover -s tools -p 'test_*.py'

@@ -25,6 +25,7 @@
       "missing_article_targets": [],
       "repealed_article_targets": [],
       "traced_skater_alinea_refs": 1,
+      "printed_fine_ranges_extracted": 0,
       "explicit_paragraph_targets": 27,
       "missing_or_repealed_paragraph_targets": []
     },
@@ -65,6 +66,7 @@
       "missing_article_targets": [],
       "repealed_article_targets": [],
       "traced_skater_alinea_refs": 1,
+      "printed_fine_ranges_extracted": 5,
       "explicit_paragraph_targets": 21,
       "missing_or_repealed_paragraph_targets": [
         [

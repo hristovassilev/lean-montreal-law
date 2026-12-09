@@ -47,6 +47,10 @@ class GeneratedSubjectTests(unittest.TestCase):
         edges = rows('data/articles-references.csv',
                      'source_article pdf_page target_article kind printed_number_or_range', {'pdf_page'})
         self.matches_file('MontrealLaw/Articles.lean', articles.lean_output(heads, edges))
+        external = rows('data/articles-external.csv', 'source_article pdf_page printed_citation external_instrument',
+                        {'pdf_page'})
+        self.matches_file('results/articles.json',
+                          json.dumps(articles.findings(heads, edges, external), ensure_ascii=False, indent=2) + '\n')
 
     def test_water_inventory(self):
         prefix = 'results/bylaw-inventory-water-'
@@ -55,6 +59,9 @@ class GeneratedSubjectTests(unittest.TestCase):
         edges = rows(prefix + 'references.csv', 'source page target', {'page'})
         named = [r[1:] for r in rows(prefix + 'repeals.csv', 'article_30_item instrument territory scope')]
         self.matches_file('MontrealLaw/BylawInventory.lean', bylaw_inventory.lean_file(heads, edges, named))
+        external = rows(prefix + 'external.csv', 'source page external_citation_as_printed', {'page'})
+        summary = bylaw_inventory.findings(bylaw_inventory.SHA, 12, heads, edges, external, named)
+        self.matches_file('results/bylaw-inventory-water.json', json.dumps(summary, indent=2) + '\n')
 
     def test_traffic_editions(self):
         prefix = 'results/traffic-'
@@ -85,6 +92,17 @@ class GeneratedSubjectTests(unittest.TestCase):
         inventory = rows('data/charter-sections.csv', 'language scope part designation marker')
         grouped = {lang: [r[1:] for r in inventory if r[0] == lang] for lang in ('fr', 'en')}
         self.matches_file('MontrealLaw/Charter.lean', charter.lean(grouped))
+        summary = report('results/charter-sections.json')
+        self.assertEqual([r[:3] for r in grouped['fr']], [r[:3] for r in grouped['en']])
+        self.assertTrue(summary['scope_and_designation_sequence_equal'])
+        self.assertEqual(len(grouped['fr']), summary['section_count_per_edition'])
+        designations = {scope: {num for group, _, num, _ in grouped['fr'] if group == scope}
+                        for scope in ('main', 'Schedule C')}
+        self.assertEqual(len(designations['main'] & designations['Schedule C']),
+                         summary['bare_numbers_reused_across_scopes'])
+        differences = [dict(scope=f[0], designation=f[2], fr=f[3], en=e[3])
+                       for f, e in zip(grouped['fr'], grouped['en']) if f[3] != e[3]]
+        self.assertEqual(differences, summary['marker_differences'])
 
     def test_charter_links(self):
         spec = importlib.util.spec_from_file_location('charter_links', ROOT / 'tools/charter-links.py')

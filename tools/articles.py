@@ -170,6 +170,20 @@ theorem references_to_repealed_articles :
 end MontrealLaw.Articles
 """
 
+def findings(heads, edges, external):
+    ids = {a for a,_,_ in heads}
+    repealed = {a for a,_,s in heads if s=="repealed"}
+    return {
+        "bylaw":"03-096","consolidation":"2026-09-01","pdf_sha256":DIGEST,
+        "pdf_pages":33,"article_headings":len(heads),"repealed_headings":len(repealed),
+        "emitted_internal_reference_occurrences":len(edges),
+        "distinct_internal_source_target_pairs":len({(s,t) for s,_,t,_,_ in edges}),
+        "relative_or_self_occurrences":sum(kind in ("présent","précédent","suivant") for _,_,_,kind,_ in edges),
+        "external_article_citation_groups_in_numbered_body":len(external),
+        "unresolved_targets":[[s,p,t] for s,p,t,_,_ in edges if t not in ids],
+        "references_to_repealed":[[s,p,t] for s,p,t,_,_ in edges if t in repealed]}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("pdf",type=Path)
@@ -179,17 +193,7 @@ def main():
     if pymupdf.__version__ != "1.26.5":
         raise SystemExit("Use PyMuPDF 1.26.5 for the recorded text layout.")
     heads,edges,external = inventory(args.pdf)
-    ids = {a for a,_,_ in heads}
-    repealed = {a for a,_,s in heads if s=="repealed"}
-    summary = {
-        "bylaw":"03-096","consolidation":"2026-09-01","pdf_sha256":DIGEST,
-        "pdf_pages":33,"article_headings":len(heads),"repealed_headings":len(repealed),
-        "emitted_internal_reference_occurrences":len(edges),
-        "distinct_internal_source_target_pairs":len({(s,t) for s,_,t,_,_ in edges}),
-        "relative_or_self_occurrences":sum(kind in ("présent","précédent","suivant") for _,_,_,kind,_ in edges),
-        "external_article_citation_groups_in_numbered_body":len(external),
-        "unresolved_targets":[[s,p,t] for s,p,t,_,_ in edges if t not in ids],
-        "references_to_repealed":[[s,p,t] for s,p,t,_,_ in edges if t in repealed]}
+    summary = findings(heads, edges, external)
     outputs = {
         "data/articles.csv":table(("article","pdf_page","heading_status"),heads),
         "data/articles-references.csv":table(("source_article","pdf_page","target_article","kind","printed_number_or_range"),edges),

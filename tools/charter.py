@@ -47,6 +47,11 @@ def read_epub(path, language):
             raise ValueError(f'Expected {language} edition')
         toc = ET.fromstring(epub.read('OPF/toc.ncx'))
         nav = toc.findall('./n:navMap/n:navPoint', NS)
+        manifest = {el.get('id'): el.get('href') for el in opf.findall('./p:manifest/p:item', NS)}
+        spine = [manifest[el.get('idref')] for el in opf.findall('./p:spine/p:itemref', NS)]
+        toc_files = [p.find('./n:content', NS).get('src').partition('#')[0] for p in nav]
+        if spine != ['cover.xhtml', *toc_files]:
+            raise ValueError('Contents omit or reorder a reading-order document')
         for point in nav:
             heading = flatten(point.find('./n:navLabel/n:text', NS))
             src = point.find('./n:content', NS).get('src')
@@ -89,6 +94,10 @@ def read_epub(path, language):
                 collected.append(designation)
                 rows.append((scope, part, designation, next((v for k, v in MARKS[language].items() if opening.startswith(k)), 'unmarked')))
             if ch:
+                tagged = [el.get('id')[3:].replace('_', '.') for el in page.iter()
+                          if re.fullmatch(r'se:[\d_]+', el.get('id', ''))]
+                if tagged != collected:
+                    raise ValueError(f'Tagged and printed sections disagree in {part}')
                 # The main body's NCX is a separate index of article anchors.
                 toc_numbers = []
                 for dest in point.findall('.//n:content', NS):

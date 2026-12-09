@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import io
 from pathlib import Path
 import re
 
@@ -14,10 +15,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
     args = parser.parse_args()
-    if hashlib.sha256(args.pdf.read_bytes()).hexdigest() != PIN:
+    data = args.pdf.read_bytes()
+    if hashlib.sha256(data).hexdigest() != PIN:
         parser.exit(1, "Unexpected housing PDF. Use the September 1, 2026 edition.\n")
     from pypdf import PdfReader
-    pages = PdfReader(args.pdf).pages
+    pages = PdfReader(io.BytesIO(data)).pages
     label = re.compile(r"^[ \t]*(\d+(?:\.\d+)*)\.(?=[ \t]|$)", re.MULTILINE)
     actual = [(match[1], number) for number, page in enumerate(pages, 1)
               for match in label.finditer(page.extract_text(extraction_mode="layout"))]

@@ -102,6 +102,17 @@ theorem three_whole_repeals : (waterRepeals.filter (fun p => p.2)).map Prod.fst 
 end MontrealLaw.BylawInventory
 """
 
+def findings(digest, pages, heads, edges, external, identified):
+    ids = {n for n, _, _ in heads}
+    retired = {n for n, _, repealed in heads if repealed}
+    return {"bylaw":"13-023","edition":"2017-10-03","sha256":digest,"pdf_pages":pages,
+            "article_headings":len(heads),"marked_repealed":sum(r for _,_,r in heads),
+            "internal_article_destinations":len(edges),"explicit_external_article_groups":len(external),
+            "missing_targets":[e for e in edges if e[2] not in ids],
+            "references_to_repealed":[e for e in edges if e[2] in retired],
+            "named_article_30_instruments":len(identified)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("pdf",type=Path)
@@ -158,15 +169,9 @@ def main():
                 if (no, code, scope) != (idx, expected_code, expected_scope):
                     raise ValueError(f"Review art. 30 item {no}: {code!r}, {scope!r}")
                 identified.append((code,place,scope))
-    ids=[n for n,_,_ in heads]
     if len(identified) != len(REPEALS):
         raise ValueError("Missing art. 30 repeal inventory")
-    result={"bylaw":"13-023","edition":"2017-10-03","sha256":digest,"pdf_pages":pages,
-            "article_headings":len(heads),"marked_repealed":sum(r for _,_,r in heads),
-            "internal_article_destinations":len(edges),"explicit_external_article_groups":len(external),
-            "missing_targets":[e for e in edges if e[2] not in ids],
-            "references_to_repealed":[e for e in edges if e[2] in {n for n,_,r in heads if r}],
-            "named_article_30_instruments":len(identified)}
+    result = findings(digest, pages, heads, edges, external, identified)
     outputs={"results/bylaw-inventory-water.json":json.dumps(result,indent=2)+"\n",
         "results/bylaw-inventory-water-articles.csv":table(("article","page","status"),[(n,p,"repealed" if r else "text") for n,p,r in heads]),
         "results/bylaw-inventory-water-references.csv":table(("source","page","target"),edges),

@@ -1,11 +1,13 @@
 """Boundary cases for the housing, drinking-water and Charter transcription tools."""
 import hashlib
 import importlib.util
+import io
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 from unittest import mock
+import zipfile
 
 from articles import article_range_targets, relative_target
 from bylaw_inventory import printed_instrument, printed_repeal_scope
@@ -57,6 +59,30 @@ class BylawNumberTests(unittest.TestCase):
 
 
 class CharterPinTests(unittest.TestCase):
+    def test_visible_language_and_chapter_must_match_href(self):
+        fr = 'www.legisquebec.gouv.qc.ca/fr/showDoc/cs/C-24.1?&digest='
+        self.assertEqual(charter_links.citation_chapter('fr', 'chapitre C‐24.1', fr), 'C-24.1')
+        with self.assertRaisesRegex(ValueError, 'Visible citation'):
+            charter_links.citation_chapter('fr', 'chapitre C-24.2', fr)
+        with self.assertRaisesRegex(ValueError, 'Unrecognized en chapter href'):
+            charter_links.citation_chapter('en', 'chapter C-24.1', fr)
+
+    def test_chapter_heading_omitted_from_typographic_extraction(self):
+        fixture = io.BytesIO()
+        with zipfile.ZipFile(fixture, 'w') as z:
+            z.writestr('OPF/content.opf', '''<package xmlns="http://www.idpf.org/2007/opf"
+                xmlns:d="http://purl.org/dc/elements/1.1/"><metadata><d:language>en</d:language></metadata>
+                <manifest><item id="cover" href="cover.xhtml"/><item id="c1" href="page1.xhtml"/></manifest>
+                <spine><itemref idref="cover"/><itemref idref="c1"/></spine></package>''')
+            z.writestr('OPF/toc.ncx', '''<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"><navMap>
+                <navPoint><navLabel><text>CHAPTER I</text></navLabel>
+                <content src="page1.xhtml"/></navPoint></navMap></ncx>''')
+            z.writestr('OPF/page1.xhtml', '''<body xmlns="http://www.w3.org/1999/xhtml">
+                <div id="se:1"><p><span style="margin-right: 4mm">1.</span> First.</p></div>
+                <div id="se:2"><p><span>2.</span> Second.</p></div></body>''')
+        with self.assertRaisesRegex(ValueError, 'Tagged and printed sections disagree'):
+            charter.read_epub(fixture, 'en')
+
     def test_either_changed_input_stops_before_extraction_or_output(self):
         for lang in ("fr", "en"):
             for flag in ([], ["--check"]):

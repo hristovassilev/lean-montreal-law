@@ -1,5 +1,9 @@
 """Exercise traffic extraction at missing endpoints, headings with decimals and alinéas."""
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import traffic
@@ -18,6 +22,24 @@ class TrafficEdgeTests(unittest.TestCase):
         }
         self.heads = {key: (lines[0][0], "repealed" if lines[0][1]=="Abrogé." else "text")
                       for key, lines in sorted(self.parts.items(), key=lambda item: traffic.article_key(item[0]))}
+
+    def test_wrong_edition_rejected_under_optimized_python(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "wrong.pdf"
+            pdf.write_bytes(b"unexpected content")
+            result = subprocess.run(
+                [sys.executable, "-O", "-c",
+                 "import sys; from pathlib import Path; import traffic; "
+                 "traffic.get_articles(Path(sys.argv[1]), 'mhm_2023')", str(pdf)],
+                cwd=Path(traffic.__file__).parent, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ValueError: Wrong edition for mhm_2023", result.stderr)
+
+    def test_unknown_reference_wording_requires_review(self):
+        self.parts["99"] = [(10, "Voir l’article suivant.")]
+        with patch.object(traffic, "get_articles", return_value=(self.heads, self.parts, 26)):
+            with self.assertRaisesRegex(ValueError, "unclassified article mention"):
+                traffic.extract(None, "test")
 
     def test_missing_range_endpoints_survive_and_decimal_repeals_sort(self):
         with patch.object(traffic, "get_articles", return_value=(self.heads, self.parts, 26)):

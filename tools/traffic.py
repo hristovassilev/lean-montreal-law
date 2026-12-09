@@ -57,13 +57,16 @@ def printed_tariffs(parts):
     return rows
 
 def get_articles(path, ed):
-    import pymupdf
     digest, pages = PINS[ed]
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Wrong edition for {ed}"
+    source = path.read_bytes()
+    if hashlib.sha256(source).hexdigest() != digest:
+        raise ValueError(f"Wrong edition for {ed}")
+    import pymupdf
     parts, heads, active = {}, {}, None
     appendix = []
-    with pymupdf.open(path) as doc:
-        assert len(doc) == pages
+    with pymupdf.open(stream=source, filetype="pdf") as doc:
+        if len(doc) != pages:
+            raise ValueError(f"{ed}: expected {pages} pages, found {len(doc)}")
         for page, p in enumerate(doc, 1):
             for raw in p.get_text(sort=True).splitlines():
                 line = " ".join(raw.split()).replace("\uf0b0", "°")
@@ -78,7 +81,8 @@ def get_articles(path, ed):
                 m = H.fullmatch(line)
                 if m:
                     active, line = m.groups()
-                    assert active not in heads
+                    if active in heads:
+                        raise ValueError(f"{ed}, page {page}: duplicate article {active}")
                     heads[active] = (page, "repealed" if REPEAL.fullmatch(line) else "text")
                     parts[active] = []
                 elif line.startswith(("___","(C-4.1-")) or re.match(r"^\(?\d\d-\d{3},",line):
@@ -86,16 +90,19 @@ def get_articles(path, ed):
                     continue
                 if active:
                     parts[active].append((page,line))
-    assert len(appendix) == 1
+    if len(appendix) != 1:
+        raise ValueError(f"{ed}: expected one annex citation to article 8, found {len(appendix)}")
     ids = list(heads)
-    assert ids == sorted(ids,key=lambda a:tuple(map(int,a.split("."))))
+    if ids != sorted(ids, key=article_key):
+        raise ValueError(f"{ed}: article headings out of sequence")
     return heads, parts, appendix[0]
 
 def classify_external(suffix, src, id_):
     if suffix.startswith(" du Code"):
         return "Québec Highway Safety Code"
     if suffix.startswith(" du Règlement"):
-        assert (src,id_) in {("2","2"),("86","46")}
+        if (src, id_) not in {("2", "2"), ("86", "46")}:
+            raise ValueError(f"Unexpected external regulation citation from article {src} to {id_}")
         return {"2":"Québec vehicle registration regulation","86":"Montréal O-0.1"}[src]
     return None
 
@@ -166,15 +173,19 @@ def extract(path, ed):
         for m in re.finditer(r"(présent|cet) (article)\b",body,re.I):
             seen.add(m.start(2))
             if m[1].lower()=="présent":
-                assert src=="58"
+                if src != "58":
+                    raise ValueError(f"{ed}, article {src}: unexpected présent article")
                 t=src
             else:
-                assert src=="76"
-                prev=list(CITE.finditer(body[:m.start()]))[-1]
-                assert prev[1]=="24" and "deuxième alinéa" in body[prev.end():m.start()]
-                t=prev[1]
+                prior = list(CITE.finditer(body[:m.start()]))
+                if src != "76" or not prior or prior[-1][1] != "24" or (
+                    "deuxième alinéa" not in body[prior[-1].end():m.start()]
+                ):
+                    raise ValueError(f"{ed}, article {src}: unexpected antecedent for cet article")
+                t=prior[-1][1]
             edges.append((ed,src,page(m.start(2)),t,m[1].lower()))
-        assert seen=={m.start() for m in ALL.finditer(body)}, ("Unclassified article mention",ed,src)
+        if seen != {m.start() for m in ALL.finditer(body)}:
+            raise ValueError(f"{ed}, article {src}: unclassified article mention")
 
         # Find explicit numbered paragraph lists immediately followed by an article ID.
         # The second page map accounts for removing ordinal glyphs before matching.
@@ -183,13 +194,16 @@ def extract(path, ed):
             group,target = m.groups()
             if classify_external(plain[m.end():],src,target):
                 continue
-            assert target in {"3","4","22","30","72"}  # no repeated paragraph numbering in these articles
+            # Only these articles are known to use unique numbered paragraph markers.
+            if target not in {"3", "4", "22", "30", "72"}:
+                raise ValueError(f"{ed}, article {src}: unexpected numbered paragraph target {target}")
             markers={}
             for pg,line in parts[target]:
                 pp=P.fullmatch(line)
                 if pp:
                     num, words=pp.groups()
-                    assert num not in markers, (target,num)
+                    if num in markers:
+                        raise ValueError(f"{ed}, article {target}: ambiguous paragraph number {num}")
                     markers[num]=(pg,"repealed" if REPEAL.fullmatch(words) else "text")
             # Align this match back to the original article for page evidence.
             pos = sum(len(re.sub(r"(?<=\d)[º°]",""," ".join(l for _,l in ls[:i+1]))) < m.start()+1 for i in range(len(ls)))

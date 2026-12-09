@@ -7,6 +7,121 @@
     "target_earlier": 32143,
     "target_later": 315
   },
+  "adoption_date_sensitivity": {
+    "minimum_adoption_year_inclusive": 1800,
+    "flagged_record_count": 16,
+    "flagged_records": [
+      {
+        "id": "60d7c2c8fd653145c2598d81",
+        "title_fr": "Règlement amendant l'article 10 de la section V du règlement de construction no. 56 - L'Île-Bizard (6)",
+        "adoption_date": "0056-12-09",
+        "coming_into_force_date": "0056-12-09"
+      },
+      {
+        "id": "60d7c2cafd6531671c598d8a",
+        "title_fr": "Règlement amendant l'article 10 de la section V du règlement de construction no. 56 adopté le 10 juin 1946 - L'Île-Bizard (7)",
+        "adoption_date": "0056-12-09",
+        "coming_into_force_date": "0056-12-09"
+      },
+      {
+        "id": "60d7d713fd65313d6f59f406",
+        "title_fr": "Règlement pourvoyant à l'imposition d'une surtaxe sur tout terrain vague (289)",
+        "adoption_date": "0197-12-20",
+        "coming_into_force_date": "1987-12-22"
+      },
+      {
+        "id": "60d7ba23fd653180ca5958dc",
+        "title_fr": "Règlement de fermeture d'une ruelle formée d'une partie du lot 404-1199 du cadastre de la Paroisse de Longue-Pointe.  (7254)",
+        "adoption_date": "0198-01-25",
+        "coming_into_force_date": "1987-01-26"
+      },
+      {
+        "id": "60d78221fd65310f0c580f76",
+        "title_fr": "Règlement modifiant le règlement d'urbanisme (U-1) (98-012)",
+        "adoption_date": "0199-02-15",
+        "coming_into_force_date": "1998-02-23"
+      },
+      {
+        "id": "60d783b6fd6531f9f6581792",
+        "title_fr": "Règlement autorisant un emprunt de 206 260 $ pour la construction de conduits souterrains et la modification du réseau municipal de conduits souterrains sous la surveillance de la commission des ... (98-082)",
+        "adoption_date": "0199-04-26",
+        "coming_into_force_date": "1998-06-06"
+      },
+      {
+        "id": "60d7c1bafd65310b4d598721",
+        "title_fr": "Règlement ayant pour objet de modifier le paragraphe 3 (A) de l'article 3 du règlement no. 344 concernant la politique de remboursement des dépenses encourues par un membre du conseil ou un employé (344-1)",
+        "adoption_date": "0199-07-05",
+        "coming_into_force_date": "1999-07-11"
+      },
+      {
+        "id": "60d7854efd6531908d581fde",
+        "title_fr": "Règlement sur l'occupation, par la Corporation l'Abrie Maison Jeunesse, du bâtiment portant le numéro 7405, 18e Avenue (98-153)",
+        "adoption_date": "0199-08-09",
+        "coming_into_force_date": "1998-08-17"
+      },
+      {
+        "id": "60d7c681fd65312b4859a0b4",
+        "title_fr": "Règlement numéro RCA09-08-3 autorisant un emprunt de 1 495 000 $ pour le programme de protection des bâtiments publics (RCA09-08-3)",
+        "adoption_date": "0200-04-07",
+        "coming_into_force_date": "2009-07-17"
+      },
+      {
+        "id": "60d78b80fd653176bf5843fb",
+        "title_fr": "Règlement autorisant le financement de 4 699 000 $ pour l'acquisition d'armes et d'équipement accessoires pour le Service de police (163)",
+        "adoption_date": "0201-08-22",
+        "coming_into_force_date": "2001-10-12"
+      },
+      {
+        "id": "60d78b74fd65312b935843bf",
+        "title_fr": "Règlement modifiant le règlement 159 concernant le Régime de retraite des employés syndiqués de la Communauté urbaine de Montréal (159-1)",
+        "adoption_date": "0201-10-24",
+        "coming_into_force_date": "2001-01-01"
+      },
+      {
+        "id": "60d7f15cfd65315c035a6534",
+        "title_fr": "Règlement modifiant le règlement de zonage CA28 0023 à l'effet de permettre notamment des bâtiments accessoires de forme cylindrique, semi-cylindrique, en forme de dôme, cône ou arche, rehausser la hauteur des portes de garage et autoriser un revêtement extérieur en polythène et autres matériaux similaires pour le groupe d'usage « Terrain de golf  (CA28 0023-32)",
+        "adoption_date": "0202-09-01",
+        "coming_into_force_date": "2020-12-17"
+      },
+      {
+        "id": "60d79fa1fd65318ef558a8dc",
+        "title_fr": "Règlement modifiant le Règlement d'urbanisme du quartier de Pointe-aux-Trembles (925, ...) (8577)",
+        "adoption_date": "0990-08-19",
+        "coming_into_force_date": "1990-08-20"
+      },
+      {
+        "id": "60d76811fd6531a61a5797a2",
+        "title_fr": "Règlement autorisant la corporation Rogers Cantel inc. à exploiter un réseau de téléphonie cellulaire sur le toit du bâtiment situé au 5800, rue Saint-Denis (95-054)",
+        "adoption_date": "0995-04-15",
+        "coming_into_force_date": "1995-04-18"
+      },
+      {
+        "id": "60d78b91fd653170ff584452",
+        "title_fr": "Règlement autorisant le financement de 1 870 000 $ pour la refonte des systèmes informatiques de gestion des activités de l'assainissement de l'air et de l'eau (167)",
+        "adoption_date": "1001-10-30",
+        "coming_into_force_date": "2001-10-24"
+      },
+      {
+        "id": "60d78d74fd653185d2584c84",
+        "title_fr": "Règlement sur la construction et l'occupation, par la Société Durkai Amman Koyil, à des fins de lieu de culte, d'un bâtiment sur un emplacement portant le numéro 271, rue Jean-Talon Ouest (01-334)",
+        "adoption_date": "1001-12-23",
+        "coming_into_force_date": "2001-12-21"
+      }
+    ],
+    "excluded_resolved_distinct_edges": 55,
+    "excluded_comparison": {
+      "target_earlier": 22,
+      "target_later": 33
+    },
+    "retained_resolved_distinct_edges": 34937,
+    "retained_comparison": {
+      "missing_date": 2329,
+      "same_date": 205,
+      "target_earlier": 32121,
+      "target_later": 282
+    },
+    "retained_later_edges_target_title_contains_codification": 131
+  },
   "later_edges_target_title_contains_codification": 131,
   "later_edges": [
     {

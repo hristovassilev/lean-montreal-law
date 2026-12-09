@@ -86,7 +86,7 @@ def lean_files(rows, incoming):
     for shard in range(SHARDS):
         name = f'Shard{shard:02d}'
         s = [warning, 'import MontrealLaw.Catalogue.Basic\n',
-             'set_option maxRecDepth 16384\nset_option maxHeartbeats 0\n',
+             'set_option maxRecDepth 16384\nset_option maxHeartbeats 4000000\n',
              f'namespace MontrealLaw.Catalogue.{name}\n']
         values, bnames = [], []
         for b in range(shard * (BUCKETS//SHARDS), (shard+1) * (BUCKETS//SHARDS)):

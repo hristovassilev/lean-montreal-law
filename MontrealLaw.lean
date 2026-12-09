@@ -1,3 +1,4 @@
+import MontrealLaw.Animals
 import MontrealLaw.Articles
 import MontrealLaw.BylawInventory
 import MontrealLaw.Catalogue
@@ -5,7 +6,10 @@ import MontrealLaw.Charter
 import MontrealLaw.CharterLinks
 import MontrealLaw.Governance
 import MontrealLaw.Housing
+import MontrealLaw.HousingFire
+import MontrealLaw.Idling
 import MontrealLaw.Initiative
 import MontrealLaw.Traffic
 import MontrealLaw.TrafficPenaltyConflict
+import MontrealLaw.TreePermit
 import MontrealLaw.Water

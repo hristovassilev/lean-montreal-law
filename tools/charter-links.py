@@ -3,17 +3,28 @@
 import argparse
 import collections
 import csv
-import hashlib
 import io
 import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from charter import pinned_epub
 
 ROOT = Path(__file__).resolve().parents[1]
 X = '{http://www.w3.org/1999/xhtml}'
 TARGET = re.compile(r'www\.legisquebec\.gouv\.qc\.ca/fr/showDoc/cs/([A-Z][A-Z0-9.-]+)\?(langCont=en)?&digest=')
+
+def citation_chapter(lang, literal, raw):
+    """Check what the reader sees against the chapter encoded in the raw href."""
+    match = TARGET.fullmatch(raw)
+    if not match or (match[2] is not None) != (lang == 'en'):
+        raise ValueError(f'Unrecognized {lang} chapter href: {raw!r}')
+    heading = {'fr': 'chapitre', 'en': 'chapter'}[lang]
+    if literal.replace('‐', '-') != f'{heading} {match[1]}':
+        raise ValueError(f'Visible citation {literal!r} disagrees with {raw!r}')
+    return match[1]
+
 
 def extract(path, lang):
     rows = []
@@ -39,11 +50,8 @@ def extract(path, lang):
                 if el.tag != X+'a' or 'href' not in el.attrib:
                     continue
                 raw = el.attrib['href']
-                m = TARGET.fullmatch(raw)
-                # No navigation or footnote hyperlinks occur among the href-bearing
-                # XHTML anchors in these snapshots. Fail if future anchors differ.
-                if not m or (m[2] is not None) != (lang=='en'):
-                    raise ValueError(('new hyperlink type or language',f,raw))
+                literal=' '.join(''.join(el.itertext()).split())
+                target = citation_chapter(lang, literal, raw)
                 if scope=='main':
                     node = el
                     while node in parents and not re.fullmatch(r'se:\d+(?:_\d+)*', node.get('id','')):
@@ -55,9 +63,8 @@ def extract(path, lang):
                         raise ValueError(('undesignated schedule reference',f,raw))
                 elif scope!='repeal notices':
                     raise ValueError(('unrecognized source container',f,raw))
-                literal=' '.join(''.join(el.itertext()).split())
                 within[scope, designation]+=1
-                rows.append((lang,f,scope,designation,within[scope,designation],m[1],literal,raw))
+                rows.append((lang,f,scope,designation,within[scope,designation],target,literal,raw))
     return rows
 
 def csvout(rows):
@@ -77,7 +84,16 @@ def ll(rows):
     return '[\n  '+',\n  '.join('('+', '.join(map(leanstr, parts))+')' for parts in rows)+'\n]'
 
 def generate(fr,en):
-    rs={l:extract(p,l) for l,p in [('fr',fr),('en',en)]}
+    sources = {lang: pinned_epub(path, lang) for lang, path in [('fr', fr), ('en', en)]}
+    rows = {lang: extract(data, lang) for lang, (data, _) in sources.items()}
+    return generate_from_rows(rows, {lang: digest for lang, (_, digest) in sources.items()})
+
+
+def generate_from_rows(rs, hashes):
+    for lang, rows in rs.items():
+        for row in rows:
+            if row[0] != lang or citation_chapter(lang, row[6], row[7]) != row[5]:
+                raise ValueError(f'Inconsistent chapter citation in {row[1]} at {row[3]}')
     keys={l:[key(r) for r in arr] for l,arr in rs.items()}
     multisets={l:collections.Counter(k) for l,k in keys.items()}
     extra = {l:list((multisets[l]-multisets[other]).elements()) for l,other in [('fr','en'),('en','fr')]}
@@ -87,10 +103,11 @@ def generate(fr,en):
         for k in keys[other]:
             if k in rem:
                 rem.remove(k)
-        assert collections.Counter(extra[l])==collections.Counter(rem)
+        if collections.Counter(extra[l]) != collections.Counter(rem):
+            raise ValueError(f'Inconsistent unmatched occurrences in {l}')
         extra[l]=rem
     def extras(x): return [list(p) for p in x]
-    summary={'source_sha256':{l:hashlib.sha256(p.read_bytes()).hexdigest() for l,p in [('fr',fr),('en',en)]},
+    summary={'source_sha256':hashes,
              'href_counts':{l:len(rows) for l,rows in rs.items()},
              'scope_counts':{l:dict(collections.Counter(row[2] for row in arr)) for l,arr in rs.items()},
              'distinct_target_chapters':{l:len({r[5] for r in arr}) for l,arr in rs.items()},
@@ -105,7 +122,7 @@ def remaining (left right : List Citation) : List Citation :=
   right.foldl (fun rest cite => rest.erase cite) left
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 0
+set_option maxHeartbeats 4000000
 
 '''
     for l in ['fr','en']:

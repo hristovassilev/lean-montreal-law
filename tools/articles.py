@@ -14,7 +14,6 @@ import json
 import re
 from pathlib import Path
 
-import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 DIGEST = "77534d18ceb6d4fa7cbc37b47872e475a72c88187b29948c6f88e7118cba30a2"
@@ -27,11 +26,39 @@ NUM = re.compile(r"\barticles?\s+(" + ID + r"(?:(?:\s*,\s*|\s+(?:à|et|ou)\s+)" 
 WORD = re.compile(r"\barticles?\b", re.I)
 REL = re.compile(r"article (précédent|suivant)|présent article", re.I)
 
+def article_range_targets(ids, first, last):
+    """Include printed headings in order and preserve either missing endpoint.
+
+    The caller has checked that headings are in numeric component order.
+    Never invent intervening numbers, including decimal article insertions.
+    """
+    def order(number):
+        return tuple(map(int, number.split(".")))
+    lo, hi = order(first), order(last)
+    if lo > hi:
+        raise ValueError(f"Reversed article range: {first} à {last}")
+    targets = [number for number in ids if lo <= order(number) <= hi]
+    if first not in targets:
+        targets.insert(0, first)
+    if last not in targets:
+        targets.append(last)
+    return targets
+
+
+def relative_target(ids, source, kind):
+    """An empty target records an unresolved relative citation in the audit."""
+    i = ids.index(source) + {"précédent": -1, "suivant": 1, "présent": 0}[kind]
+    return ids[i] if 0 <= i < len(ids) else ""
+
+
 def inventory(pdf):
-    if hashlib.sha256(pdf.read_bytes()).hexdigest() != DIGEST:
+    import pymupdf
+    data = pdf.read_bytes()
+    if hashlib.sha256(data).hexdigest() != DIGEST:
         raise SystemExit("Unexpected SHA-256. Review any new edition before changing the pin.")
-    doc = pymupdf.open(pdf)
-    assert len(doc) == 33
+    doc = pymupdf.open(stream=data, filetype="pdf")
+    if len(doc) != 33:
+        raise ValueError("Expected 33 pages in the pinned edition")
     heads, lines = [], {}
     active = None
     for pg, page in enumerate(doc, 1):
@@ -42,7 +69,8 @@ def inventory(pdf):
             m = HEADER.fullmatch(line)
             if m:
                 active, line = m.groups()
-                assert active not in lines, (pg, active)
+                if active in lines:
+                    raise ValueError(f"Duplicate heading {active} on p. {pg}")
                 heads.append((active, pg, "repealed" if line == "[Abrogé]." else "text"))
                 lines[active] = []
             elif line.startswith("_____"):
@@ -51,7 +79,8 @@ def inventory(pdf):
             if active:
                 lines[active].append((pg, line))
     ids = [h[0] for h in heads]
-    assert ids == sorted(ids, key=lambda s: tuple(map(int, s.split("."))))
+    if ids != sorted(ids, key=lambda s: tuple(map(int, s.split(".")))):
+        raise ValueError("Expected increasing article numbers")
     edges, excluded = [], []
     for source in ids:
         parts = lines[source]
@@ -83,9 +112,7 @@ def inventory(pdf):
             for term in span.finditer(clause):
                 a, b = term.groups()
                 if b:
-                    i, j = ids.index(a), ids.index(b)
-                    assert i <= j
-                    targets = ids[i:j+1]
+                    targets = article_range_targets(ids, a, b)
                 else:
                     targets = [a]  # A missing target must survive to the audit.
                 for t in targets:
@@ -93,11 +120,11 @@ def inventory(pdf):
         for m in REL.finditer(body):
             pos = m.start() + m[0].lower().index("article")
             recognised.add(pos)
-            kind = m[1] or "présent"
-            offset = {"précédent":-1,"suivant":1,"présent":0}[kind]
-            t = ids[ids.index(source) + offset]
+            kind = (m[1] or "présent").lower()
+            t = relative_target(ids, source, kind)
             edges.append((source,page_at(pos),t,kind,""))
-        assert recognised == {m.start() for m in WORD.finditer(body)}, ("unclassified article mention", source)
+        if recognised != {m.start() for m in WORD.finditer(body)}:
+            raise ValueError(f"Unclassified article mention in art. {source}")
     return heads, edges, excluded
 
 def table(headers, rows):
@@ -143,17 +170,10 @@ theorem references_to_repealed_articles :
 end MontrealLaw.Articles
 """
 
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("pdf",type=Path)
-    cli.add_argument("--write",action="store_true")
-    args = cli.parse_args()
-    if pymupdf.__version__ != "1.26.5":
-        raise SystemExit("Use PyMuPDF 1.26.5 for the recorded text layout.")
-    heads,edges,external = inventory(args.pdf)
+def findings(heads, edges, external):
     ids = {a for a,_,_ in heads}
     repealed = {a for a,_,s in heads if s=="repealed"}
-    summary = {
+    return {
         "bylaw":"03-096","consolidation":"2026-09-01","pdf_sha256":DIGEST,
         "pdf_pages":33,"article_headings":len(heads),"repealed_headings":len(repealed),
         "emitted_internal_reference_occurrences":len(edges),
@@ -162,6 +182,18 @@ def main():
         "external_article_citation_groups_in_numbered_body":len(external),
         "unresolved_targets":[[s,p,t] for s,p,t,_,_ in edges if t not in ids],
         "references_to_repealed":[[s,p,t] for s,p,t,_,_ in edges if t in repealed]}
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("pdf",type=Path)
+    cli.add_argument("--write",action="store_true")
+    args = cli.parse_args()
+    import pymupdf
+    if pymupdf.__version__ != "1.26.5":
+        raise SystemExit("Use PyMuPDF 1.26.5 for the recorded text layout.")
+    heads,edges,external = inventory(args.pdf)
+    summary = findings(heads, edges, external)
     outputs = {
         "data/articles.csv":table(("article","pdf_page","heading_status"),heads),
         "data/articles-references.csv":table(("source_article","pdf_page","target_article","kind","printed_number_or_range"),edges),

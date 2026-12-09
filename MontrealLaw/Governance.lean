@@ -50,6 +50,16 @@ theorem long_declaration_implies_rights_vote (t : Tally) (prior added : Nat)
   unfold rightsCharterVote twoThirds Tally.cast
   omega
 
+/-- For any tally, characterize when the votes cast suffice for a rights-charter
+amendment yet the same yes votes fall short for a long borough declaration. -/
+theorem different_two_thirds_outcomes_iff (t : Tally) (prior added : Nat)
+    (duration : 24 < prior + added) :
+    (rightsCharterVote t ∧ ¬ boroughPowerVote t prior added) ↔
+      0 < t.cast ∧ 2 * t.no ≤ t.yes ∧ t.yes < 2 * (t.no + t.didNotVote) := by
+  simp only [rightsCharterVote, boroughPowerVote, if_neg (Nat.not_le_of_lt duration),
+    twoThirds, Tally.members, Tally.cast]
+  omega
+
 /-- If 65 are members, the shorter declaration needs at least 33 votes. -/
 theorem short_threshold_65 (t : Tally) (h : t.members = 65) :
     boroughPowerVote t 0 24 ↔ 33 ≤ t.yes := by

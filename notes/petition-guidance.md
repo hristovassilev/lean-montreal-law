@@ -10,7 +10,7 @@ The guide gives the same January 1–November 15 restriction for a municipal ele
 
 ## 2. Both filing routes ask for three representatives
 
-The guide tells City applicants to designate three people and borough applicants to designate one. [Articles 6(4°) and 7](https://ville.montreal.qc.ca/documents/Adi_Public/CA_Vsm/CA_Vsm_ODJ_LPP_ORDI_2021-09-07_18h30_FR.pdf#page=88) and [article 9](https://ville.montreal.qc.ca/documents/Adi_Public/CA_Vsm/CA_Vsm_ODJ_LPP_ORDI_2021-09-07_18h30_FR.pdf#page=89) distinguish the roles. For either route, the initial signers designate three of their number to represent the group. One of the three receives the admissibility decision. A borough applicant following the guide could leave two representatives off the form.
+The guide asks City applicants to designate three people who may be contacted and borough applicants to designate one. Naming one borough contact is consistent with the bylaw. The missing instruction concerns the other two representatives. [Articles 6(4°) and 7](https://ville.montreal.qc.ca/documents/Adi_Public/CA_Vsm/CA_Vsm_ODJ_LPP_ORDI_2021-09-07_18h30_FR.pdf#page=88) and [article 9](https://ville.montreal.qc.ca/documents/Adi_Public/CA_Vsm/CA_Vsm_ODJ_LPP_ORDI_2021-09-07_18h30_FR.pdf#page=89) distinguish the roles. For either route, the initial signers designate three of their number to represent the group. One of the three receives the admissibility decision. A borough applicant following the guide could leave two representatives off the form.
 
 **Suggested wording.** « Parmi les signataires du projet, désignez trois personnes pour représenter votre groupe. Indiquez laquelle sera la personne à contacter. Cette règle vaut pour la Ville et pour les arrondissements. »
 

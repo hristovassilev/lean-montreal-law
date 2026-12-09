@@ -13,6 +13,20 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+EPUB_SHA256 = {
+    'fr': 'd57391e4430dddd27c513eeed969612bec08adc24be660535de6287992200fb1',
+    'en': 'a675ea657ad9eaa83b01b9fcb73984ee6b81dce3f295006566935e5d18edc0fd',
+}
+
+def pinned_epub(path, language):
+    """Verify the bytes that both Charter extractors will actually read."""
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != EPUB_SHA256[language]:
+        raise SystemExit(f'{language} edition hash differs from the pinned snapshot; review the edition date and source before updating.')
+    return io.BytesIO(data), digest
+
+
 MARKS = {
     'fr': {'(Abrogé).': 'repealed', '(Remplacé).': 'replaced'},
     'en': {'(Repealed).': 'repealed', '(Replaced).': 'replaced'},
@@ -33,6 +47,11 @@ def read_epub(path, language):
             raise ValueError(f'Expected {language} edition')
         toc = ET.fromstring(epub.read('OPF/toc.ncx'))
         nav = toc.findall('./n:navMap/n:navPoint', NS)
+        manifest = {el.get('id'): el.get('href') for el in opf.findall('./p:manifest/p:item', NS)}
+        spine = [manifest[el.get('idref')] for el in opf.findall('./p:spine/p:itemref', NS)]
+        toc_files = [p.find('./n:content', NS).get('src').partition('#')[0] for p in nav]
+        if spine != ['cover.xhtml', *toc_files]:
+            raise ValueError('Contents omit or reorder a reading-order document')
         for point in nav:
             heading = flatten(point.find('./n:navLabel/n:text', NS))
             src = point.find('./n:content', NS).get('src')
@@ -75,6 +94,10 @@ def read_epub(path, language):
                 collected.append(designation)
                 rows.append((scope, part, designation, next((v for k, v in MARKS[language].items() if opening.startswith(k)), 'unmarked')))
             if ch:
+                tagged = [el.get('id')[3:].replace('_', '.') for el in page.iter()
+                          if re.fullmatch(r'se:[\d_]+', el.get('id', ''))]
+                if tagged != collected:
+                    raise ValueError(f'Tagged and printed sections disagree in {part}')
                 # The main body's NCX is a separate index of article anchors.
                 toc_numbers = []
                 for dest in point.findall('.//n:content', NS):
@@ -126,16 +149,12 @@ def main():
     a = ap.parse_args()
     seq, report = {}, {'edition_date': '2026-10-15', 'editions': {}}
     # A changed edition must be explicitly reviewed before being presented as this snapshot.
-    expected = {'fr': 'd57391e4430dddd27c513eeed969612bec08adc24be660535de6287992200fb1',
-                'en': 'a675ea657ad9eaa83b01b9fcb73984ee6b81dce3f295006566935e5d18edc0fd'}
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator='\n')
     w.writerow(['language', 'scope', 'part', 'designation', 'marker'])
     for lang, path in (('fr', a.fr), ('en', a.en)):
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        if digest != expected[lang]:
-            raise SystemExit(f'{lang} edition hash differs from the pinned snapshot; review the edition date and source before updating.')
-        rows, parts = read_epub(path, lang)
+        data, digest = pinned_epub(path, lang)
+        rows, parts = read_epub(data, lang)
         seq[lang] = rows
         w.writerows((lang, *row) for row in rows)
         report['editions'][lang] = {'sha256': digest, 'parts': parts, 'counts': dict(Counter(r[3] for r in rows))}

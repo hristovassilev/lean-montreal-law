@@ -11,13 +11,12 @@ export LEAN_PATH="$OUT"
 compile() {
     name=${1%.lean}
     mkdir -p "$OUT/$(dirname "$name")"
-    "$LEAN" -DwarningAsError=true -o "$OUT/$name.olean" "$name.lean"
+    "$LEAN" -DwarningAsError=true -i "$OUT/$name.ilean" -o "$OUT/$name.olean" "$name.lean"
     printf 'PASS %s\n' "$name"
 }
 compile MontrealLaw/Catalogue/Basic
 for s in MontrealLaw/Catalogue/Shard*.lean; do compile "$s"; done
 for s in MontrealLaw/*.lean; do compile "$s"; done
 compile MontrealLaw
-# The aggregate theorem is a closed computation over the frozen catalogue.
-printf '%s\n' 'import MontrealLaw' '#print axioms MontrealLaw.Catalogue.summary_checked' > "$OUT/Axioms.lean"
-"$LEAN" "$OUT/Axioms.lean"
+"$LEAN" -DwarningAsError=true tools/CheckAxioms.lean
+python3 tools/check_public_axioms.py "$OUT" --lean "$LEAN"

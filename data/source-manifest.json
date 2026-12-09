@@ -1,0 +1,158 @@
+[
+  {
+    "file": "housing-2026.pdf",
+    "sha256": "77534d18ceb6d4fa7cbc37b47872e475a72c88187b29948c6f88e7118cba30a2",
+    "bytes": 195069,
+    "purpose": "extractor",
+    "description": "Housing bylaw, September 2026",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/6a9721fe60b48cbd016bf753"
+  },
+  {
+    "file": "water-2017.pdf",
+    "sha256": "18935d62a2bd940856dd8182825b2ee5cc59dfda8278d27c9f29b66e337d06ae",
+    "bytes": 123859,
+    "purpose": "extractor",
+    "description": "Water bylaw, October 2017",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7d563fd65310dcd59ec6b",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/60d7d566fd6531edb359ec74"
+  },
+  {
+    "file": "traffic-2001.pdf",
+    "sha256": "28558f8239bac512a824ba118afacb9d9c0cd1d66d502267578ac93b305ff7ff",
+    "bytes": 134051,
+    "purpose": "extractor",
+    "description": "Traffic bylaw, February 2001 consolidation",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7608ffd6531478e577c59",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/60d76090fd65312722577c5b"
+  },
+  {
+    "file": "traffic-mhm-2023.pdf",
+    "sha256": "db520449a714a687f9ee50a7f98ed58b2357ce61b39feba4ebae45ab4b651f37",
+    "bytes": 205008,
+    "purpose": "extractor",
+    "description": "MHM traffic bylaw, April 2023",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/6440340d1bdef81832624b05",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/644034aa1bdef875eb624b55"
+  },
+  {
+    "file": "charter-fr.epub",
+    "sha256": "d57391e4430dddd27c513eeed969612bec08adc24be660535de6287992200fb1",
+    "bytes": 556581,
+    "purpose": "extractor",
+    "description": "Québec Charter, French, October 2026",
+    "publisher_url": "https://www.legisquebec.gouv.qc.ca/fr/epub/cs/C-11.4.epub"
+  },
+  {
+    "file": "charter-en.epub",
+    "sha256": "a675ea657ad9eaa83b01b9fcb73984ee6b81dce3f295006566935e5d18edc0fd",
+    "bytes": 549282,
+    "purpose": "extractor",
+    "description": "Québec Charter, English, October 2026",
+    "publisher_url": "https://www.legisquebec.gouv.qc.ca/en/epub/cs/C-11.4.epub"
+  },
+  {
+    "file": "fire-12-005.pdf",
+    "sha256": "4bcc5c34ed544568a27972ad448af0cbe1789f701c06b2ec3a2cc3bcd2aeb6d9",
+    "bytes": 101212,
+    "purpose": "support",
+    "description": "Fire prevention, original enactment, article 10",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7d01efd65318b1959d2be"
+  },
+  {
+    "file": "housing-amendment-03-096-3.pdf",
+    "sha256": "436f3a1fdedd3cd21ef6087b0aa711b29a1fc58cb2639a6f8b92a321bcabb365",
+    "bytes": 78436,
+    "purpose": "support",
+    "description": "Original amendment introducing the housing fire provisions",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7c5acfd65311a2d599d13"
+  },
+  {
+    "file": "lasalle-1488.pdf",
+    "sha256": "46f91116fcb20554a1440eae6d35e70729012e27de1f452640976a9289e304ae",
+    "bytes": 306513,
+    "purpose": "support",
+    "description": "LaSalle river safety bylaw 1488",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7c878fd65312f6059aa04"
+  },
+  {
+    "file": "vacant-buildings-2026.pdf",
+    "sha256": "f2e010c41d1aee09368407b4c672c630a2b77c54bd53ef725eed71a55b574962",
+    "bytes": 158289,
+    "purpose": "support",
+    "description": "Vacant buildings, January 2026",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/65367ccbb478251f58c8e622"
+  },
+  {
+    "file": "animals-2025.pdf",
+    "sha256": "20edec22ff958ec10e53d5810d7b62bf02e0130654e57e011513ab6a0ed8ad7d",
+    "bytes": 428487,
+    "purpose": "support",
+    "description": "Domestic animals, December 2025 consolidation",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7f1c2fd6531e4155a66e7"
+  },
+  {
+    "file": "animals-original.pdf",
+    "sha256": "0888b06f8a84e70d9752d0ba468a484a0d285fc88aa9030da08507d2919b4739",
+    "bytes": 225637,
+    "purpose": "support",
+    "description": "Domestic animals, original enactment",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7f1c2fd6531e4155a66e7"
+  },
+  {
+    "file": "stables-2021.pdf",
+    "sha256": "081b73b649d6e6773db02625d768da67455d6b0a46e5065074c4444f6381a0b6",
+    "bytes": 39530,
+    "purpose": "support",
+    "description": "Stables bylaw 17-079, March 2021 consolidation",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7e510fd6531c7445a302b"
+  },
+  {
+    "file": "outremont-ao-637.pdf",
+    "sha256": "b6e6c86fce7c99722f60495b57c5739004b5d926d92c1b0b2e97ed638ddcabe3",
+    "bytes": 696177,
+    "purpose": "support",
+    "description": "Outremont nuisance bylaw, September 2025 consolidation",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/68f902d110de8dc027c8720d"
+  },
+  {
+    "file": "sud-ouest-permits.pdf",
+    "sha256": "70c00dd75807e2e78d0f8601d8bf4f8d2ccfea6329c6f47c79e015a594aa3988",
+    "bytes": 297679,
+    "purpose": "support",
+    "description": "Le Sud-Ouest certificate bylaw RCA11 22007",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7ce77fd6531996059cb4c"
+  },
+  {
+    "file": "sud-ouest-zoning-amendment.pdf",
+    "sha256": "ff2e18f2c5a4dacf3e1420cdbd2f115c13ec754ef49f4dfa8fe0b530125b516a",
+    "bytes": 241713,
+    "purpose": "support",
+    "description": "Le Sud-Ouest zoning amendment 01-280-65",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/639c90d4fc7eaf59ffdad865"
+  },
+  {
+    "file": "mhm-traffic-amendment-7.pdf",
+    "sha256": "fc2002b8e0a9ac2664e2ae181340ba7bf976300e4a19cad4befd9f9d035e045b",
+    "bytes": 13213,
+    "purpose": "support",
+    "description": "MHM amendment changing cycling-network articles and adding article 89",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7d63ffd6531c24959f02b"
+  },
+  {
+    "file": "mhm-traffic-rca13-27004.pdf",
+    "sha256": "211e5d3cbf15150bac358983e76912dceb1745fb7c3b52a92621626727575503",
+    "bytes": 12678,
+    "purpose": "support",
+    "description": "MHM amendment relating to parking",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7d873fd6531d50b59fa20"
+  },
+  {
+    "file": "mhm-traffic-rca15-27002.pdf",
+    "sha256": "2ee20c46d0131b742bbcdd97fb71af254b89f9bcfd6f3949973f3fdd11371b71",
+    "bytes": 5971,
+    "purpose": "support",
+    "description": "MHM traffic amendment RCA15-27002",
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7dbe4fd653164ec5a0968"
+  }
+]

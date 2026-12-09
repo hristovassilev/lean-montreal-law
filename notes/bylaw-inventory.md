@@ -13,7 +13,7 @@ The audit excludes the enabling-law references in the preamble, amendment histor
 - [Article headings and printed pages](../results/bylaw-inventory-water-articles.csv)
 - [Internal article references](../results/bylaw-inventory-water-references.csv) and [external citation groups](../results/bylaw-inventory-water-external.csv)
 - [Nine instruments named in art. 30](../results/bylaw-inventory-water-repeals.csv)
-- [Summary](../results/bylaw-inventory-water.json) and [seven Lean checks](../MontrealLaw/BylawInventory.lean)
+- [Summary](../results/bylaw-inventory-water.json) and [Lean inventory checks](../MontrealLaw/BylawInventory.lean)
 
 ## Reproduction
 
@@ -25,4 +25,4 @@ lake env lean MontrealLaw/BylawInventory.lean
 python tools/bylaw_inventory.py /path/to/another-text-pdf.pdf --candidate
 ```
 
-The default compares byte-for-byte against the six generated files. Use `--write` to regenerate. Candidate mode lists possible numbered headings from another French text PDF for human review. It cannot distinguish all paragraph and table numbers from article headings, handle scanned text, or infer whether a cross-reference is internal. Only the pinned water edition has been reviewed for this tool. For the separately reviewed housing inventory, see [03-096](articles.md).
+The default compares byte-for-byte against the six generated files. For each of the nine items in art. 30, Python reads the printed instrument identifier and whether the grammatical object of the repeal is selected articles or the whole bylaw. The territories come from a manual transcription. Lean counts and filters the resulting records. Determining which earlier provisions fall within the opening general clause requires a separate legal comparison. Use `--write` to regenerate. Candidate mode lists possible numbered headings from another French text PDF for human review. It cannot distinguish all paragraph and table numbers from article headings, handle scanned text, or infer whether a cross-reference is internal. Only the pinned water edition has been reviewed for this tool. For the separately reviewed housing inventory, see [03-096](articles.md).

@@ -30,8 +30,12 @@ theorem water_unique_headings : waterArticles.Nodup := by decide
 theorem water_reference_count : waterReferences.length = 8 := by decide
 theorem water_missing_targets :
     waterReferences.filter (fun e => !waterArticles.contains e.2) = [] := by decide
+/-- None of the 32 printed headings carries a repeal marker in this edition. -/
+theorem water_no_repealed_headings : waterRepealedHeadings = [] := by decide
+/-- This follows directly from the empty repeal-marker inventory above. -/
 theorem water_repealed_targets :
-    waterReferences.filter (fun e => waterRepealedHeadings.contains e.2) = [] := by decide
+    waterReferences.filter (fun e => waterRepealedHeadings.contains e.2) = [] := by
+  simp [water_no_repealed_headings]
 theorem nine_named_instruments : waterRepeals.length = 9 := by decide
 theorem three_whole_repeals : (waterRepeals.filter (fun p => p.2)).map Prod.fst =
     ["416","835","2084"] := by decide

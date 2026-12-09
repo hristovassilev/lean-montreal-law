@@ -1,8 +1,8 @@
 # Règlements de Montréal : audit du catalogue et modélisation de dispositions en Lean
 
-[English](README.md) · [Catalogue municipal](data/catalogue.csv) · [Résultats détaillés](results/) · [Notes et sources](notes/)
+[English](README.md) · [Catalogue municipal](data/catalogue.csv) · [Portée des preuves](notes/proof-coverage.md) · [Résultats détaillés](results/) · [Notes et sources](notes/)
 
-Le catalogue municipal contient **29 962 fiches et 35 122 renvois**. Python extrait les données et Lean vérifie des propriétés de cet inventaire. Des modèles distincts traduisent certaines dispositions sur la circulation, le chauffage, la sécurité incendie, les arbres, l’arrosage, les pétitions et les votes du conseil en conditions précises. **Le projet n’a établi aucune contradiction entre des obligations juridiques contraignantes.**
+Le catalogue municipal contient **29 962 fiches et 35 122 renvois**. Python extrait les données et Lean vérifie des propriétés de cet inventaire. Des modèles distincts traduisent certaines dispositions sur la circulation, le chauffage, la sécurité incendie, les arbres, l’arrosage, les pétitions, les votes du conseil, la marche au ralenti et les animaux domestiques en conditions précises. **Le projet n’a établi aucune contradiction entre des obligations juridiques contraignantes.**
 
 L’examen des sources et la préparation des modèles ont bénéficié de l’aide de l’IA. La portée d’un résultat dépend du texte daté, de sa traduction en règles et de l’énoncé vérifié. Par exemple, dans Le Sud-Ouest, deux règlements concordent sur le diamètre qui déclenche l’obligation d’obtenir un certificat. Pour un arbre autre qu’un frêne, avec des diamètres de **8 cm à 1,3 m du sol** et de **9 cm à 15 cm du sol**, le critère de taille du guide omet un cas visé. Lean détermine exactement quelles mesures donnent lieu à cet écart. [Textes et démonstration](notes/sud-ouest-tree-permits.md)
 

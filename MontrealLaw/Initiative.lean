@@ -33,6 +33,28 @@ theorem high_population_requires_cap (eligiblePopulation signatures : Nat)
   unfold MeetsBoroughBenchmark
   omega
 
+/-- Both the article 15 benchmark and a guide that requires at least 5,000
+signatures accept 5,000. The issue is whether *fewer* signatures suffice. -/
+theorem guide_and_borough_benchmark_can_both_be_met (eligiblePopulation : Nat)
+    (enoughSigners : 5000 ≤ eligiblePopulation) :
+    ∃ signatures, signatures ≤ eligiblePopulation ∧ 5000 ≤ signatures ∧
+      MeetsBoroughBenchmark eligiblePopulation signatures :=
+  ⟨5000, enoughSigners, Nat.le_refl _, cap_limits_every_borough eligiblePopulation⟩
+
+/-- Under the conservative whole-signature benchmark, requiring 5,000 is
+equivalent for every count precisely when even 4,999 is below five percent. -/
+theorem five_thousand_is_minimum_iff (eligiblePopulation : Nat) :
+    (∀ signatures, MeetsBoroughBenchmark eligiblePopulation signatures ↔ 5000 ≤ signatures) ↔
+      99980 < eligiblePopulation := by
+  constructor
+  · intro h
+    have at4999 := h 4999
+    unfold MeetsBoroughBenchmark at at4999
+    omega
+  · intro h signatures
+    unfold MeetsBoroughBenchmark
+    omega
+
 /-- The Québec population decree's all-age figure is used here as a deliberately
 generous hypothetical bound. This is not the statutory profile or a filing target. -/
 theorem anjou_2291_reaches_benchmark (eligiblePopulation : Nat) (h : eligiblePopulation ≤ 45817) :
@@ -84,5 +106,32 @@ def PassesSelectedCentralChecks (essentiallyBudgetary : Bool) (m : Medium)
 theorem budget_exclusion_survives_any_signature_count (m : Medium) (paper electronic : Nat) :
     ¬ PassesSelectedCentralChecks true m paper electronic := by
   simp [PassesSelectedCentralChecks]
+
+/-- Outcome of a completed earlier project on the same subject. Classify each
+project separately so a notice for one cannot be attached to another. -/
+inductive PriorOutcome where
+  | noLaunchNotice
+  | noticeWithoutCompliantFiling
+  | noticeWithCompliantFiling
+  deriving DecidableEq
+
+/-- Annex B, art. 3(9°). The time input refers to receipt of the earlier
+project during the two years before the new filing. -/
+def priorProjectExcludes (receivedInWindow : Bool) (outcome : PriorOutcome) : Prop :=
+  receivedInWindow = true ∧ outcome = .noticeWithoutCompliantFiling
+
+/-- Literal reading of the Aug. 21, 2026 guide's two-year item, which asks
+about receipt and a compliant filing but omits publication. -/
+def guidePriorProjectExcludes (receivedInWindow : Bool) (outcome : PriorOutcome) : Prop :=
+  receivedInWindow = true ∧ outcome ≠ .noticeWithCompliantFiling
+
+/-- Exactly the histories where this one guide item rejects a project that
+article 3(9°) would leave unaffected. Other exclusions remain independent. -/
+theorem prior_project_screen_disagrees_iff (receivedInWindow : Bool) (outcome : PriorOutcome) :
+    (guidePriorProjectExcludes receivedInWindow outcome ∧
+      ¬ priorProjectExcludes receivedInWindow outcome) ↔
+        receivedInWindow = true ∧ outcome = .noLaunchNotice := by
+  cases receivedInWindow <;> cases outcome <;>
+    simp [guidePriorProjectExcludes, priorProjectExcludes]
 
 end MontrealLaw.Initiative

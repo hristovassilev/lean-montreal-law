@@ -70,6 +70,21 @@ def baseSkaterRefs : List AlineaRef := [
   ⟨"76", 2, "24", 2, "Les personnes qui circulent en patins à roulettes", "à la circulation des bicyclettes."⟩
 ]
 
+/-- Article 76, opening, PDF p. 21. Endpoints in dollars. -/
+abbrev mhmArticle76Dollars : Nat × Nat := (15, 30)
+
+/-- Article 78, opening, PDF p. 22. Endpoints in dollars. -/
+abbrev mhmArticle78Dollars : Nat × Nat := (100, 200)
+
+/-- Article 89, 1, PDF p. 23. Endpoints in dollars. -/
+abbrev mhmArticle89FirstDollars : Nat × Nat := (30, 50)
+
+/-- Article 89, 2, PDF p. 23. Endpoints in dollars. -/
+abbrev mhmArticle89RepeatDollars : Nat × Nat := (50, 100)
+
+/-- Article 89, 3, PDF p. 23. Endpoints in dollars. -/
+abbrev mhmArticle89AdditionalDollars : Nat × Nat := (100, 200)
+
 def mhmArticles : List (String × Bool) := [
   ("1", false), ("2", false), ("3", false), ("4", false), ("5", false),
   ("6", false), ("7", false), ("8", false), ("9", false), ("10", false),

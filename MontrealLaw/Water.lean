@@ -3,10 +3,10 @@ import Std
 /-!
 # Montréal bylaw 13-023, articles 3, 8, 10, 11 and 17
 
-A portable sprinkler or soaker hose on an ordinary residential lawn at **21:00
-on a dry evening**. A real calendar date, municipal water in the city, and the
-occupant's numeric building address are assumed. Article 11 is modelled only
-where the lawn qualifies and the time and weather already satisfy article 8.
+A portable sprinkler or soaker hose on an ordinary residential lawn in dry
+weather. A real calendar date, municipal water in the city, and the occupant's
+numeric building address are assumed. The 21:00 examples hold under either
+reading of article 11's effect on article 8's hours.
 See notes/water.md for the clause map and limits.
 -/
 
@@ -36,23 +36,51 @@ structure Evening where
   prohibitedByNotice : Bool := false
   deriving Repr
 
-/-- Passes the selected tests at 21:00 when it is not raining. -/
-def passes (e : Evening) : Bool :=
+/-- Competing readings of art. 11 for a qualifying new lawn in dry weather. -/
+inductive Article11Hours where
+  | retainWindow
+  | waiveWindow
+  deriving DecidableEq, Repr
+
+/-- The caller supplies whether the time falls within art. 8's 20:00–23:00
+window. Both readings waive address parity for a qualifying new lawn. -/
+def passesInDryWeather (e : Evening) (withinWindow : Bool) (reading : Article11Hours) :
+    Bool :=
   !e.prohibitedByNotice && !e.runoff &&
-    (e.qualifyingNewLawn || sameParity e.address e.day)
+    ((withinWindow && sameParity e.address e.day) ||
+      (e.qualifyingNewLawn && (withinWindow || reading == .waiveWindow)))
+
+/-- The original 21:00 scenario is strictly inside the art. 8 time window. -/
+def passes (e : Evening) : Bool := passesInDryWeather e true .retainWindow
+
+/-- Both readings give exactly the same answer at 21:00 for every input. -/
+theorem evening_readings_agree (e : Evening) :
+    passes e = passesInDryWeather e true .waiveWindow := by
+  simp [passes, passesInDryWeather]
+
+/-- Precisely when the interpretation matters. At noon on a dry day the
+readings diverge for a qualifying new lawn unless runoff or a notice blocks it. -/
+theorem hours_readings_differ_iff (e : Evening) (withinWindow : Bool) :
+    passesInDryWeather e withinWindow .retainWindow ≠
+      passesInDryWeather e withinWindow .waiveWindow ↔
+    withinWindow = false ∧ e.qualifyingNewLawn = true ∧
+      e.prohibitedByNotice = false ∧ e.runoff = false := by
+  cases withinWindow <;> cases hn : e.qualifyingNewLawn <;>
+    cases hp : e.prohibitedByNotice <;> cases hr : e.runoff <;>
+    simp [passesInDryWeather, hn, hp, hr]
 
 /-- A qualifying new lawn passes the date test on any day, but runoff and
 a notice covering this use still defeat it. -/
 theorem new_lawn_iff (e : Evening) (h : e.qualifyingNewLawn = true) :
     passes e = true ↔ e.prohibitedByNotice = false ∧ e.runoff = false := by
-  simp [passes, h]
+  simp [passes, passesInDryWeather, h]
 
 theorem runoff_blocks (e : Evening) (h : e.runoff = true) : passes e = false := by
-  simp [passes, h]
+  simp [passes, passesInDryWeather, h]
 
 theorem applicable_notice_blocks (e : Evening) (h : e.prohibitedByNotice = true) :
     passes e = false := by
-  simp [passes, h]
+  simp [passes, passesInDryWeather, h]
 
 private def evening (address : Nat) (n : Fin 31) : Evening :=
   { address, day := ⟨n⟩ }

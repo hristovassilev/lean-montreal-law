@@ -32,7 +32,7 @@ def public_declarations(index_dir):
 
 def verify_output(output, names):
     seen = set()
-    for line in output.splitlines():
+    for line in re.sub(r"\n[ \t]+", " ", output).splitlines():
         message = DIAGNOSTIC.fullmatch(line)
         if not message:
             raise ValueError(f"Unexpected Lean diagnostic: {line}")
@@ -52,7 +52,7 @@ def main():
     parser.add_argument("--lean", default="lean", help="Lean binary in the build environment")
     args = parser.parse_args()
     names = public_declarations(args.indexes)
-    commands = ["import MontrealLaw", "set_option pp.width 100000", *("#print axioms " + n for n in names)]
+    commands = ["import MontrealLaw", *("#print axioms " + n for n in names)]
     result = subprocess.run([args.lean, "-DwarningAsError=true", "--stdin"], cwd=ROOT,
                             input="\n".join(commands) + "\n", text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

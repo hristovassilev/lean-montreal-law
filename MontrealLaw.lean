@@ -5,7 +5,9 @@ import MontrealLaw.Charter
 import MontrealLaw.CharterLinks
 import MontrealLaw.Governance
 import MontrealLaw.Housing
+import MontrealLaw.HousingFire
 import MontrealLaw.Initiative
 import MontrealLaw.Traffic
 import MontrealLaw.TrafficPenaltyConflict
+import MontrealLaw.TreePermit
 import MontrealLaw.Water

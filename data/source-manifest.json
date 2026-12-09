@@ -5,7 +5,8 @@
     "bytes": 195069,
     "purpose": "extractor",
     "description": "Housing bylaw, September 2026",
-    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96"
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7656afd6531443f578d96",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/6a9721fe60b48cbd016bf753"
   },
   {
     "file": "water-2017.pdf",
@@ -13,7 +14,8 @@
     "bytes": 123859,
     "purpose": "extractor",
     "description": "Water bylaw, October 2017",
-    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7d563fd65310dcd59ec6b"
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7d563fd65310dcd59ec6b",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/60d7d566fd6531edb359ec74"
   },
   {
     "file": "traffic-2001.pdf",
@@ -21,7 +23,8 @@
     "bytes": 134051,
     "purpose": "extractor",
     "description": "Traffic bylaw, February 2001 consolidation",
-    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7608ffd6531478e577c59"
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/60d7608ffd6531478e577c59",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/60d76090fd65312722577c5b"
   },
   {
     "file": "traffic-mhm-2023.pdf",
@@ -29,7 +32,8 @@
     "bytes": 205008,
     "purpose": "extractor",
     "description": "MHM traffic bylaw, April 2023",
-    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/6440340d1bdef81832624b05"
+    "publisher_url": "https://montreal.ca/reglements-municipaux/recherche/6440340d1bdef81832624b05",
+    "download_url": "https://api.montreal.ca/api/legal-affairs/legislation/publishing/v1/documentsContent/644034aa1bdef875eb624b55"
   },
   {
     "file": "charter-fr.epub",

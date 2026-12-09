@@ -30,6 +30,32 @@ P = re.compile(r"^(\d+)[º°]\s+(.+)$")
 TERM = re.compile(r"(" + ID + r")(?:\s+à\s+(" + ID + r"))?")
 REPEAL = re.compile(r"^\(?abrogé\)?[.;]?$",re.I)
 
+# Edition-specific printed rows. Identify the clause and offence history before
+# reading its numbers. An unexpected layout requires checking the source again.
+TARIFF_CLAUSES = {
+    ("76", "opening"): ("Article76", "Commet une infraction et est passible d'une amende de"),
+    ("78", "opening"): ("Article78", "Commet une infraction et est passible d'une amende de"),
+    ("89", "1"): ("Article89First", "1º pour une première infraction, d'une amende de"),
+    ("89", "2"): ("Article89Repeat", "2º pour une première récidive, d'une amende de"),
+    ("89", "3"): ("Article89Additional", "3º pour toute récidive additionnelle, d'une amende de"),
+}
+
+
+def printed_tariffs(parts):
+    rows = []
+    for (article, item), (_, wording) in TARIFF_CLAUSES.items():
+        pattern = re.compile(re.escape(wording) + r" (\d+) \$ à (\d+) \$\s*[:;.]")
+        matches = [(page, match) for page, line in parts[article]
+                   if (match := pattern.fullmatch(line))]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one printed tariff in article {article}, {item}")
+        page, match = matches[0]
+        low, high = map(int, match.groups())
+        if low > high:
+            raise ValueError(f"Reversed tariff endpoints in article {article}, {item}")
+        rows.append(("mhm_2023", article, item, page, low, high))
+    return rows
+
 def get_articles(path, ed):
     import pymupdf
     digest, pages = PINS[ed]
@@ -174,15 +200,17 @@ def extract(path, ed):
                     pg,status=markers.get(str(n),("", "missing"))
                     quals.append((ed,src,ls[pos][0],target,n,pg,status))
     edges.append((ed,"Annex A",annex_page,"8","annex shorthand"))
-    return heads,edges,ext,quals,[skating_alinea(ed, parts)]
+    tariffs = printed_tariffs(parts) if ed == "mhm_2023" else []
+    return heads,edges,ext,quals,[skating_alinea(ed, parts)],tariffs
 
-def counts(h,e,x,q,alineas):
+def counts(h,e,x,q,alineas,tariffs):
     dead={n for n,(_,s) in h.items() if s=="repealed"}
     return dict(articles=len(h),numbered_insertions=[n for n in h if "." in n],repealed_articles=sorted(dead,key=article_key),
                 internal_mentions_expanded=len(e),distinct_internal_pairs=len({(s,t) for _,s,_,t,_ in e}),
                 named_external_citations=len(x),missing_article_targets=[r for r in e if r[3] not in h],
                 repealed_article_targets=[r for r in e if r[3] in dead],
-                traced_skater_alinea_refs=len(alineas),explicit_paragraph_targets=len(q),missing_or_repealed_paragraph_targets=[r for r in q if r[-1]!="text"])
+                traced_skater_alinea_refs=len(alineas),printed_fine_ranges_extracted=len(tariffs),
+                explicit_paragraph_targets=len(q),missing_or_repealed_paragraph_targets=[r for r in q if r[-1]!="text"])
 
 def table(fields,rows):
     f=io.StringIO()
@@ -203,7 +231,11 @@ def make_lean(data):
   targetEnding : String
   deriving DecidableEq"""]
     for ed,p in zip(PINS,["base","mhm"]):
-        heads,edges,_,quals,alineas=data[ed]
+        heads,edges,_,quals,alineas,tariffs=data[ed]
+        for _,article,item,page,low,high in tariffs:
+            name, _ = TARIFF_CLAUSES[article,item]
+            buf.append(f"/-- Article {article}, {item}, PDF p. {page}. Endpoints in dollars. -/\n"
+                       f"abbrev {p}{name}Dollars : Nat × Nat := ({low}, {high})")
         buf.append(f"def {p}Articles : List (String × Bool) := "+literal(["("+string(n)+", "+str(s=="repealed").lower()+")" for n,(_,s) in heads.items()]))
         buf.append(f"def {p}Refs : List (String × String) := "+literal(["("+string(s)+", "+string(t)+")" for _,s,_,t,_ in edges]))
         # Retain statuses and source/target for all checked paragraph citations.
@@ -255,12 +287,14 @@ def main():
            "counts":{ed:counts(*v) for ed,v in data.items()}}
     tables={
         "traffic-articles":(("edition","article","pdf_page","status"),[(ed,n,pg,s) for ed,(h,*_) in data.items() for n,(pg,s) in h.items()]),
-        "traffic-references":(("edition","source","pdf_page","target","kind"),[r for _,e,_,_,_ in data.values() for r in e]),
-        "traffic-external":(("edition","source","pdf_page","target","external_instrument"),[r for _,_,x,_,_ in data.values() for r in x]),
+        "traffic-references":(("edition","source","pdf_page","target","kind"),[r for _,e,_,_,_,_ in data.values() for r in e]),
+        "traffic-external":(("edition","source","pdf_page","target","external_instrument"),[r for _,_,x,_,_,_ in data.values() for r in x]),
         "traffic-paragraphs":(("edition","source","source_pdf_page","target_article","target_numbered_paragraph","target_pdf_page","target_status"),
-           [r for _,_,_,q,_ in data.values() for r in q]),
+           [r for _,_,_,q,_,_ in data.values() for r in q]),
         "traffic-alineas":(("edition","source","source_numbered_paragraph","source_pdf_page","target_article","target_alinea","target_pdf_page","target_opening","target_ending"),
-           [r for _,_,_,_,rows in data.values() for r in rows])}
+           [r for _,_,_,_,rows,_ in data.values() for r in rows]),
+        "traffic-tariffs":(("edition","article","item","pdf_page","min_dollars","max_dollars"),
+           [r for *_,rows in data.values() for r in rows])}
     outputs={f"results/{name}.csv":table(*v) for name,v in tables.items()}
     outputs.update({"results/traffic.json":json.dumps(stats,ensure_ascii=False,indent=2)+"\n","MontrealLaw/Traffic.lean":make_lean(data)})
     for name,value in outputs.items():

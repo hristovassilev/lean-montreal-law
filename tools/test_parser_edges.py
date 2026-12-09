@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 
 from articles import article_range_targets, relative_target
-from bylaw_inventory import printed_instrument
+from bylaw_inventory import printed_instrument, printed_repeal_scope
 import charter
 
 spec = importlib.util.spec_from_file_location(
@@ -41,6 +41,12 @@ class ArticleTargetTests(unittest.TestCase):
 
 
 class BylawNumberTests(unittest.TestCase):
+    def test_repeal_scope_comes_from_the_object_not_a_term_in_the_title(self):
+        self.assertEqual(printed_repeal_scope("le règlement no 416 concernant l’article 4"), "whole")
+        self.assertEqual(printed_repeal_scope("les articles 25 et 26 du Règlement no 944"), "provisions")
+        with self.assertRaisesRegex(ValueError, "Unrecognized repeal wording"):
+            printed_repeal_scope("sous réserve de l’article 4, certaines dispositions")
+
     def test_selects_the_governing_instrument(self):
         self.assertEqual(printed_instrument("article 175 du Règlement no 1175"), "1175")
         self.assertEqual(printed_instrument("Règlement no 175.2"), "175.2")

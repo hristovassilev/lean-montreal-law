@@ -45,6 +45,21 @@ class TrafficEdgeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "citation"):
             traffic.skating_alinea("test", self.parts)
 
+    def test_penalty_extraction_reads_amounts_and_checks_offence_stage(self):
+        parts = {
+            '76': [(21, "Commet une infraction et est passible d'une amende de 16 $ à 31 $ :")],
+            '78': [(22, "Commet une infraction et est passible d'une amende de 110 $ à 220 $ :")],
+            '89': [(23, "2º pour une première récidive, d'une amende de 51 $ à 101 $;"),
+                   (23, "1º pour une première infraction, d'une amende de 32 $ à 52 $;"),
+                   (23, "3º pour toute récidive additionnelle, d'une amende de 102 $ à 202 $.")],
+        }
+        self.assertEqual([r[-2:] for r in traffic.printed_tariffs(parts)],
+                         [(16, 31), (110, 220), (32, 52), (51, 101), (102, 202)])
+        page, line = parts['89'][0]
+        parts['89'][0] = (page, line.replace('récidive', 'infraction'))
+        with self.assertRaisesRegex(ValueError, '89, 2'):
+            traffic.printed_tariffs(parts)
+
 
 if __name__ == "__main__":
     unittest.main()

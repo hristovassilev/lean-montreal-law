@@ -53,10 +53,12 @@ def relative_target(ids, source, kind):
 
 def inventory(pdf):
     import pymupdf
-    if hashlib.sha256(pdf.read_bytes()).hexdigest() != DIGEST:
+    data = pdf.read_bytes()
+    if hashlib.sha256(data).hexdigest() != DIGEST:
         raise SystemExit("Unexpected SHA-256. Review any new edition before changing the pin.")
-    doc = pymupdf.open(pdf)
-    assert len(doc) == 33
+    doc = pymupdf.open(stream=data, filetype="pdf")
+    if len(doc) != 33:
+        raise ValueError("Expected 33 pages in the pinned edition")
     heads, lines = [], {}
     active = None
     for pg, page in enumerate(doc, 1):
@@ -67,7 +69,8 @@ def inventory(pdf):
             m = HEADER.fullmatch(line)
             if m:
                 active, line = m.groups()
-                assert active not in lines, (pg, active)
+                if active in lines:
+                    raise ValueError(f"Duplicate heading {active} on p. {pg}")
                 heads.append((active, pg, "repealed" if line == "[Abrogé]." else "text"))
                 lines[active] = []
             elif line.startswith("_____"):
@@ -76,7 +79,8 @@ def inventory(pdf):
             if active:
                 lines[active].append((pg, line))
     ids = [h[0] for h in heads]
-    assert ids == sorted(ids, key=lambda s: tuple(map(int, s.split("."))))
+    if ids != sorted(ids, key=lambda s: tuple(map(int, s.split(".")))):
+        raise ValueError("Expected increasing article numbers")
     edges, excluded = [], []
     for source in ids:
         parts = lines[source]
@@ -119,7 +123,8 @@ def inventory(pdf):
             kind = (m[1] or "présent").lower()
             t = relative_target(ids, source, kind)
             edges.append((source,page_at(pos),t,kind,""))
-        assert recognised == {m.start() for m in WORD.finditer(body)}, ("unclassified article mention", source)
+        if recognised != {m.start() for m in WORD.finditer(body)}:
+            raise ValueError(f"Unclassified article mention in art. {source}")
     return heads, edges, excluded
 
 def table(headers, rows):

@@ -36,11 +36,20 @@ def printed_instrument(text):
     return m[1] if m else None
 
 
-def scan(path):
+def printed_repeal_scope(text):
+    """Read the direct object of « abroge » in each enumerated item."""
+    if re.match(r"les articles\b", text, re.I):
+        return "provisions"
+    if re.match(r"le règlement\b", text, re.I):
+        return "whole"
+    raise ValueError(f"Unrecognized repeal wording: {text!r}")
+
+
+def scan(pdf_bytes):
     import pymupdf
     heads, bodies = [], []
     active = False
-    with pymupdf.open(path) as doc:
+    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
         for p, page in enumerate(doc, 1):
             for raw in page.get_text(sort=True).splitlines():
                 line = " ".join(raw.split())
@@ -100,15 +109,16 @@ def main():
     g.add_argument("--candidate",action="store_true")
     g.add_argument("--write",action="store_true")
     args = ap.parse_args()
-    pages,heads,bodies = scan(args.pdf)
-    digest = hashlib.sha256(args.pdf.read_bytes()).hexdigest()
+    import pymupdf
+    data = args.pdf.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if not args.candidate and (digest!=SHA or pymupdf.__version__!="1.26.5"):
+        raise SystemExit("Audit requires the pinned 13-023 PDF and PyMuPDF 1.26.5.")
+    pages,heads,bodies = scan(data)
     if args.candidate:
         print(json.dumps({"reviewed":False,"sha256":digest,"pages":pages,
                           "candidate_headings":[{"number":n,"page":p} for n,p,_ in heads]},indent=2))
         return
-    import pymupdf
-    if digest!=SHA or pymupdf.__version__!="1.26.5":
-        raise SystemExit("Audit requires the pinned 13-023 PDF and PyMuPDF 1.26.5.")
     edges,external=[] ,[]
     identified=[]
     for (src,_,_),lines in zip(heads,bodies):
@@ -122,12 +132,14 @@ def main():
                 if src=="30" or (src, literal)==("28","2651"):
                     external.append((src,page,literal))
                 else:
-                    assert re.fullmatch(r"\d+(?:\.\d+)*(?: et \d+)?", literal), (src,literal)
+                    if not re.fullmatch(r"\d+(?:\.\d+)*(?: et \d+)?", literal):
+                        raise ValueError(f"Unknown internal citation in art. {src}: {literal!r}")
                     edges.extend((src,page,x) for x in literal.split(" et "))
             for m in re.finditer(r"cet (article)\b",body):
                 hits.append(m.start(1))
                 edges.append((src,page,src))
-            assert sorted(hits)==[m.start() for m in WORD.finditer(body)], (src,page)
+            if sorted(hits) != [m.start() for m in WORD.finditer(body)]:
+                raise ValueError(f"Unclassified article mention in art. {src} on p. {page}")
         if src=="30":
             # Work from paragraph starts, not citations to numbered items mid-line.
             items=[]
@@ -137,13 +149,18 @@ def main():
                     items.append([int(m[1]),m[2]])
                 elif items:
                     items[-1][1]+=" "+s
-            for idx,(no,text) in enumerate(items):
-                code,place,kind=REPEALS[idx]
-                assert no==idx+1 and printed_instrument(text) == code
-                assert kind==("provisions" if WORD.search(text) else "whole")
-                identified.append((code,place,kind))
+            if len(items) != len(REPEALS):
+                raise ValueError("Unexpected number of named repeals in art. 30")
+            for idx, (item, expected) in enumerate(zip(items, REPEALS), 1):
+                no, text = item
+                expected_code, place, expected_scope = expected
+                code, scope = printed_instrument(text), printed_repeal_scope(text)
+                if (no, code, scope) != (idx, expected_code, expected_scope):
+                    raise ValueError(f"Review art. 30 item {no}: {code!r}, {scope!r}")
+                identified.append((code,place,scope))
     ids=[n for n,_,_ in heads]
-    assert len(identified)==9
+    if len(identified) != len(REPEALS):
+        raise ValueError("Missing art. 30 repeal inventory")
     result={"bylaw":"13-023","edition":"2017-10-03","sha256":digest,"pdf_pages":pages,
             "article_headings":len(heads),"marked_repealed":sum(r for _,_,r in heads),
             "internal_article_destinations":len(edges),"explicit_external_article_groups":len(external),

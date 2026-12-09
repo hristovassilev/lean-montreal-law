@@ -69,11 +69,13 @@ class GeneratedSubjectTests(unittest.TestCase):
                        'edition source source_numbered_paragraph source_pdf_page target_article target_alinea '
                        'target_pdf_page target_opening target_ending',
                        {'source_numbered_paragraph', 'source_pdf_page', 'target_alinea', 'target_pdf_page'})
+        tariffs = rows(prefix + 'tariffs.csv', 'edition article item pdf_page min_dollars max_dollars',
+                       {'pdf_page', 'min_dollars', 'max_dollars'})
         data = {}
         for ed in traffic.PINS:
             headings = {i: (pg, s) for lang, i, pg, s in heads if lang == ed}
             data[ed] = (headings, *([r for r in group if r[0] == ed]
-                                     for group in (edges, external, numbered, alineas)))
+                                     for group in (edges, external, numbered, alineas, tariffs)))
         self.matches_file('MontrealLaw/Traffic.lean', traffic.make_lean(data))
         # JSON arrays represent both Python tuples and lists.
         counts = json.loads(json.dumps({ed: traffic.counts(*v) for ed, v in data.items()}))
